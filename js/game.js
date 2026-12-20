@@ -14,7 +14,7 @@ export const ANSWER_MS = 15000;
 export const MAX_PLAYERS = 40;
 export const FACES = 12;
 
-const REVEAL_MS = 8000;
+const REVEAL_MS = 12000; // time to read the explanation; the host can move on sooner
 const LATE_MS = 1200; // how long after the bell an answer may still arrive
 const STATE_EVERY = 2000;
 const HI_EVERY = 3000;
@@ -23,7 +23,9 @@ const GONE_MS = 30000;
 const HOST_LOST_MS = 8000;
 const NAP_MS = 4000;
 
-export const readMs = text => Math.min(5500, 1800 + text.length * 35);
+// Time to read the question before the answers appear. It is unhurried,
+// because not everybody reads at the same speed.
+export const readMs = text => Math.min(8000, 2500 + text.length * 50);
 
 // A right answer is worth 500 to 1000 points, depending only on speed.
 export const points = ms => Math.round(1000 - 500 * Math.min(Math.max(ms, 0), ANSWER_MS) / ANSWER_MS);
@@ -77,6 +79,7 @@ export function cleanState(s) {
   if (s.q && typeof s.q === 'object' && Array.isArray(s.q.a) && s.q.a.length === 4) {
     q = {
       id: text(s.q.id, 40), topic: cleanTopic(s.q.topic), q: text(s.q.q, 200), a: s.q.a.map(x => text(x, 80)),
+      order: Array.isArray(s.q.order) && [...s.q.order].sort().join() === '0,1,2,3' ? s.q.order.map(Number) : null,
       right: Number.isInteger(s.q.right) ? whole(s.q.right, 0, 3) : null, why: text(s.q.why, 300),
     };
   }
@@ -362,7 +365,8 @@ export class Game {
     if (!q) return qi < s.queue.length ? this.ask(qi + 1) : this.enter('results', 0);
     s.qi = qi;
     s.asked = [...s.asked.filter(id => id !== q.id), q.id];
-    s.q = { id: q.id, topic: q.topic, q: q.q, a: shuffle(q.a, this.random), right: null, why: '' };
+    const order = shuffle([0, 1, 2, 3], this.random);
+    s.q = { id: q.id, topic: q.topic, q: q.q, a: order.map(i => q.a[i]), order, right: null, why: '' };
     this.answers.clear();
     for (const p of s.players) Object.assign(p, { gained: 0, pick: -1, ms: 0, done: false });
     this.enter('read', readMs(q.q));

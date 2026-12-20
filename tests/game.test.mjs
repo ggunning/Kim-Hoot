@@ -3,7 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game, cleanState, pickQuestions, points, ranked, TOPIC_IDS, ANSWER_MS, ROUND_LENGTH } from '../js/game.js';
 import { QUESTIONS } from '../data/questions.js';
+import { QUESTIONS_DE } from '../data/questions.de.js';
 import { TOPICS } from '../data/study.js';
+import { STUDY_DE } from '../data/study.de.js';
+import { WORDS, localise, setLang } from '../js/i18n.js';
 
 // A pretend network with a pretend clock
 function world() {
@@ -40,6 +43,38 @@ test('the question bank is well formed', () => {
   }
   for (const t of TOPIC_IDS) assert.ok(QUESTIONS.filter(q => q.topic === t).length >= 2 * ROUND_LENGTH, t);
   assert.deepEqual(TOPICS.map(t => t.id), TOPIC_IDS);
+});
+
+test('everything is there in German too', () => {
+  assert.deepEqual(Object.keys(WORDS.de).sort(), Object.keys(WORDS.en).sort());
+  assert.deepEqual(Object.keys(QUESTIONS_DE).sort(), QUESTIONS.map(q => q.id).sort());
+  for (const [id, [q, a, why]] of Object.entries(QUESTIONS_DE)) {
+    assert.equal(a.length, 4, id);
+    assert.equal(new Set(a).size, 4, `${id} has the same answer twice`);
+    assert.ok(q && why && q.length <= 120 && why.length <= 160 && a.every(x => x && x.length <= 40), id);
+  }
+  for (const t of TOPICS) assert.deepEqual(STUDY_DE[t.id].sections.map(s => s[1].length), t.sections.map(s => s[1].length), t.id);
+});
+
+test('players with different languages see the same question', () => {
+  const w = world();
+  const a = w.add('hosthost1', { host: true });
+  const b = w.add('playerbb1');
+  w.run(4000);
+  a.startRound();
+  while (a.state.phase !== 'results') {
+    w.until(() => a.state.phase === 'reveal' && b.state.phase === 'reveal');
+    setLang('de');
+    const de = localise(b.state.q);
+    setLang('en');
+    const en = localise(b.state.q);
+    assert.equal(en.q, a.state.q.q);
+    assert.deepEqual([de.q, de.a[de.right], de.why], [QUESTIONS_DE[en.id][0], QUESTIONS_DE[en.id][1][0], QUESTIONS_DE[en.id][2]]);
+    w.until(() => a.state.phase !== 'reveal');
+  }
+  // A question this phone doesn't know yet is shown as it was sent
+  const odd = { id: 'kim-new', a: ['1', '2', '3', '4'], order: [0, 1, 2, 3], q: 'New?', right: 0, why: '' };
+  assert.equal(localise(odd), odd);
 });
 
 test('faster right answers score more', () => {
@@ -114,7 +149,7 @@ test('the game goes on when the host vanishes mid-question, and answers still co
   w.run(6000);
   assert.ok(!a.isHost);
   assert.equal([a, b, c].filter(g => g.isHost).length, 1);
-  w.until(() => b.state.phase === 'results', 300000);
+  w.until(() => b.state.phase === 'results', 450000);
 });
 
 test('nobody takes over while the host is alive and everyone is thinking', () => {

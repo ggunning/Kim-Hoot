@@ -7,6 +7,8 @@
 - **Create a game** and it shows up on everyone's home page. Friends can also join with the four-letter code or a link.
 - **Ten questions a round.** The answers stay hidden until it says *Draw!* A right answer scores 500 to 1,000 points, and the faster you are, the more you get. Totals carry over from round to round.
 - **Five topics**, or a mix of them all: Kim Jong Un, his father and grandfather, the geography of North Korea, the nuclear programme and the Korean War.
+- **English or German.** Each player picks their own language, and everyone can still play in the same game.
+- **Easier to read.** A setting for people with dyslexia: a plainer typeface, more space between letters, words and lines, softer colours and no ornaments. It stays on your device, so nobody else can see it.
 - **Study first.** Each topic has a short read and flashcards.
 - **Practise alone**, even without a connection.
 - **Install it** like any other app: *Install the app* on Android and computers, or *Share → Add to Home Screen* on iPhone.
@@ -19,7 +21,7 @@ The relays are open to anyone and come with no guarantees. Names and answers pas
 
 ## Adding questions
 
-They're all in [`data/questions.js`](data/questions.js). Put the right answer first, because the game shuffles them. The reading section is in [`data/study.js`](data/study.js).
+They're all in [`data/questions.js`](data/questions.js). Put the right answer first, because the game shuffles them. The reading section is in [`data/study.js`](data/study.js). The German versions are next to them, in [`data/questions.de.js`](data/questions.de.js) and [`data/study.de.js`](data/study.de.js), and the words on the buttons are in [`js/i18n.js`](js/i18n.js). `npm test` tells you if a translation is missing.
 
 ```sh
 npm start   # play at http://localhost:8090

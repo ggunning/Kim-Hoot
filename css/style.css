@@ -138,10 +138,13 @@ input::placeholder { color: #6d8582; font-weight: 400; }
 .status { min-height: 2.3rem; display: flex; align-items: center; }
 .status.shout { font: 400 1.7rem/1.1 var(--display); color: var(--red); text-transform: uppercase; }
 .answers { display: grid; gap: .6rem; perspective: 900px; }
-.answer { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .9rem; padding: 0 .9rem 0 0; min-height: 64px; text-align: left; align-items: center; overflow: hidden; font-size: 1.1rem; }
-.answer .letter { align-self: stretch; display: grid; place-items: center; font: 400 1.4rem/1 var(--display); background: rgb(20 48 47 / .13); }
+.answer { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 .9rem; align-content: center; padding: 0 .9rem 0 0; min-height: 64px; text-align: left; align-items: center; overflow: hidden; font-size: 1.1rem; }
+.answer .letter { grid-row: 1 / 3; align-self: stretch; min-height: 60px; display: grid; place-items: center; font: 400 1.4rem/1 var(--display); background: rgb(20 48 47 / .13); }
 .answer .text { padding: .7rem 0; }
-.answer .mark { font-size: .9rem; }
+.answer .mark { grid-column: 2; font-size: .9rem; font-weight: 400; }
+.answer .mark:empty { display: none; }
+.answer:has(.mark:not(:empty)) .text { padding: .5rem 0 0; }
+.answer .mark:not(:empty) { padding-bottom: .5rem; }
 .a0, .a0:hover { background: var(--salmon); }
 .a1, .a1:hover { background: var(--butter); }
 .a2, .a2:hover { background: var(--sky); }
@@ -174,6 +177,36 @@ input::placeholder { color: #6d8582; font-weight: 400; }
 .scores .me small { color: inherit; }
 .hero.small { max-width: 24rem; }
 @media (min-width: 700px) { .play .answers { grid-template-columns: 1fr 1fr; } .answer { min-height: 84px; } .ask { min-height: 2.3em; } }
+
+/* Language and text style */
+.settings { display: grid; gap: .5rem; }
+.page > .settings { gap: .5rem; margin-top: .4rem; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.choice > span { min-width: 4.7rem; font-size: .95rem; }
+.choice button { min-height: 44px; padding: .35rem .65rem; font-size: .95rem; }
+@media (max-width: 480px) { .easy .choice > span { flex-basis: 100%; } }
+.easy .choice > * { font-size: .85rem; letter-spacing: .02em; word-spacing: .05em; }
+.choice [aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+/* Easier to read: one plain, open typeface, more space between letters,
+   words and lines, softer contrast, short lines, no capitals, no crossed-out
+   words and no ornaments. Follows the British Dyslexia Association's style
+   guide. */
+.easy { --display: 'Lexend', Verdana, sans-serif; --body: 'Lexend', Verdana, sans-serif; --ink: #1d3534; --paper: #f7f5ea; --ground: #e6eee6;
+  font-size: 1.125rem; line-height: 1.75; letter-spacing: .035em; word-spacing: .16em; }
+.easy :is(h1, h2, .subjects b, .ticket strong, .status.shout, .verdict, .seconds, .place) { font-weight: 700; line-height: 1.35; text-wrap: wrap; }
+.easy :is(button, .button, input) { letter-spacing: inherit; word-spacing: inherit; line-height: 1.45; }
+.easy h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+.easy h2, .easy .subjects b { font-size: 1.3rem; }
+.easy .poster h1 { font-size: clamp(2.4rem, 12vw, 5rem); letter-spacing: 0; }
+.easy .ask { font-size: clamp(1.3rem, 5.4vw, 1.75rem); font-weight: 600; line-height: 1.5; }
+.easy :is(.read p, .lead, .why, .fact p) { max-width: 60ch; text-wrap: wrap; }
+.easy .read section p + p { margin-top: .5rem; }
+.easy .ko { display: none; }
+.easy .status.shout { text-transform: none; }
+.easy .answers .answer.wrong .text { text-decoration: none; }
+.easy .ticket strong { font-size: clamp(3rem, 16vw, 5rem); letter-spacing: .12em; }
+.easy .cards .back { gap: .5rem; }
 
 #reconnect { display: none; position: fixed; inset: auto 0 0; background: var(--ink); color: #fff; padding: .8rem 1.2rem calc(.8rem + env(safe-area-inset-bottom)); text-align: center; z-index: 5; }
 .waiting #reconnect { display: block; }

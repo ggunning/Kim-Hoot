@@ -2,7 +2,7 @@
 // page as text, never as HTML.
 
 import { QUESTIONS } from '../data/questions.js';
-import { TOPICS } from '../data/study.js';
+import { LANGUAGES, bank, decimal, getLang, localise, num, setLang, t, topics } from './i18n.js';
 import { Game, cleanCode, cleanName, cleanState, ranked, shuffle, ANSWER_MS, FACES } from './game.js';
 import { Net, newCode, newId } from './net.js';
 import { Mosaic, PICTURES, sweep, COLS, ROWS } from './mosaic.js';
@@ -10,11 +10,8 @@ import { face } from './faces.js';
 import { isMuted, play, setMuted, unlock } from './sound.js';
 
 const LETTERS = ['가', '나', '다', '라'];
-const MIX = { id: 'mix', name: 'Everything', ko: '모두', line: 'A mix of all five topics' };
-const ALL_TOPICS = [MIX, ...TOPICS];
-const topicOf = id => ALL_TOPICS.find(t => t.id === id) || MIX;
-const num = n => n.toLocaleString('en-GB');
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const allTopics = () => [{ id: 'mix', name: t('mix'), ko: '모두' }, ...topics()];
+const topicName = id => (allTopics().find(x => x.id === id) || allTopics()[0]).name;
 
 /* ---------- Small helpers ---------- */
 
@@ -40,6 +37,11 @@ const session = {
   set(v) { try { sessionStorage.setItem('kh-game', JSON.stringify(v)); } catch { /* private mode */ } },
   clear() { sessionStorage.removeItem('kh-game'); },
 };
+
+let easy = store.get('easy', false) === true;
+const setEasy = v => { easy = v; document.documentElement.classList.toggle('easy', v); };
+setEasy(easy);
+setLang(store.get('lang', /^de/i.test(navigator.language) ? 'de' : 'en'));
 
 const main = document.querySelector('main');
 const live = document.getElementById('live');
@@ -73,20 +75,51 @@ function show(key, build) {
 
 function soundButton() {
   const b = h('button', { class: 'quiet', type: 'button', onclick: () => { setMuted(!isMuted()); label(); } });
-  const label = () => { b.textContent = isMuted() ? 'Sound off' : 'Sound on'; };
+  const label = () => { b.textContent = t(isMuted() ? 'soundOff' : 'soundOn'); };
   label();
   return b;
+}
+
+// Language and text style. Kept on this device and never sent to anyone.
+function settings() {
+  const choice = (legend, options, now, pick) => h('div', { class: 'choice', role: 'group', 'aria-label': legend },
+    h('span', {}, legend),
+    options.map(([value, label]) => h('button', {
+      type: 'button', 'aria-pressed': String(value === now),
+      onclick: e => {
+        const index = [...document.querySelectorAll('.settings button')].indexOf(e.currentTarget);
+        pick(value);
+        redraw();
+        document.querySelectorAll('.settings button')[index]?.focus({ preventScroll: true });
+      },
+    }, label)));
+  return h('section', { class: 'settings' },
+    choice(t('language'), LANGUAGES, getLang(), v => { store.set('lang', v); setLang(v); }),
+    choice(t('text'), [[false, t('standard')], [true, t('easy')]], easy, v => { store.set('easy', v); setEasy(v); }));
+}
+
+const quietNote = () => { document.getElementById('reconnect').textContent = t('quiet'); };
+quietNote();
+
+function redraw() {
+  const at = scrollY;
+  view?.stop?.();
+  view = null;
+  quietNote();
+  if (game) draw(); else route();
+  scrollTo(0, at);
 }
 
 const bar = (...kids) => h('header', { class: 'bar' }, kids);
 
 function topicPicker(current, onPick, legend) {
-  const buttons = ALL_TOPICS.map(t => h('button', {
-    type: 'button', class: 'topic', 'aria-pressed': String(t.id === current), onclick: () => onPick(t.id),
-  }, h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name)));
+  const all = allTopics();
+  const buttons = all.map(x => h('button', {
+    type: 'button', class: 'topic', 'aria-pressed': String(x.id === current), onclick: () => onPick(x.id),
+  }, h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name)));
   return {
     el: h('section', {}, h('h2', {}, legend), h('div', { class: 'topics' }, buttons)),
-    set: id => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(ALL_TOPICS[i].id === id))),
+    set: id => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(all[i].id === id))),
   };
 }
 
@@ -97,7 +130,7 @@ function scoreRows(players, by = 'score', limit = Infinity) {
   return shown.map(({ p, place }) => h('li', { class: p.id === me.id ? 'me' : '' },
     h('span', { class: 'place' }, String(place)),
     face(p.face),
-    h('span', { class: 'who' }, p.name, p.id === me.id && h('small', {}, ' (you)'), p.away && h('small', {}, ' (left)')),
+    h('span', { class: 'who' }, p.name, p.id === me.id && h('small', {}, t('you')), p.away && h('small', {}, t('left'))),
     p.gained > 0 && by === 'score' && game.state.phase === 'reveal' && h('span', { class: 'gain' }, `+${p.gained}`),
     h('span', { class: 'score' }, num(p[by]))));
 }
@@ -112,52 +145,53 @@ function home(message) {
     const hero = h('canvas', { class: 'hero', 'aria-hidden': 'true' });
     const problem = h('p', { class: 'problem', role: 'alert' }, message || '');
     const name = h('input', {
-      id: 'name', maxLength: 16, autocomplete: 'off', spellcheck: false, value: me.name, placeholder: 'Comrade…',
+      id: 'name', maxLength: 16, autocomplete: 'off', spellcheck: false, value: me.name, placeholder: t('nameHolder'),
       oninput: () => { me.name = name.value.trim() ? cleanName(name.value) : ''; store.set('name', me.name); problem.textContent = ''; },
     });
     const look = h('button', {
-      type: 'button', class: 'look', 'aria-label': 'Change your picture',
+      type: 'button', class: 'look', 'aria-label': t('look'),
       onclick: () => { me.face = (me.face + 1) % FACES; store.set('face', me.face); look.replaceChildren(face(me.face)); },
     }, face(me.face));
     const named = then => () => {
-      if (!me.name) { problem.textContent = 'Type a name first, so the others know who you are.'; name.focus(); return; }
+      if (!me.name) { problem.textContent = t('nameFirst'); name.focus(); return; }
       then();
     };
 
     const list = h('div', { class: 'games' });
     const codeBox = h('input', {
       id: 'code', maxLength: 4, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'ABCD',
-      'aria-label': 'Game code',
+      'aria-label': t('gameCode'),
     });
     const joinCode = h('form', {
       class: 'code-form',
       onsubmit: e => {
         e.preventDefault();
         const c = cleanCode(codeBox.value);
-        if (!c) { problem.textContent = 'A game code is four letters, with no vowels.'; codeBox.focus(); return; }
+        if (!c) { problem.textContent = t('badCode'); codeBox.focus(); return; }
         named(() => join(c))();
       },
-    }, h('label', { htmlFor: 'code' }, 'Got a code?'), codeBox, h('button', { type: 'submit' }, 'Join'));
+    }, h('label', { htmlFor: 'code' }, t('gotCode')), codeBox, h('button', { type: 'submit' }, t('join')));
 
     const install = h('div', { class: 'install' });
 
     const el = h('div', { class: 'home' },
       h('div', { class: 'poster' }, hero,
         h('h1', {}, 'Kim-Hoot'),
-        h('p', { class: 'lead' }, 'The quick-draw quiz about Kim Jong Un, his family, his country and his bombs.')),
+        h('p', { class: 'lead' }, t('lead'))),
       h('div', { class: 'desk' },
-        h('section', { class: 'you' }, h('label', { htmlFor: 'name' }, 'Your name'),
+        settings(),
+        h('section', { class: 'you' }, h('label', { htmlFor: 'name' }, t('yourName')),
           h('div', { class: 'name-row' }, look, name),
-          h('p', { class: 'hint' }, 'Other players can see it, so a nickname is best.')),
+          h('p', { class: 'hint' }, t('nameHint'))),
         problem,
         h('div', { class: 'go' },
-          h('button', { type: 'button', class: 'primary', onclick: named(create) }, 'Create a game'),
-          h('button', { type: 'button', onclick: () => practise('mix') }, 'Practise alone')),
-        h('section', {}, h('h2', {}, 'Open games'), list, joinCode),
-        h('section', {}, h('h2', {}, 'Study first'),
-          h('p', {}, 'Read up on a topic and the answers will come to you.'),
-          h('ul', { class: 'subjects' }, TOPICS.map(t => h('li', {}, h('a', { href: `#study/${t.id}` },
-            h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name), h('span', {}, t.line)))))),
+          h('button', { type: 'button', class: 'primary', onclick: named(create) }, t('create')),
+          h('button', { type: 'button', onclick: () => practise('mix') }, t('practise'))),
+        h('section', {}, h('h2', {}, t('openGames')), list, joinCode),
+        h('section', {}, h('h2', {}, t('studyFirst')),
+          h('p', {}, t('studyWhy')),
+          h('ul', { class: 'subjects' }, topics().map(x => h('li', {}, h('a', { href: `#study/${x.id}` },
+            h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name), h('span', {}, x.line)))))),
         install));
 
     const m = new Mosaic(hero, COLS, ROWS);
@@ -171,13 +205,13 @@ function home(message) {
       const now = JSON.stringify([games, net.ready, navigator.onLine]);
       if (now !== drawn) {
         drawn = now;
-        if (!net.ready) list.replaceChildren(h('p', { class: 'empty' }, navigator.onLine ? 'Looking for games…' : 'You’re offline. You can still practise alone and study.'));
-        else if (!games.length) list.replaceChildren(h('p', { class: 'empty' }, 'Nobody is hosting right now. Create a game and everyone will see it here.'));
+        if (!net.ready) list.replaceChildren(h('p', { class: 'empty' }, t(navigator.onLine ? 'looking' : 'offline')));
+        else if (!games.length) list.replaceChildren(h('p', { class: 'empty' }, t('noGames')));
         else {
           list.replaceChildren(...games.map(g => h('button', { type: 'button', class: 'game', onclick: named(() => join(g.code)) },
-            h('b', {}, `${g.host}’s game`),
-            h('span', {}, `${topicOf(g.topic).name}, ${plural(g.players, 'player')}${g.playing ? ', already playing' : ''}`),
-            h('span', { class: 'join' }, 'Join'))));
+            h('b', {}, t('gameOf', g.host)),
+            h('span', {}, `${topicName(g.topic)}, ${t('players', g.players)}${g.playing ? `, ${t('playing')}` : ''}`),
+            h('span', { class: 'join' }, t('join')))));
         }
       }
       const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -186,8 +220,8 @@ function home(message) {
       if (install.dataset.for !== want) {
         install.dataset.for = want;
         install.replaceChildren(...(want === 'button'
-          ? [h('button', { type: 'button', onclick: async () => { const e = installEvent; installEvent = null; await e?.prompt(); home(); } }, 'Install the app')]
-          : want === 'iphone' ? [h('p', { class: 'hint' }, 'To install it on this phone, tap Share, then Add to Home Screen.')] : []));
+          ? [h('button', { type: 'button', onclick: async () => { const e = installEvent; installEvent = null; await e?.prompt(); home(); } }, t('install'))]
+          : want === 'iphone' ? [h('p', { class: 'hint' }, t('installIphone'))] : []));
       }
     };
     net.onStatus = () => { if (view?.key === 'home') update(); };
@@ -202,17 +236,17 @@ function home(message) {
 
 function studyIndex() {
   show('study', () => h('div', { class: 'page' },
-    bar(h('a', { class: 'quiet', href: '#' }, 'Home')),
-    h('h1', {}, 'Study'),
-    h('p', { class: 'lead' }, 'Five short reads. Every question in the quiz is answered in them or in the flashcards underneath.'),
-    h('ul', { class: 'subjects' }, TOPICS.map(t => h('li', {}, h('a', { href: `#study/${t.id}` },
-      h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name), h('span', {}, t.line)))))));
+    bar(h('a', { class: 'quiet', href: '#' }, t('home'))),
+    h('h1', {}, t('study')),
+    h('p', { class: 'lead' }, t('studyLead')),
+    h('ul', { class: 'subjects' }, topics().map(x => h('li', {}, h('a', { href: `#study/${x.id}` },
+      h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name), h('span', {}, x.line)))))));
 }
 
-function studyTopic(t) {
-  show(`study/${t.id}`, () => {
+function studyTopic(x) {
+  show(`study/${x.id}`, () => {
     const cards = h('div', { class: 'cards' });
-    const deal = () => cards.replaceChildren(...shuffle(QUESTIONS.filter(q => q.topic === t.id)).map(q => {
+    const deal = () => cards.replaceChildren(...shuffle(bank(x.id)).map(q => {
       const back = h('span', { class: 'back', hidden: true }, h('b', {}, q.a[0]), h('span', {}, q.why));
       const card = h('button', {
         type: 'button', 'aria-expanded': 'false',
@@ -221,21 +255,22 @@ function studyTopic(t) {
       return card;
     }));
     deal();
-    const at = TOPICS.indexOf(t), after = TOPICS[(at + 1) % TOPICS.length];
+    const all = topics(), after = all[(all.findIndex(y => y.id === x.id) + 1) % all.length];
     return h('article', { class: 'page read' },
-      bar(h('a', { class: 'quiet', href: '#study' }, 'All topics'), h('a', { class: 'quiet', href: '#' }, 'Home')),
-      h('p', { class: 'ko big', lang: 'ko' }, t.ko),
-      h('h1', {}, t.name),
-      h('p', { class: 'lead' }, t.line),
-      t.sections.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map(p => h('p', {}, p)))),
-      h('section', {}, h('h2', {}, 'Flashcards'),
-        h('p', {}, 'Tap a question to see the answer.'), cards,
-        h('button', { type: 'button', onclick: deal }, 'Shuffle the cards')),
-      h('section', {}, h('h2', {}, 'Read more'),
-        h('ul', { class: 'links' }, t.links.map(([text, url]) => h('li', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, text))))),
+      bar(h('a', { class: 'quiet', href: '#study' }, t('allTopics')), h('a', { class: 'quiet', href: '#' }, t('home'))),
+      settings(),
+      h('p', { class: 'ko big', lang: 'ko' }, x.ko),
+      h('h1', {}, x.name),
+      h('p', { class: 'lead' }, x.line),
+      x.sections.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map(p => h('p', {}, p)))),
+      h('section', {}, h('h2', {}, t('flashcards')),
+        h('p', {}, t('flashHint')), cards,
+        h('button', { type: 'button', onclick: deal }, t('shuffle'))),
+      h('section', {}, h('h2', {}, t('readMore')),
+        h('ul', { class: 'links' }, x.links.map(([text, url]) => h('li', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, text))))),
       h('div', { class: 'go' },
-        h('button', { type: 'button', class: 'primary', onclick: () => practise(t.id) }, 'Practise this topic'),
-        h('a', { class: 'button', href: `#study/${after.id}` }, `Next: ${after.name}`)));
+        h('button', { type: 'button', class: 'primary', onclick: () => practise(x.id) }, t('practiseTopic')),
+        h('a', { class: 'button', href: `#study/${after.id}` }, t('nextTopic', after.name))));
   });
 }
 
@@ -295,7 +330,7 @@ function ended(why) {
   session.clear();
   game = null;
   code = null;
-  endMessage = { removed: 'The host removed you from that game.', over: 'That game is over: the host left.' }[why] || '';
+  endMessage = why === 'removed' || why === 'over' ? t(why) : '';
   if (location.hash === '#game') location.hash = '';
   else route();
 }
@@ -303,7 +338,7 @@ function ended(why) {
 function leave() {
   const s = game?.state;
   const playing = s && code && !['lobby', 'results'].includes(s.phase);
-  if (playing && !confirm('Leave this game? You will lose your place.')) return false;
+  if (playing && !confirm(t('confirmLeave'))) return false;
   if (game) game.leave();
   return true;
 }
@@ -324,15 +359,16 @@ function draw() {
 }
 
 function cue(s) {
-  if (s.phase === 'read') say(`Question ${s.qi + 1}. ${s.q.q}`);
-  if (s.phase === 'draw') { play('draw'); navigator.vibrate?.(30); lastSecond = 99; say('Draw!'); }
+  const q = s.q && localise(s.q);
+  if (s.phase === 'read') say(t('sayQuestion', s.qi + 1, q.q));
+  if (s.phase === 'draw') { play('draw'); navigator.vibrate?.(30); lastSecond = 99; say(t('draw')); }
   if (s.phase === 'results') play('end');
   if (s.phase === 'reveal') {
     const mine = game.self;
     const won = mine?.gained > 0;
     play(won ? 'right' : 'wrong');
     navigator.vibrate?.(won ? [40, 40, 80] : 200);
-    say(`${won ? `Right, ${mine.gained} points.` : 'No points.'} The answer is ${s.q.a[s.q.right]}. ${s.q.why}`);
+    say(`${won ? t('sayRight', mine.gained) : t('sayNone')} ${t('sayAnswer', q.a[s.q.right])} ${q.why}`);
   }
 }
 
@@ -340,29 +376,29 @@ const leaveButton = text => h('button', { type: 'button', class: 'quiet', onclic
 
 function searching() {
   show(`search:${code}`, () => {
-    const note = h('p', { class: 'lead' }, 'Asking the host to let you in…');
+    const note = h('p', { class: 'lead' }, t('asking'));
     const timer = setTimeout(() => {
       note.textContent = net.ready
-        ? 'Nobody answered. Check the four letters, or the game may have finished.'
-        : 'Can’t reach the other players. Check your internet connection.';
+        ? t('nobody')
+        : t('noNet');
     }, 9000);
-    return { el: h('div', { class: 'page' }, bar(leaveButton('Back')), h('h1', {}, `Game ${code}`), note), stop: () => clearTimeout(timer) };
+    return { el: h('div', { class: 'page' }, bar(leaveButton(t('back'))), h('h1', {}, t('game', code)), note), stop: () => clearTimeout(timer) };
   });
 }
 
 async function invite(button) {
   const url = `${location.origin}${location.pathname}#join/${code}`;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-    navigator.share({ title: 'Kim-Hoot', text: `Join my Kim-Hoot game with the code ${code}`, url }).catch(() => {});
+    navigator.share({ title: 'Kim-Hoot', text: t('inviteText', code), url }).catch(() => {});
     return;
   }
   try {
     await navigator.clipboard.writeText(url);
-    button.textContent = 'Link copied';
+    button.textContent = t('copied');
   } catch {
     button.textContent = url;
   }
-  setTimeout(() => { button.textContent = 'Invite friends'; }, 4000);
+  setTimeout(() => { button.textContent = t('invite'); }, 4000);
 }
 
 function lobby() {
@@ -370,14 +406,13 @@ function lobby() {
   show(`lobby:${host}`, () => {
     const people = h('ul', { class: 'people' });
     const count = h('h2', {});
-    const picker = host && topicPicker(game.state.topic, t => game.setTopic(t), 'Topic');
+    const picker = host && topicPicker(game.state.topic, t => game.setTopic(t), t('topic'));
     const wait = h('p', { class: 'lead' });
-    const start = h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, 'Start the round');
+    const start = h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, t('start'));
     const hidden = h('input', { type: 'checkbox', checked: game.state.open, onchange: () => { store.set('open', hidden.checked); game.setOpen(hidden.checked); net.adNow?.(); } });
     const fact = h('p', {});
     const tell = () => {
-      const t = game?.state?.topic;
-      const q = shuffle(QUESTIONS.filter(x => t === 'mix' || x.topic === t))[0];
+      const q = game?.state && shuffle(bank(game.state.topic))[0];
       if (q) fact.replaceChildren(h('b', {}, q.q), h('br'), `${q.a[0]}. ${q.why}`);
     };
     tell();
@@ -389,26 +424,27 @@ function lobby() {
       const now = JSON.stringify(s.players.map(p => [p.id, p.name, p.face, p.away]));
       if (now !== drawn) {
         drawn = now;
-        count.textContent = plural(s.players.length, 'player');
+        count.textContent = t('players', s.players.length);
         people.replaceChildren(...s.players.map(p => h('li', { class: p.away ? 'away' : '' }, face(p.face),
-          h('span', {}, p.name, p.id === me.id && h('small', {}, ' (you)'), p.id === s.host && p.id !== me.id && h('small', {}, ' (host)')),
-          host && p.id !== me.id && h('button', { type: 'button', class: 'quiet', 'aria-label': `Remove ${p.name}`, onclick: () => game.remove(p.id) }, 'Remove'))));
+          h('span', {}, p.name, p.id === me.id && h('small', {}, t('you')), p.id === s.host && p.id !== me.id && h('small', {}, t('host'))),
+          host && p.id !== me.id && h('button', { type: 'button', class: 'quiet', 'aria-label': t('removeWho', p.name), onclick: () => game.remove(p.id) }, t('remove')))));
       }
       picker?.set?.(s.topic);
-      const boss = s.players.find(p => p.id === s.host)?.name || 'the host';
-      wait.textContent = `Waiting for ${boss} to start. Topic: ${topicOf(s.topic).name}.`;
+      const boss = s.players.find(p => p.id === s.host)?.name || t('theHost');
+      wait.textContent = t('waitStart', boss, topicName(s.topic));
     };
     update();
     return {
       el: h('div', { class: 'page' },
-        bar(leaveButton(host ? 'Close' : 'Leave'), soundButton()),
-        h('div', { class: 'ticket' }, h('span', {}, 'Game code'), h('strong', {}, code),
-          h('button', { type: 'button', onclick: e => invite(e.currentTarget) }, 'Invite friends')),
-        host ? h('label', { class: 'check' }, hidden, h('span', {}, 'Show this game to everyone under “Open games”')) : wait,
+        bar(leaveButton(t(host ? 'close' : 'leave')), soundButton()),
+        h('div', { class: 'ticket' }, h('span', {}, t('gameCode')), h('strong', {}, code),
+          h('button', { type: 'button', onclick: e => invite(e.currentTarget) }, t('invite'))),
+        host ? h('label', { class: 'check' }, hidden, h('span', {}, t('listed'))) : wait,
         h('section', {}, count, people),
         picker?.el,
         host && h('div', { class: 'go sticky' }, start),
-        h('section', { class: 'fact' }, h('h2', {}, 'While you wait'), fact)),
+        h('section', { class: 'fact' }, h('h2', {}, t('wait')), fact),
+        settings()),
       update, stop: () => clearInterval(timer),
     };
   });
@@ -423,32 +459,33 @@ function question() {
     const seconds = h('span', { class: 'seconds' });
     const status = h('p', { class: 'status' });
     const after = h('div', { class: 'after' });
-    const buttons = s0.q.a.map((text, i) => h('button', {
+    const asked = localise(s0.q);
+    const buttons = asked.a.map((text, i) => h('button', {
       type: 'button', class: `answer a${i}`, disabled: true, onclick: () => { if (game.answer(i)) play('pick'); },
-    }, h('span', { class: 'letter', lang: 'ko' }, LETTERS[i]), h('span', { class: 'text' }), h('span', { class: 'mark' })));
+    }, h('span', { class: 'letter', lang: easy ? null : 'ko' }, easy ? 'ABCD'[i] : LETTERS[i]), h('span', { class: 'text' }), h('span', { class: 'mark' })));
     const score = h('span', { class: 'mine' });
 
     let was = '';
     const update = () => {
       const s = game.state, mine = game.self, pick = game.myPick;
-      score.textContent = mine ? `${num(mine.score)} points` : '';
+      score.textContent = mine ? t('points', num(mine.score)) : '';
       const waiting = s.players.filter(p => !p.away && !p.done).length;
-      if (s.phase === 'read') status.textContent = 'Get ready…';
+      if (s.phase === 'read') status.textContent = t('ready');
       else if (s.phase === 'draw') {
-        status.textContent = pick < 0 ? 'Draw!' : `Locked in after ${(game.mine.ms / 1000).toFixed(1)} seconds.${waiting && code ? ` Waiting for ${waiting} more.` : ''}`;
+        status.textContent = pick < 0 ? t('draw') : t('locked', decimal(game.mine.ms / 1000)) + (waiting && code ? t('waitMore', waiting) : '');
       }
       status.classList.toggle('shout', s.phase === 'draw' && pick < 0);
       buttons.forEach((b, i) => {
         const open = s.phase !== 'read';
         b.classList.toggle('closed', !open);
-        b.querySelector('.text').textContent = open ? s.q.a[i] : '';
+        b.querySelector('.text').textContent = open ? asked.a[i] : '';
         b.disabled = s.phase !== 'draw' || pick >= 0;
         b.classList.toggle('picked', pick === i);
         if (s.phase === 'reveal') {
           const chosen = (mine?.pick ?? -1) === i;
           b.classList.toggle('right', s.q.right === i);
           b.classList.toggle('wrong', chosen && s.q.right !== i);
-          b.querySelector('.mark').textContent = s.q.right === i ? (chosen ? 'You got it' : 'Right answer') : chosen ? 'Your pick' : '';
+          b.querySelector('.mark').textContent = s.q.right === i ? t(chosen ? 'gotIt' : 'rightAnswer') : chosen ? t('yourPick') : '';
         }
       });
       if (s.phase === 'reveal') {
@@ -456,23 +493,23 @@ function question() {
         if (now === was) return;
         was = now;
         const won = mine?.gained > 0;
-        status.textContent = won ? `+${mine.gained}` : mine?.pick >= 0 ? 'Wrong' : 'Too slow';
+        status.textContent = won ? `+${mine.gained}` : t(mine?.pick >= 0 ? 'wrong' : 'slow');
         status.className = `status verdict ${won ? 'yes' : 'no'}`;
         seconds.textContent = '';
         nextBar = h('span', {});
         const last = s.qi + 1 >= s.count;
         after.replaceChildren(...[
-          h('p', { class: 'why' }, s.q.why),
+          h('p', { class: 'why' }, localise(s.q).why),
           code && h('ol', { class: 'scores' }, scoreRows(s.players, 'score', 5)),
-          game.isHost && h('div', { class: 'go sticky' }, h('button', { type: 'button', class: 'primary next', onclick: () => game.next() }, last ? 'See the result' : 'Next question', nextBar)),
+          game.isHost && h('div', { class: 'go sticky' }, h('button', { type: 'button', class: 'primary next', onclick: () => game.next() }, t(last ? 'seeResult' : 'nextQuestion'), nextBar)),
           !game.isHost && h('div', { class: 'next thin' }, nextBar)].filter(Boolean));
         timerCards?.show(() => (won ? 'green' : 'mint'), x => x * 12);
       }
     };
     const el = h('div', { class: 'page play' },
-      bar(leaveButton('Leave'), soundButton(), score),
-      h('p', { class: 'count' }, `Question ${s0.qi + 1} of ${s0.count}`, h('span', {}, topicOf(s0.q.topic).name)),
-      h('h1', { class: 'ask' }, s0.q.q),
+      bar(leaveButton(t('leave')), soundButton(), score),
+      h('p', { class: 'count' }, t('question', s0.qi + 1, s0.count), h('span', {}, topicName(s0.q.topic))),
+      h('h1', { class: 'ask' }, asked.q),
       h('div', { class: 'clock' }, strip, seconds),
       status,
       h('div', { class: 'answers' }, buttons),
@@ -509,13 +546,13 @@ function results() {
     const order = ranked(s0.players), mine = game.self;
     const best = order[0], draws = order.filter(p => p.score === best?.score).length > 1;
     let title, record = '';
-    if (code) title = !best?.score ? 'Nobody scored' : draws ? 'It’s a tie' : best.id === me.id ? 'You win!' : `${best.name} wins!`;
+    if (code) title = !best?.score ? t('nobodyScored') : draws ? t('tie') : best.id === me.id ? t('youWin') : t('wins', best.name);
     else {
-      title = `${mine.right} out of ${s0.count}`;
+      title = t('outOf', mine.right, s0.count);
       const old = store.get(`best-${s0.topic}`, 0);
-      if (mine.score > old) { store.set(`best-${s0.topic}`, mine.score); record = old ? `A new record. Your best was ${num(old)}.` : ''; } else record = `Your best is ${num(old)}.`;
+      if (mine.score > old) { store.set(`best-${s0.topic}`, mine.score); record = old ? t('newRecord', num(old)) : ''; } else record = t('best', num(old));
     }
-    const picker = host && topicPicker(s0.topic, t => game.setTopic(t), 'Play another round');
+    const picker = host && topicPicker(s0.topic, t => game.setTopic(t), t('again'));
     const wait = h('p', { class: 'lead' });
     const poster = h('canvas', { class: 'hero small', 'aria-hidden': 'true' });
     const table = h('ol', { class: 'scores' });
@@ -525,18 +562,19 @@ function results() {
       table.replaceChildren(...scoreRows(s.players));
       totals.replaceChildren(...scoreRows(s.players, 'total'));
       picker?.set?.(s.topic);
-      wait.textContent = `Waiting for ${s.players.find(p => p.id === s.host)?.name || 'the host'} to start another round.`;
+      wait.textContent = t('waitRound', s.players.find(p => p.id === s.host)?.name || t('theHost'));
     };
     const el = h('div', { class: 'page' },
-      bar(leaveButton(code ? 'Leave' : 'Home'), soundButton()),
+      bar(leaveButton(t(code ? 'leave' : 'home')), soundButton()),
       poster,
       h('h1', {}, title),
-      h('p', { class: 'lead' }, mine ? `You got ${mine.right} right and scored ${num(mine.score)} points. ` : '', record),
-      code && h('section', {}, h('h2', {}, `Round ${s0.round}`), table),
-      code && s0.round > 1 && h('section', {}, h('h2', {}, 'All rounds together'), totals),
+      h('p', { class: 'lead' }, mine ? t('youGot', mine.right, num(mine.score)) : '', record),
+      code && h('section', {}, h('h2', {}, t('round', s0.round)), table),
+      code && s0.round > 1 && h('section', {}, h('h2', {}, t('allRounds')), totals),
       host ? [picker.el, h('div', { class: 'go' },
-        h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, 'Start the round'),
-        !code && h('a', { class: 'button', href: s0.topic === 'mix' ? '#study' : `#study/${s0.topic}` }, 'Study'))] : wait);
+        h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, t('start')),
+        !code && h('a', { class: 'button', href: s0.topic === 'mix' ? '#study' : `#study/${s0.topic}` }, t('study')))] : wait,
+      settings());
     const m = new Mosaic(poster, COLS, ROWS);
     requestAnimationFrame(() => m.show(PICTURES[best?.id === me.id ? 0 : 1], sweep[1]));
     update();
@@ -558,12 +596,12 @@ function route() {
   endMessage = '';
   const [page, arg] = hash.split('/');
   if (page === 'study') {
-    const t = TOPICS.find(x => x.id === arg);
-    if (t) studyTopic(t); else studyIndex();
+    const x = topics().find(y => y.id === arg);
+    if (x) studyTopic(x); else studyIndex();
   } else if (page === 'join' && cleanCode(arg)) {
     const c = cleanCode(arg);
     if (me.name) { history.replaceState(null, '', location.pathname + location.search); join(c); return; }
-    home(`Type your name, then tap Join to enter game ${c}.`);
+    home(t('typeNameToJoin', c));
     const box = document.getElementById('code');
     if (box) box.value = c;
     document.getElementById('name')?.focus();
