@@ -131,7 +131,7 @@ input::placeholder { color: #6d8582; font-weight: 400; }
 
 /* Playing */
 .play { gap: .7rem; }
-.count { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.count { font-size: 1rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .count span { color: var(--soft); }
 .ask { font-size: clamp(1.3rem, 5.4vw, 1.75rem); font-weight: 600; line-height: 1.5; min-height: 4.5em; display: flex; align-items: center; }
 .clock { display: flex; align-items: center; gap: .6rem; }
@@ -140,12 +140,11 @@ input::placeholder { color: #6d8582; font-weight: 400; }
 .status { min-height: 2.3rem; display: flex; align-items: center; }
 .status.shout { font: 700 1.6rem/1.35 var(--body); color: var(--red); }
 .answers { display: grid; gap: .6rem; perspective: 900px; }
-.answer { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 .9rem; align-content: center; padding: 0 .9rem 0 0; min-height: 64px; text-align: left; align-items: center; overflow: hidden; font-size: 1.1rem; }
-.answer .letter { grid-row: 1 / 3; align-self: stretch; min-height: 60px; display: grid; place-items: center; font: 600 1.3rem/1 var(--body); background: rgb(20 48 47 / .13); }
+.answer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-content: stretch; padding: 0 .9rem 0 3.9rem; min-height: 64px; text-align: left; align-items: center; overflow: hidden; font-size: 1.1rem; }
+.answer .letter { position: absolute; inset: 0 auto 0 0; width: 3rem; display: grid; place-items: center; font: 600 1.3rem/1 var(--body); background: rgb(20 48 47 / .13); }
 .answer .text { padding: .7rem 0; }
-.answer .mark { grid-column: 2; font-size: .9rem; font-weight: 400; }
+.answer .mark { font-size: .9rem; font-weight: 400; }
 .answer .mark:empty { display: none; }
-.answers:not(.gallery) .answer:has(.mark:empty) .text { grid-row: 1 / 3; }
 .answer:has(.mark:not(:empty)) .text { padding: .5rem 0 0; }
 .answer .mark:not(:empty) { padding-bottom: .5rem; }
 .a0, .a0:hover { background: var(--salmon); }
@@ -188,6 +187,7 @@ input::placeholder { color: #6d8582; font-weight: 400; }
 .exhibit .picture { height: clamp(96px, 17dvh, 250px); }
 /* Photos need more room than drawings */
 .exhibit .photo { height: clamp(130px, 22dvh, 340px); background: var(--ink); }
+@media (min-width: 700px) { .exhibit .photo { height: clamp(180px, 34dvh, 400px); } }
 .picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .gallery .picture img { object-fit: cover; }
 .pictured .ask { min-height: 3em; }
@@ -196,18 +196,17 @@ input::placeholder { color: #6d8582; font-weight: 400; }
   .pictured { gap: .5rem; }
   .pictured .answers { gap: .45rem; }
   .pictured .answers:not(.gallery) .answer { min-height: 52px; }
-  .pictured .answers:not(.gallery) .letter { min-height: 48px; }
   .pictured .answers:not(.gallery) .text { padding: .45rem 0; line-height: 1.2; }
   .pictured .ask { font-size: 1.15rem; line-height: 1.4; min-height: 2.8em; }
 }
 .play .gallery { grid-template-columns: 1fr 1fr; }
-.gallery .answer { position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; padding: .6rem; align-content: center; justify-items: center; text-align: center; }
-.gallery .answer .letter { grid-area: auto; position: absolute; left: 0; top: 0; min-height: 0; width: 2rem; height: 2rem; font-size: 1.05rem; background: var(--ink); color: #fff; z-index: 1; border-radius: 0 0 3px 0; }
+.gallery .answer { padding: .6rem; justify-items: center; text-align: center; }
+.gallery .answer .letter { bottom: auto; width: 2rem; height: 2rem; font-size: 1.05rem; background: var(--ink); color: #fff; z-index: 1; border-radius: 0 0 3px 0; }
 .gallery .picture { width: 100%; height: clamp(84px, 14dvh, 150px); }
 .gallery .closed .picture { visibility: hidden; }
 .gallery .answer .text { padding: .4rem 0 0; }
 .gallery .answer .text:empty { display: none; }
-.gallery .answer .mark { grid-area: auto; padding: 0; line-height: 1.3; }
+.gallery .answer .mark { padding: 0; line-height: 1.3; }
 .cards .picture { height: 150px; max-width: 100%; }
 .cards .back .picture { height: 100px; width: 150px; }
 
