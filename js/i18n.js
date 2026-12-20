@@ -24,7 +24,7 @@ export const WORDS = {
     gameOf: n => `${n}’s game`, players: n => `${n} player${n === 1 ? '' : 's'}`, playing: 'already playing',
     install: 'Install the app', installIphone: 'To install it on this phone, tap Share, then Add to Home Screen.',
     typeNameToJoin: c => `Type your name, then tap Join to enter game ${c}.`,
-    study: 'Study', studyLead: 'Seven short reads. Every question in the quiz is answered in them or in the flashcards underneath.',
+    study: 'Study', studyLead: 'One long read and seven short ones. Every question in the quiz is answered in them or in the flashcards underneath.',
     allTopics: 'All topics', flashcards: 'Flashcards', flashHint: 'Tap a question to see the answer.', shuffle: 'Shuffle the cards',
     readMore: 'Read more', practiseTopic: 'Practise this topic', nextTopic: n => `Next: ${n}`,
     removed: 'The host removed you from that game.', over: 'That game is over: the host left.',
@@ -47,6 +47,7 @@ export const WORDS = {
     round: n => `Round ${n}`, allRounds: 'All rounds together', quiet: 'The host has gone quiet. Hold on…',
     photo: (by, licence) => `Photo: ${by}, ${licence}`,
     credits: 'Photo credits', creditsLead: 'The photos come from Wikimedia Commons. Thank you to everyone who shared them. Each one was cropped and made smaller. The other pictures were drawn for this game.', publicDomain: 'Public domain', original: 'Original',
+    special: 'Special', contents: 'Contents',
     mix: 'Everything', pics: 'Picture Round',
   },
   de: {
@@ -64,7 +65,7 @@ export const WORDS = {
     gameOf: n => `Spiel von ${n}`, players: n => `${n} Spieler`, playing: 'läuft schon',
     install: 'App installieren', installIphone: 'Zum Installieren auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.',
     typeNameToJoin: c => `Gib deinen Namen ein und tippe auf „Mitspielen“, um Spiel ${c} beizutreten.`,
-    study: 'Lernen', studyLead: 'Sieben kurze Texte. Jede Frage im Quiz wird dort oder auf den Lernkarten darunter beantwortet.',
+    study: 'Lernen', studyLead: 'Ein langer Text und sieben kurze. Jede Frage im Quiz wird dort oder auf den Lernkarten darunter beantwortet.',
     allTopics: 'Alle Themen', flashcards: 'Lernkarten', flashHint: 'Tippe auf eine Frage, um die Antwort zu sehen.', shuffle: 'Karten mischen',
     readMore: 'Mehr lesen', practiseTopic: 'Dieses Thema üben', nextTopic: n => `Weiter: ${n}`,
     removed: 'Du wurdest aus dem Spiel entfernt.', over: 'Das Spiel ist vorbei, weil es geschlossen wurde.',
@@ -87,6 +88,7 @@ export const WORDS = {
     round: n => `Runde ${n}`, allRounds: 'Alle Runden zusammen', quiet: 'Die Spielleitung antwortet nicht. Einen Moment…',
     photo: (by, licence) => `Foto: ${by}, ${licence}`,
     credits: 'Fotonachweise', creditsLead: 'Die Fotos stammen von Wikimedia Commons. Danke an alle, die sie geteilt haben. Alle wurden zugeschnitten und verkleinert. Die anderen Bilder wurden für dieses Spiel gezeichnet.', publicDomain: 'Gemeinfrei', original: 'Original',
+    special: 'Spezial', contents: 'Inhalt',
     mix: 'Alles', pics: 'Bilderrunde',
   },
 };

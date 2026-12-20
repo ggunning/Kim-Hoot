@@ -8,6 +8,35 @@
 
 const set = (topic, rows) => rows.map(([id, q, a, why, art]) => ({ id: `${topic}-${id}`, topic, q, a, why, ...art }));
 
+const life = set('life', [
+  ['last', 'Is North Korea really the last dictatorship in the world?', ['No, there are many others', 'Yes, the only one left', 'No, it is a democracy', 'Yes, since last year'], 'About 60 countries are ruled in an authoritarian way. But few are as strict as North Korea.'],
+  ['years', 'For how many years must children in North Korea go to school?', ['12 years', '4 years', '8 years', '20 years'], 'That is one year of kindergarten, five of primary and six of secondary school.'],
+  ['subject', 'Which school subject in North Korea do you not have?', ['The lives of the Kims', 'Maths', 'English', 'Music'], 'A study counted 684 hours about the Kim family in primary school alone.'],
+  ['portraits', 'Whose pictures hang above the blackboard in this classroom?', ['The leaders’', 'Famous footballers’', 'The teachers’', 'The best pupils’'], 'They hang in every classroom and have to be kept spotless.', { pic: 'photo-classroom' }],
+  ['scarf', 'What do children get when they join the Children’s Union at about seven?', ['A red scarf', 'A bicycle', 'A mobile phone', 'A puppy'], 'All children join. Their motto is “Always prepared!”'],
+  ['stage', 'Which group do the children with red scarves in this show belong to?', ['The Children’s Union', 'The Scouts', 'A football club', 'The fire brigade'], 'The photo was taken at a show in the Schoolchildren’s Palace in Pyongyang.', { pic: 'photo-stage' }],
+  ['critic', 'What do pupils have to do at the weekly criticism session?', ['Admit their mistakes', 'Write film reviews', 'Vote for a teacher', 'Taste school meals'], 'They also have to say what a classmate did wrong.'],
+  ['fields', 'Who often has to help on farms like this in spring and autumn?', ['School classes', 'Tourists', 'Robots', 'Nobody'], 'Children get no pay for it. The government says that it is educational.', { pic: 'photo-harvest' }],
+  ['scrap', 'What do many pupils have to collect for the state?', ['Scrap metal and paper', 'Stamps', 'Seashells', 'Football stickers'], 'Some parents pay money so that their children don’t have to do it.'],
+  ['sweets', 'When are children traditionally given sweets by the state?', ['On the leaders’ birthdays', 'At Halloween', 'On the first day of school', 'Every Sunday'], 'The days are 16 February and 15 April. Lately there have reportedly been fewer sweets.'],
+  ['maize', 'What do many families eat because white rice is expensive?', ['Maize', 'Steak', 'Pasta with cheese', 'Pineapple'], 'Some mix it with rice. Kimchi goes with almost every meal.'],
+  ['chillies', 'What is drying in the sun in this village?', ['Chillies for kimchi', 'Rose petals', 'Red socks', 'Tomatoes for pizza'], 'Families make a big supply of kimchi before the winter.', { pic: 'photo-chillies' }],
+  ['injo', 'What is injo-gogi, a popular snack, made from?', ['Leftovers of soya beans', 'Rabbit', 'Seaweed', 'Chestnuts'], 'The name means “man-made meat”. It is filled with rice and covered in chilli sauce.'],
+  ['hunger', 'How many people in North Korea don’t get enough to eat, according to the UN?', ['More than 4 in 10', '1 in 100', '1 in 20', 'Nobody'], 'The UN calls three meals a day a luxury for most people.'],
+  ['garden', 'Why do so many families grow cabbage right beside their house?', ['Food is scarce', 'It keeps thieves away', 'It smells good', 'It is the national flower'], 'People use every patch of land, even steep hills.', { pic: 'photo-garden' }],
+  ['mothers', 'Who earns most of the money in many North Korean families?', ['The mother', 'The father', 'The grandfather', 'The children'], 'Men have to go to state jobs that pay almost nothing. Women trade at the markets.'],
+  ['army', 'About how long do men have to serve in the army, according to reports?', ['10 years', '6 months', '2 years', '30 years'], 'It is one of the longest military services in the world.'],
+  ['solar', 'What do some families put on their balcony because the power often fails?', ['A solar panel', 'A windmill', 'A campfire', 'A water wheel'], 'It is enough for a lamp, a television or a phone.'],
+  ['capital', 'Who is allowed to live in Pyongyang?', ['People the state trusts', 'Anyone who likes it', 'Only tourists', 'Only people over 60'], 'Life is much better there than in the villages.'],
+  ['songbun', 'What does a person’s “songbun” depend on?', ['What their family did', 'Their marks in maths', 'Their star sign', 'Their height'], 'It can decide who goes to university. The government denies that it exists.'],
+  ['permit', 'What do people need to travel to another province?', ['A permit', 'A horse', 'A football ticket', 'Nothing'], 'Many people get one only with bribes or good connections.'],
+  ['phone', 'What can this phone in Pyongyang not do?', ['Open the internet you know', 'Make calls', 'Take photos', 'Send messages'], 'Millions of people have a phone, but the network is closed off from the rest of the world.', { pic: 'photo-phone' }],
+  ['drama', 'What can people be severely punished for?', ['Watching South Korean series', 'Riding a bicycle', 'Eating kimchi', 'Playing volleyball'], 'A video from 2024 shows two 16-year-olds being sentenced to 12 years of hard labour.'],
+  ['cartoon', 'Who are the heroes of a famous North Korean cartoon?', ['A squirrel and a hedgehog', 'A cat and a mouse', 'A sponge and a starfish', 'Two penguins'], 'In “Squirrel and Hedgehog” brave animals fight against enemies.'],
+  ['market', 'What are “jangmadang”?', ['Markets', 'Schools', 'Songs', 'Trains'], 'People started them when the state had no more food to hand out in the 1990s.'],
+  ['kotjebi', 'Who are called “kotjebi”, or flower swallows?', ['Children who live on the streets', 'Dancers', 'Gardeners', 'Pilots'], 'They have lost their parents or had to leave home because of hunger.'],
+]);
+
 const kim = set('kim', [
   ['school', 'In which country did Kim Jong Un go to school as a teenager?', ['Switzerland', 'Russia', 'France', 'Sweden'], 'He attended a school near Bern, the Swiss capital, in the late 1990s.'],
   ['alias', 'What name is Kim reported to have used at his Swiss school?', ['Pak Un', 'Lee Min', 'Choe Jun', 'Han Sol'], 'Classmates knew him as “Pak Un” and thought he was a diplomat’s son.'],
@@ -279,4 +308,4 @@ const arts = set('arts', [
   ['picssirum', 'What are these two men doing in front of a crowd in Pyongyang?', ['Ssirum wrestling', 'Dancing', 'Looking for a contact lens', 'Playing rugby'], 'Each holds on to the cloth sash around the other’s waist and thigh.', { pic: 'photo-ssirum' }],
 ]);
 
-export const QUESTIONS = [...start, ...kim, ...family, ...geo, ...nukes, ...war, ...arts];
+export const QUESTIONS = [...start, ...life, ...kim, ...family, ...geo, ...nukes, ...war, ...arts];

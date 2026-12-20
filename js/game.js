@@ -8,7 +8,7 @@
 //
 // If the host disappears, the next player in the list takes over.
 
-export const TOPIC_IDS = ['start', 'kim', 'family', 'geo', 'nukes', 'war', 'arts'];
+export const TOPIC_IDS = ['start', 'life', 'kim', 'family', 'geo', 'nukes', 'war', 'arts'];
 export const hasPicture = q => !!(q.pic || q.pics);
 // Two more choices gather questions from all topics. A mix leaves out the
 // starter questions, which are too easy for it.

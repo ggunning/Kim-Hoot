@@ -56,7 +56,8 @@ test('everything is there in German too', () => {
     assert.equal(new Set(a).size, 4, `${id} has the same answer twice`);
     assert.ok(q && why && q.length <= 120 && why.length <= 160 && a.every(x => x && x.length <= 40), id);
   }
-  for (const t of TOPICS) assert.deepEqual(STUDY_DE[t.id].sections.map(s => s[1].length), t.sections.map(s => s[1].length), t.id);
+  const shape = ([, paras, more = {}]) => [paras.length, more.photo, !!more.caption, more.facts?.length, more.day?.length];
+  for (const t of TOPICS) assert.deepEqual(STUDY_DE[t.id].sections.map(shape), t.sections.map(shape), t.id);
 });
 
 test('players with different languages see the same question', () => {
@@ -96,6 +97,7 @@ test('a round asks ten different questions, and the next one asks new ones', () 
 
 test('pictures exist, are described, and turn up in every kind of round', () => {
   for (const q of QUESTIONS) for (const id of [q.pic, ...(q.pics || [])].filter(Boolean)) assert.ok(PICTURE_IDS.includes(id), `${q.id}: ${id}`);
+  for (const t of TOPICS) for (const s of t.sections) if (s[2]?.photo) assert.ok(PICTURE_IDS.includes(s[2].photo), s[2].photo);
   for (const q of QUESTIONS) if (q.pics) assert.equal(new Set(q.pics).size, 4, q.id);
   for (const id of PICTURE_IDS) { assert.equal(ALT[id]?.length, 2, id); assert.ok(!/NaN|undefined/.test(markup(id)), id); }
   const pictures = topic => pickQuestions(QUESTIONS, topic, []).filter(id => hasPicture(QUESTIONS.find(q => q.id === id))).length;
@@ -109,7 +111,8 @@ test('every photo is there, credited and used, and the app works offline', () =>
   for (const [k, p] of Object.entries(PHOTOS)) {
     assert.ok(p.by && p.page.startsWith('https://commons.wikimedia.org/'), k);
     assert.ok(p.licence === 'Public domain' || p.licenceUrl.startsWith('https://creativecommons.org/licenses/by'), k);
-    assert.ok(QUESTIONS.some(q => q.pic === `photo-${k}`), `${k} is not used`);
+    const shown = TOPICS.some(t => t.sections.some(s => s[2]?.photo === `photo-${k}`));
+    assert.ok(shown || QUESTIONS.some(q => q.pic === `photo-${k}`), `${k} is not used`);
   }
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const f of ['js', 'data', 'css', 'photos'].flatMap(files)) assert.ok(sw.includes(`'${f}'`), `${f} is missing from sw.js`);

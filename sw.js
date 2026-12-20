@@ -11,7 +11,11 @@ const SHELL = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/apple-touch-icon.png',
 ];
 // Nice to have: the app still installs if one of these fails
-const PHOTOS = ['photos/arch.webp', 'photos/border.webp', 'photos/car.webp', 'photos/chosin.webp', 'photos/dogs.webp', 'photos/hotel.webp', 'photos/kimchi.webp',
+const PHOTOS = [
+  'photos/schoolway.webp', 'photos/classroom.webp', 'photos/lesson.webp', 'photos/mural.webp', 'photos/stage.webp',
+  'photos/chillies.webp', 'photos/harvest.webp', 'photos/garden.webp', 'photos/village.webp', 'photos/flats.webp',
+  'photos/grandfather.webp', 'photos/shop.webp', 'photos/bike.webp', 'photos/phone.webp',
+  'photos/arch.webp', 'photos/border.webp', 'photos/car.webp', 'photos/chosin.webp', 'photos/dogs.webp', 'photos/hotel.webp', 'photos/kimchi.webp',
   'photos/massgames.webp', 'photos/metro.webp', 'photos/mig.webp', 'photos/monument.webp', 'photos/night.webp', 'photos/noodles.webp', 'photos/paektu.webp', 'photos/palace.webp', 'photos/pole.webp', 'photos/pueblo.webp', 'photos/reckless.webp',
   'photos/ski.webp', 'photos/ssirum.webp', 'photos/stadium.webp', 'photos/statues.webp', 'photos/tank.webp', 'photos/tower.webp'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

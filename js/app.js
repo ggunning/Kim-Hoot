@@ -187,6 +187,8 @@ function home(message) {
           h('button', { type: 'button', class: 'primary', onclick: named(create) }, t('create')),
           h('button', { type: 'button', onclick: () => practise(store.get('last', 'start')) }, t('practise'))),
         h('section', {}, h('h2', {}, t('openGames')), list, joinCode),
+        h('a', { class: 'special', href: '#study/life' }, picture('photo-schoolway', getLang()),
+          h('span', {}, h('small', {}, t('special')), h('b', {}, topicName('life')), h('span', {}, topics().find(x => x.id === 'life').line))),
         h('section', {}, h('h2', {}, t('studyFirst')),
           h('p', {}, t('studyWhy')),
           h('ul', { class: 'subjects' }, topics().map(x => h('li', {}, h('a', { href: `#study/${x.id}` },
@@ -249,6 +251,18 @@ function studyIndex() {
       h('b', {}, x.name), h('span', {}, x.line)))))));
 }
 
+// A section is a title and paragraphs, and may also have
+//   photo, caption   a picture above the text
+//   facts            short facts in a box: [number or word, what it means]
+//   day              a timeline: [time, what happens]
+function section([title, paras, { photo, caption, facts, day } = {}], i) {
+  return h('section', { id: `part-${i}` }, h('h2', {}, title),
+    photo && h('figure', {}, picture(photo, getLang()), h('figcaption', {}, caption, ' ', h('small', {}, t('photo', photoOf(photo).by, licenceName(photoOf(photo)))))),
+    paras.map(p => h('p', {}, p)),
+    day && h('ol', { class: 'day' }, day.map(([when, what]) => h('li', {}, h('b', {}, when), h('span', {}, what)))),
+    facts && h('dl', { class: 'facts' }, facts.map(([big, small]) => h('div', {}, h('dt', {}, big), h('dd', {}, small)))));
+}
+
 function studyTopic(x) {
   show(`study/${x.id}`, () => {
     const cards = h('div', { class: 'cards' });
@@ -267,7 +281,9 @@ function studyTopic(x) {
       settings(),
       h('h1', {}, x.name),
       h('p', { class: 'lead' }, x.line),
-      x.sections.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map(p => h('p', {}, p)))),
+      x.sections.length > 6 && h('nav', { 'aria-label': t('contents') }, h('ol', { class: 'contents' }, x.sections.map(([title], i) => h('li', {},
+        h('button', { type: 'button', class: 'quiet', onclick: () => document.getElementById(`part-${i}`).scrollIntoView({ behavior: 'smooth' }) }, title))))),
+      x.sections.map(section),
       h('section', {}, h('h2', {}, t('flashcards')),
         h('p', {}, t('flashHint')), cards,
         h('button', { type: 'button', onclick: deal }, t('shuffle'))),

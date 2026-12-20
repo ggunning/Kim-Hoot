@@ -26,6 +26,93 @@ export const STUDY_DE = {
       ['Nordkorea in der Wikipedia', 'https://de.wikipedia.org/wiki/Nordkorea'],
     ],
   },
+  life: {
+    name: 'Leben in Nordkorea',
+    line: 'Schule, Essen und Familie in der „letzten Diktatur der Welt“',
+    sections: [
+      ['Die letzte Diktatur der Welt?', [
+        'Nordkorea wird oft die letzte Diktatur der Welt genannt. Ganz richtig ist das nicht. Etwa 60 Länder werden autoritär regiert. Das heißt: Die Menschen können ihre Regierung nicht frei wählen oder kritisieren.',
+        'Doch kaum ein Land ist so streng wie Nordkorea. Seit 1948 herrscht dieselbe Familie, und zweimal ging die Macht vom Vater auf den Sohn über. Der Staat bestimmt, was die Menschen lernen, sehen und sagen dürfen, und oft auch, wo sie leben und arbeiten.',
+      ], { photo: 'photo-statues', caption: 'Menschen verbeugen sich vor den Statuen von Kim Il-sung und Kim Jong-il. Viele Paare kommen am Tag ihrer Hochzeit hierher.', facts: [['3 von 100', 'Punkten für Freiheit gibt die Organisation Freedom House dem Land im Jahr 2026'], ['Drittletzter Platz', 'in einer Rangliste der Demokratie in 167 Ländern und Gebieten 2025']] }],
+      ['Woher wissen wir das alles?', [
+        'Journalisten dürfen in Nordkorea nicht frei herumreisen, und Besucher bekommen meist die besten Orte zu sehen. Deshalb ist es schwer zu prüfen, wie das Leben dort wirklich ist.',
+        'Was wir wissen, kommt von Geflüchteten, von den Vereinten Nationen, von Satellitenbildern, aus wenigen Umfragen und vom Staat selbst. Diese Quellen sagen nicht immer dasselbe. Auch das Leben ist von Familie zu Familie sehr verschieden.',
+      ], { photo: 'photo-lesson', caption: 'Ein modernes Klassenzimmer mit Spielzeugrobotern. Laut den Vereinten Nationen haben viele andere Schulen keinen Strom.' }],
+      ['In die Schule gehen', [
+        'Jedes Kind muss 12 Jahre lang zur Schule gehen: ein Jahr in den Kindergarten, fünf Jahre in die Grundschule und sechs Jahre in die Mittel- und Oberschule. Fast alle Kinder können lesen und schreiben.',
+        'Laut Gesetz kostet die Schule nichts. Oft müssen Familien aber für Bücher, Material und Reparaturen zahlen. Manche ärmere Kinder bleiben zu Hause, weil ihre Eltern sich das nicht leisten können.',
+      ], { photo: 'photo-schoolway', caption: 'Schulkinder vor ihrer Schule auf dem Land' }],
+      ['Was Kinder lernen', [
+        'Die Kinder haben Koreanisch, Mathe, Naturwissenschaften, Musik, Sport und Englisch, also vieles wie du. Dazu kommt aber ein großes Extrafach: das Leben der Kims. Die Kinder lernen, dass die Führer Helden sind, die für alle sorgen.',
+        'In jedem Klassenzimmer hängen Porträts der Führer. Ein Geflüchteter erinnert sich an einen Mitschüler, der jeden Morgen auf einen Tisch stieg und sie mit einem besonderen Tuch putzte.',
+      ], { photo: 'photo-classroom', caption: 'Über der Tafel hängen die Bilder der Führer.', facts: [['684 Stunden', 'Unterricht über die Familie Kim in fünf Jahren Grundschule, laut einer Studie aus Südkorea'], ['821 Stunden', 'Mathe in denselben fünf Jahren']] }],
+      ['Durch das Schuljahr', [
+        'In der Schule geht es um viel mehr als Unterricht. Diese Dinge kommen in Berichten immer wieder vor.',
+      ], { photo: 'photo-mural', caption: 'Ein Bild an einer Schule in Sinuiju. Der Text bedeutet „Unser General ist der Beste“, und die Rakete ist nordkoreanisch.', day: [
+        ['Jede Woche', 'Es gibt eine Kritikstunde. Die Kinder sagen, was sie falsch gemacht haben, und müssen auch einen Mitschüler kritisieren.'],
+        ['16. Februar und 15. April', 'Die Geburtstage von Kim Jong-il und Kim Il-sung. Kinder bekommen Süßigkeiten, laut Berichten zuletzt aber weniger.'],
+        ['Frühling', 'Ganze Klassen fahren aufs Land und helfen, Reis zu pflanzen.'],
+        ['6. Juni', 'Der Geburtstag des Kinderverbands, mit Sportfesten und Spielen.'],
+        ['Herbst', 'Wieder geht es auf die Felder, diesmal zur Ernte.'],
+        ['Ferien', 'Viele müssen Altmetall, Papier oder Gummi für den Staat sammeln.'],
+      ] }],
+      ['Das rote Halstuch', [
+        'Mit etwa sieben Jahren kommen alle Kinder in den Koreanischen Kinderverband. Sie versprechen, treu zu sein, und bekommen ein rotes Halstuch und ein Abzeichen. Ihr Motto ist „Immer bereit!“ Mit 14 wechseln sie in den Jugendverband.',
+        'Ob sie das wollen, fragt niemand. Musik-, Tanz- und Sportgruppen können Spaß machen und sehr gut sein. Die Massenspiele aber waren harte Arbeit: Laut einem UN-Bericht von 2014 übten Kinder monatelang viele Stunden am Tag.',
+      ], { photo: 'photo-stage', caption: 'Eine Kinderaufführung in Pjöngjang. Die roten Halstücher gehören zum Kinderverband.' }],
+      ['Wenn Kinder arbeiten müssen', [
+        '„40 Tage lang gingen wir nicht zur Schule. Wir pflanzten nur Reis“, erzählt Yusung, der später floh. Geld bekommen die Kinder dafür nicht. Die Regierung sagt, dass die Arbeit zur Bildung gehört.',
+        'Er hat auch schöne Erinnerungen an diese Zeit, zum Beispiel an das Singen mit seinen Freunden. Andere hatten es viel schlimmer: Laut den Vereinten Nationen mussten Tausende Waisen und Straßenkinder in Bergwerken und an anderen gefährlichen Orten arbeiten.',
+      ], { photo: 'photo-harvest', caption: 'Ernte auf einem Hof bei Wonsan. Es gibt wenige Maschinen, deshalb braucht man viele Hände.' }],
+      ['Was die Menschen essen', [
+        'Familien, denen es besser geht, essen weißen Reis. Viele andere mischen ihn mit Mais oder essen nur Mais. Kimchi, scharfer eingelegter Kohl, gehört zu fast jeder Mahlzeit. Fleisch ist für die meisten etwas Besonderes.',
+        'Ein beliebter Snack ist Injo-gogi, auf Deutsch „künstliches Fleisch“. Es besteht aus den Resten, die beim Pressen von Sojaöl übrig bleiben, gefüllt mit Reis und mit Chilisoße. Erfunden wurde es aus Hunger. Heute schmeckt es vielen.',
+      ], { photo: 'photo-chillies', caption: 'Chilischoten trocknen an einer Dorfstraße in der Sonne. Man braucht sie für Kimchi.' }],
+      ['Zu wenig Essen', [
+        'Laut den Vereinten Nationen sind drei Mahlzeiten am Tag für die meisten Luxus. Bei der Hungersnot der 1990er-Jahre starben Hunderttausende Menschen oder noch mehr. Genaue Zahlen für heute kennt niemand, aber viele Familien sorgen sich weiter um ihr Essen.',
+        'Deshalb bauen die Menschen Gemüse an, wo sie nur können: neben dem Haus und sogar an steilen Hängen.',
+      ], { photo: 'photo-garden', caption: 'Jeder Meter zählt: Der Kohl wächst bis an die Wände dieses Hauses.', facts: [['Mehr als 4 von 10', 'Menschen haben laut der UN nicht genug zu essen'], ['Etwa 1 von 6', 'Kindern unter fünf ist zu klein für sein Alter, weil gutes Essen fehlt']] }],
+      ['Familienleben', [
+        'Die meisten Familien sind klein und haben ein oder zwei Kinder. Väter müssen zu ihrer Arbeit beim Staat, auch wenn sie fast nichts verdienen. Deshalb bringt in vielen Familien die Mutter das Geld nach Hause, zum Beispiel mit dem Verkauf von Essen oder Kleidung auf dem Markt.',
+        'Nach der Schule gehen die meisten Söhne zum Militär, und das sehr lange. Berichten zufolge sind es zehn Jahre für Männer und bis zu sieben für Frauen. In dieser Zeit sehen sie ihre Familie kaum.',
+      ], { photo: 'photo-grandfather', caption: 'Ein Spaziergang in einem Park in Pjöngjang' }],
+      ['Zu Hause', [
+        'In den Städten leben die meisten Familien in Wohnblocks. An der Wand hängen Porträts von Kim Il-sung und Kim Jong-il. Wer sie sorgfältig abstaubt, zeigt seine Treue.',
+        'Der Strom fällt oft aus. Darum haben manche kleine Solarplatten auf dem Balkon, für eine Lampe, den Fernseher oder das Handy. Die meisten Wohnungen werden mit Kohle oder Holz geheizt. Auf dem Land holen viele Familien ihr Wasser aus einem Brunnen oder von einer Pumpe.',
+      ], { photo: 'photo-flats', caption: 'Wohnblocks in Pjöngjang' }],
+      ['Stadt und Land', [
+        'Nicht jeder darf in der Hauptstadt leben. Pjöngjang ist für Menschen, denen der Staat vertraut. Dort gibt es moderne Hochhäuser, Restaurants, einen Zoo und Wasserparks. In den Dörfern ist das Leben viel härter.',
+        'Wem der Staat vertraut, hängt auch von „Songbun“ ab, einer Rangliste der Familien. Was die Großeltern getan haben, zählt auch für die Enkel. Davon kann abhängen, ob man studieren darf und welche Arbeit man bekommt. Die Regierung sagt, dass es Songbun nicht gibt.',
+      ], { photo: 'photo-village', caption: 'Ein Dorf weit weg von der Hauptstadt' }],
+      ['Unterwegs', [
+        'Kaum eine Familie hat ein Auto. Die Menschen gehen zu Fuß, fahren Rad oder nehmen den Bus. Wer in eine andere Provinz reisen will, braucht eine Erlaubnis. Das Land ohne Erlaubnis zu verlassen ist verboten und wird bestraft.',
+      ], { photo: 'photo-bike', caption: 'Ein Fahrrad ist wertvoll: Es trägt Menschen, Einkäufe und Waren für den Markt.' }],
+      ['Läden und Märkte', [
+        'Früher verteilte der Staat Essen und Kleidung. In den 1990er-Jahren brach dieses System zusammen, und die Menschen gründeten eigene Märkte, die Jangmadang. Viele junge Leute sind damit aufgewachsen. In letzter Zeit übernimmt der Staat wieder die Kontrolle, und viele dürfen nicht mehr handeln.',
+      ], { photo: 'photo-shop', caption: 'Ein Laden auf einem Musterhof, den man Touristen zeigt' }],
+      ['Freizeit, und was verboten ist', [
+        'Kinder sehen Trickfilme wie „Eichhörnchen und Igel“, in denen mutige Tiere gegen Feinde kämpfen. Fast jede Wohnung hat einen Fernseher, aber es laufen nur Sendungen des Staates. Millionen Menschen haben ein Handy, doch das Internet, das du kennst, gibt es darauf nicht.',
+        'Filme, Serien und Musik aus Südkorea sind streng verboten. Auch wie Südkoreaner zu sprechen ist verboten. Trotzdem teilen die Menschen sie heimlich. Die Strafen sind schrecklich: Ein 2024 bekannt gewordenes Video zeigt, wie zwei 16-Jährige zu 12 Jahren Zwangsarbeit verurteilt werden, weil sie südkoreanische Serien gesehen haben. Einige Erwachsene wurden sogar hingerichtet.',
+      ], { photo: 'photo-phone', caption: 'Ein Handy in Pjöngjang. Das Abzeichen am Hemd zeigt einen der Führer.' }],
+      ['Kinder ohne Zuhause', [
+        'Manche Kinder haben ihre Eltern verloren oder mussten weg, weil es zu Hause nichts zu essen gab. Sie leben auf der Straße und suchen auf Märkten und an Bahnhöfen nach Essen. Man nennt sie Kotjebi, „Blumenschwalben“, weil sie wie die Vögel immer auf der Suche sind.',
+        'Besonders viele gab es während der Hungersnot der 1990er-Jahre. Laut der UN wurden es in der Pandemie wieder mehr. Viele bringt der Staat in Heimen unter.',
+      ]],
+      ['Menschen wie du und ich', [
+        'Wenn Geflüchtete von ihrer Kindheit erzählen, sprechen sie nicht nur von Hunger und Angst. Sie erzählen von der ersten Liebe, vom Singen und Maisrösten mit Freunden und von einer Mutter, die ihr einziges Ei halbierte, damit beide Töchter etwas für den Schulausflug hatten.',
+        'Deshalb hilft es, zwei Dinge auseinanderzuhalten: die Regierung, die den Menschen ihre Freiheit nimmt, und die 26 Millionen Menschen, die dort leben und sich dasselbe wünschen wie du.',
+      ]],
+    ],
+    links: [
+      ['„Im Strahl der Sonne“, Film über ein Mädchen in Pjöngjang (bpb)', 'https://www.bpb.de/mediathek/video/245969/im-strahl-der-sonne/'],
+      ['Nordkorea im Länderlexikon der bpb', 'https://www.bpb.de/kurz-knapp/lexika/kosmos-weltalmanach/65714/nordkorea/'],
+      ['UN-Bericht zu den Menschenrechten 2025 (Englisch)', 'https://documents.un.org/api/symbol/access?s=A/HRC/60/58&l=en&t=pdf'],
+      ['Human Rights Watch über Nordkorea (Englisch)', 'https://www.hrw.org/world-report/2026/country-chapters/north-korea'],
+      ['Freedom House über Nordkorea (Englisch)', 'https://freedomhouse.org/country/north-korea/freedom-world/2026'],
+      ['UN News zur Umfrage über Kinder 2017 (Englisch)', 'https://news.un.org/en/story/2018/06/1012592'],
+      ['Die Geschichte von Yusung (Englisch)', 'https://libertyinnorthkorea.org/blog/humans-of-north-korea-yusung'],
+    ],
+  },
   kim: {
     name: 'Kim Jong-un',
     line: 'Schüler in der Schweiz, Basketballfan, Oberster Führer',

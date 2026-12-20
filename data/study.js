@@ -29,6 +29,94 @@ export const TOPICS = [
     ],
   },
   {
+    id: 'life',
+    name: 'Life in North Korea',
+    line: 'School, food and family in the “last dictatorship in the world”',
+    sections: [
+      ['The last dictatorship in the world?', [
+        'North Korea is often called the last dictatorship in the world. That is not quite true. About 60 countries are ruled in an authoritarian way, which means that people can’t freely choose or criticise their government.',
+        'But hardly any country is as strict as North Korea. One family has ruled since 1948, and power has passed from father to son twice. The state decides what people learn, watch and say, and often where they live and work.',
+      ], { photo: 'photo-statues', caption: 'People bow to the statues of Kim Il Sung and Kim Jong Il. Many couples come here on their wedding day.', facts: [['3 out of 100', 'points for freedom, according to the organisation Freedom House in 2026'], ['Third from last', 'in a ranking of democracy in 167 countries and territories in 2025']] }],
+      ['How do we know all this?', [
+        'Journalists can’t travel around North Korea freely, and visitors are usually shown the best places. So it’s hard to check what life is really like.',
+        'What we know comes from people who have fled, from the United Nations, from satellite pictures, from a few surveys and from what the state itself says. These sources don’t always agree. Life can also be very different from one family to the next.',
+      ], { photo: 'photo-lesson', caption: 'A modern classroom with toy robots. The United Nations says that many other schools have no electricity.' }],
+      ['Going to school', [
+        'Every child has to go to school for 12 years: one year of kindergarten, five years of primary school and six years of secondary school. Almost all children can read and write.',
+        'School is free by law. But families often have to pay towards books, materials and repairs. Some poorer children stay at home because their parents can’t afford it.',
+      ], { photo: 'photo-schoolway', caption: 'Pupils outside their school in the countryside' }],
+      ['What children learn', [
+        'Pupils have Korean, maths, science, music, sport and English, much like you. But there is one big extra subject: the lives of the Kims. Children learn that the leaders are heroes who look after everybody.',
+        'Portraits of the leaders hang in every classroom. One man who fled remembers a classmate whose job it was to climb on a desk each morning and clean them with a special cloth.',
+      ], { photo: 'photo-classroom', caption: 'The leaders look down from above the blackboard.', facts: [['684 hours', 'of lessons about the Kim family in five years of primary school, according to a South Korean study'], ['821 hours', 'of maths in the same five years']] }],
+      ['Through the school year', [
+        'School is about much more than lessons. These things come up again and again in reports.',
+      ], { photo: 'photo-mural', caption: 'A picture at a school in Sinuiju. The words mean “Our General is the best”, and the rocket is North Korean.', day: [
+        ['Every week', 'There is a criticism session. Children say what they did wrong and have to criticise a classmate too.'],
+        ['16 February and 15 April', 'The birthdays of Kim Jong Il and Kim Il Sung. Children are given sweets, though reports say there have been fewer lately.'],
+        ['Spring', 'Whole classes go to the countryside to help plant rice.'],
+        ['6 June', 'The birthday of the Children’s Union, with sports days and games.'],
+        ['Autumn', 'Back to the fields for the harvest.'],
+        ['Holidays', 'Many pupils have to collect scrap metal, paper or rubber for the state.'],
+      ] }],
+      ['The red scarf', [
+        'At about seven, all children join the Korean Children’s Union. They promise to be loyal, and they are given a red scarf and a badge. Their motto is “Always prepared!” At 14 they move on to the youth league.',
+        'Nobody asks whether they want to join. Clubs for music, dance and sport can be fun and very good. But the mass games were hard work: a UN report from 2014 describes children training for months, for many hours a day.',
+      ], { photo: 'photo-stage', caption: 'A children’s show in Pyongyang. The red scarves belong to the Children’s Union.' }],
+      ['When children have to work', [
+        '“For 40 days straight, we didn’t go to school. We just planted rice,” says Yusung, who later fled. Children are not paid for this work. The government says that it is part of their education.',
+        'He also has good memories of that time, such as singing with his friends in the evening. Others had it much worse: the United Nations says that thousands of orphans and street children had to work in mines and other dangerous places.',
+      ], { photo: 'photo-harvest', caption: 'Harvest on a farm near Wonsan. There are few machines, so many hands are needed.' }],
+      ['What people eat', [
+        'Families who are better off eat white rice. Many others mix it with maize or eat only maize. Kimchi, spicy fermented cabbage, goes with almost every meal. For most people, meat is something special.',
+        'A popular snack is injo-gogi, which means “man-made meat”. It is made from what is left over when oil is pressed from soya beans, filled with rice and covered in chilli sauce. People invented it because they were hungry. Now many like the taste.',
+      ], { photo: 'photo-chillies', caption: 'Chillies dry in the sun beside a village street. They are needed for kimchi.' }],
+      ['Too little food', [
+        'The United Nations says that three meals a day are a luxury for most people. In the famine of the 1990s, hundreds of thousands of people died or even more. Today nobody knows exact numbers, but many families still worry about food.',
+        'That is why people grow vegetables wherever they can: beside the house and even on steep hills.',
+      ], { photo: 'photo-garden', caption: 'Every metre counts: cabbage grows right up to the walls of this house.', facts: [['More than 4 in 10', 'people don’t get enough to eat, according to the UN'], ['About 1 in 6', 'children under five is too short for their age, because good food is missing']] }],
+      ['Family life', [
+        'Most families are small, with one or two children. Fathers must go to their state job, even if it pays almost nothing. So in many families it is the mother who earns the money, for example by selling food or clothes at a market.',
+        'When sons finish school, most go into the army, and for a very long time. Reports say ten years for men and up to seven for women. During that time they hardly see their families.',
+      ], { photo: 'photo-grandfather', caption: 'A walk in a park in Pyongyang' }],
+      ['At home', [
+        'In towns, most families live in blocks of flats. Portraits of Kim Il Sung and Kim Jong Il hang on the wall, and dusting them carefully shows loyalty.',
+        'Power cuts are common, so some people put small solar panels on their balconies to run a lamp, a TV or a phone. Most homes are heated with coal or wood. In the countryside, many families fetch their water from a well or a pump.',
+      ], { photo: 'photo-flats', caption: 'Blocks of flats in Pyongyang' }],
+      ['City and countryside', [
+        'Not everybody may live in the capital. Pyongyang is for people the state trusts. There are modern towers, restaurants, a zoo and water parks. In villages, life is much harder.',
+        'Who is trusted depends partly on songbun, a ranking of families. What your grandparents did counts for you too. It can decide whether you go to university and what job you get. The government says that songbun doesn’t exist.',
+      ], { photo: 'photo-village', caption: 'A village far from the capital' }],
+      ['Getting around', [
+        'Hardly any family has a car. People walk, cycle or take the bus. To travel to another province you need a permit. Leaving the country without permission is a crime.',
+      ], { photo: 'photo-bike', caption: 'A bicycle is precious: it carries people, shopping and goods for the market.' }],
+      ['Shops and markets', [
+        'In the past the state handed out food and clothes. That system broke down in the 1990s, and people started their own markets, called jangmadang. Many young people have grown up with them. Lately the state has been taking back control, and many people are no longer allowed to trade.',
+      ], { photo: 'photo-shop', caption: 'A shop on a model farm that tourists are shown' }],
+      ['Free time, and what is forbidden', [
+        'Children watch cartoons such as “Squirrel and Hedgehog”, in which brave animals fight enemies. Almost every home has a television, but it shows only state programmes. Millions of people have a phone, but it doesn’t connect to the internet that you know.',
+        'Films, series and music from South Korea are strictly forbidden, and so is talking like South Koreans. People still share them in secret. The punishments are terrible: a video that became public in 2024 shows two 16-year-olds being sentenced to 12 years of hard labour for watching South Korean series. Some adults have even been executed.',
+      ], { photo: 'photo-phone', caption: 'A phone in Pyongyang. The badge on the shirt shows a leader.' }],
+      ['Children without a home', [
+        'Some children have lost their parents or had to leave home because there was nothing to eat. They live on the streets and look for food at markets and stations. People call them kotjebi, “flower swallows”, because like the birds they are always searching for food.',
+        'There were especially many during the famine of the 1990s. The UN says that their number rose again during the pandemic. The state puts many of them in homes.',
+      ]],
+      ['People like you and me', [
+        'When people who have fled talk about their childhood, they don’t only speak of hunger and fear. They tell of first love, of singing and roasting maize with friends, and of a mother who cut her only egg in half so that both daughters had something for the school trip.',
+        'So it helps to keep two things apart: the government, which takes away people’s freedom, and the 26 million people who live there, with the same wishes as you.',
+      ]],
+    ],
+    links: [
+      ['United Nations report on human rights, 2025', 'https://documents.un.org/api/symbol/access?s=A/HRC/60/58&l=en&t=pdf'],
+      ['Human Rights Watch on North Korea', 'https://www.hrw.org/world-report/2026/country-chapters/north-korea'],
+      ['Freedom House on North Korea', 'https://freedomhouse.org/country/north-korea/freedom-world/2026'],
+      ['UN News on the 2017 survey of children', 'https://news.un.org/en/story/2018/06/1012592'],
+      ['Yusung’s story, Liberty in North Korea', 'https://libertyinnorthkorea.org/blog/humans-of-north-korea-yusung'],
+      ['Education in North Korea on Wikipedia', 'https://en.wikipedia.org/wiki/Education_in_North_Korea'],
+      ['“Under the Sun”, a film about a girl in Pyongyang (German site)', 'https://www.bpb.de/mediathek/video/245969/im-strahl-der-sonne/'],
+    ],
+  },
+  {
     id: 'kim',
     name: 'Kim Jong Un',
     line: 'Swiss schoolboy, basketball fan, supreme leader',

@@ -2,6 +2,33 @@
 // questions.js: the right one first. npm test checks that none is missing.
 
 export const QUESTIONS_DE = {
+  'life-last': ['Ist Nordkorea wirklich die letzte Diktatur der Welt?', ['Nein, es gibt viele andere', 'Ja, die einzige', 'Nein, es ist eine Demokratie', 'Ja, seit letztem Jahr'], 'Etwa 60 Länder werden autoritär regiert. Aber wenige sind so streng wie Nordkorea.'],
+  'life-years': ['Wie viele Jahre müssen Kinder in Nordkorea zur Schule gehen?', ['12 Jahre', '4 Jahre', '8 Jahre', '20 Jahre'], 'Das sind ein Jahr Kindergarten, fünf Jahre Grundschule und sechs Jahre Mittel- und Oberschule.'],
+  'life-subject': ['Welches Schulfach in Nordkorea hast du nicht?', ['Das Leben der Kims', 'Mathe', 'Englisch', 'Musik'], 'Eine Studie zählte allein in der Grundschule 684 Stunden über die Familie Kim.'],
+  'life-portraits': ['Wessen Bilder hängen über der Tafel in diesem Klassenzimmer?', ['Die der Führer', 'Die berühmter Fußballer', 'Die der Lehrer', 'Die der besten Schüler'], 'Sie hängen in jedem Klassenzimmer und müssen immer sauber sein.'],
+  'life-scarf': ['Was bekommen Kinder, wenn sie mit etwa sieben in den Kinderverband kommen?', ['Ein rotes Halstuch', 'Ein Fahrrad', 'Ein Handy', 'Einen Welpen'], 'Alle Kinder kommen hinein. Ihr Motto ist „Immer bereit!“'],
+  'life-stage': ['Zu welcher Gruppe gehören die Kinder mit den roten Halstüchern?', ['Zum Kinderverband', 'Zu den Pfadfindern', 'Zu einem Fußballverein', 'Zur Feuerwehr'], 'Das Foto entstand bei einer Aufführung im Palast der Schulkinder in Pjöngjang.'],
+  'life-critic': ['Was müssen Schüler in der wöchentlichen Kritikstunde tun?', ['Eigene Fehler zugeben', 'Filme bewerten', 'Einen Lehrer wählen', 'Das Schulessen testen'], 'Sie müssen auch sagen, was ein Mitschüler falsch gemacht hat.'],
+  'life-fields': ['Wer muss im Frühling und Herbst oft auf solchen Höfen helfen?', ['Schulklassen', 'Touristen', 'Roboter', 'Niemand'], 'Geld bekommen die Kinder nicht. Die Regierung sagt, dass es zur Bildung gehört.'],
+  'life-scrap': ['Was müssen viele Schüler für den Staat sammeln?', ['Altmetall und Papier', 'Briefmarken', 'Muscheln', 'Fußballbilder'], 'Manche Eltern zahlen Geld, damit ihre Kinder das nicht tun müssen.'],
+  'life-sweets': ['Wann bekommen Kinder traditionell Süßigkeiten vom Staat?', ['An den Geburtstagen der Führer', 'An Halloween', 'Am ersten Schultag', 'Jeden Sonntag'], 'Das ist am 16. Februar und am 15. April. Zuletzt gab es laut Berichten weniger.'],
+  'life-maize': ['Was essen viele Familien, weil weißer Reis teuer ist?', ['Mais', 'Steak', 'Nudeln mit Käse', 'Ananas'], 'Manche mischen ihn mit Reis. Kimchi gehört zu fast jeder Mahlzeit.'],
+  'life-chillies': ['Was trocknet in diesem Dorf in der Sonne?', ['Chilischoten für Kimchi', 'Rosenblätter', 'Rote Socken', 'Tomaten für Pizza'], 'Vor dem Winter machen Familien einen großen Vorrat an Kimchi.'],
+  'life-injo': ['Woraus besteht der beliebte Snack Injo-gogi?', ['Aus Resten von Sojabohnen', 'Aus Kaninchen', 'Aus Algen', 'Aus Kastanien'], 'Der Name bedeutet „künstliches Fleisch“. Es ist mit Reis gefüllt und hat Chilisoße.'],
+  'life-hunger': ['Wie viele Menschen in Nordkorea haben laut der UN nicht genug zu essen?', ['Mehr als 4 von 10', '1 von 100', '1 von 20', 'Niemand'], 'Drei Mahlzeiten am Tag sind laut der UN für die meisten Luxus.'],
+  'life-garden': ['Warum bauen so viele Familien direkt am Haus Kohl an?', ['Weil Essen knapp ist', 'Er hält Diebe fern', 'Er riecht gut', 'Er ist die Nationalblume'], 'Die Menschen nutzen jedes Stück Land, sogar steile Hänge.'],
+  'life-mothers': ['Wer verdient in vielen Familien in Nordkorea das meiste Geld?', ['Die Mutter', 'Der Vater', 'Der Großvater', 'Die Kinder'], 'Männer müssen zu Arbeitsstellen beim Staat, die fast nichts zahlen. Frauen handeln auf Märkten.'],
+  'life-army': ['Wie lange müssen Männer laut Berichten ungefähr zum Militär?', ['10 Jahre', '6 Monate', '2 Jahre', '30 Jahre'], 'Das ist einer der längsten Wehrdienste der Welt.'],
+  'life-solar': ['Was stellen manche Familien auf den Balkon, weil oft der Strom ausfällt?', ['Eine Solarplatte', 'Eine Windmühle', 'Ein Lagerfeuer', 'Ein Wasserrad'], 'Das reicht für eine Lampe, den Fernseher oder ein Handy.'],
+  'life-capital': ['Wer darf in Pjöngjang wohnen?', ['Menschen, denen der Staat vertraut', 'Jeder, der will', 'Nur Touristen', 'Nur Menschen über 60'], 'Das Leben ist dort viel besser als in den Dörfern.'],
+  'life-songbun': ['Wovon hängt der „Songbun“ eines Menschen ab?', ['Davon, was die Familie getan hat', 'Von den Noten in Mathe', 'Vom Sternzeichen', 'Von der Körpergröße'], 'Davon kann abhängen, wer studieren darf. Die Regierung sagt, dass es ihn nicht gibt.'],
+  'life-permit': ['Was braucht man, um in eine andere Provinz zu reisen?', ['Eine Erlaubnis', 'Ein Pferd', 'Eine Fußballkarte', 'Nichts'], 'Viele bekommen sie nur mit Bestechung oder guten Beziehungen.'],
+  'life-phone': ['Was kann dieses Handy in Pjöngjang nicht?', ['Das Internet öffnen, das du kennst', 'Telefonieren', 'Fotos machen', 'Nachrichten schicken'], 'Millionen Menschen haben ein Handy, aber das Netz ist vom Rest der Welt abgetrennt.'],
+  'life-drama': ['Wofür kann man in Nordkorea sehr hart bestraft werden?', ['Für Serien aus Südkorea', 'Fürs Radfahren', 'Für Kimchi', 'Fürs Volleyballspielen'], 'Ein Video von 2024 zeigt, wie zwei 16-Jährige zu 12 Jahren Zwangsarbeit verurteilt werden.'],
+  'life-cartoon': ['Wer sind die Helden eines berühmten Trickfilms aus Nordkorea?', ['Eichhörnchen und Igel', 'Katze und Maus', 'Ein Schwamm und ein Seestern', 'Zwei Pinguine'], 'In „Eichhörnchen und Igel“ kämpfen mutige Tiere gegen Feinde.'],
+  'life-market': ['Was sind „Jangmadang“?', ['Märkte', 'Schulen', 'Lieder', 'Züge'], 'Die Menschen gründeten sie, als der Staat in den 1990er-Jahren kein Essen mehr verteilen konnte.'],
+  'life-kotjebi': ['Wer wird „Kotjebi“ genannt, auf Deutsch Blumenschwalben?', ['Kinder, die auf der Straße leben', 'Tänzerinnen', 'Gärtner', 'Piloten'], 'Sie haben ihre Eltern verloren oder mussten wegen Hunger von zu Hause weg.'],
+
   'arts-picssirum': ['Was machen diese zwei Männer vor Publikum in Pjöngjang?', ['Ssirum-Ringen', 'Sie tanzen', 'Sie suchen eine Kontaktlinse', 'Sie spielen Rugby'], 'Jeder hält sich am Stoffband um Hüfte und Oberschenkel des anderen fest.'],
 
   'war-picmig': ['Welcher berühmte Jet aus dem Koreakrieg ist das?', ['MiG-15', 'Spitfire', 'Concorde', 'Jumbo-Jet'], 'Sowjetische, chinesische und nordkoreanische Piloten flogen ihn. Dieser trägt polnische Farben.'],
