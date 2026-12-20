@@ -1,0 +1,597 @@
+// The screens. Anything that came from another player is only ever put on the
+// page as text, never as HTML.
+
+import { QUESTIONS } from '../data/questions.js';
+import { TOPICS } from '../data/study.js';
+import { Game, cleanCode, cleanName, cleanState, ranked, shuffle, ANSWER_MS, FACES } from './game.js';
+import { Net, newCode, newId } from './net.js';
+import { Mosaic, PICTURES, sweep, COLS, ROWS } from './mosaic.js';
+import { face } from './faces.js';
+import { isMuted, play, setMuted, unlock } from './sound.js';
+
+const LETTERS = ['가', '나', '다', '라'];
+const MIX = { id: 'mix', name: 'Everything', ko: '모두', line: 'A mix of all five topics' };
+const ALL_TOPICS = [MIX, ...TOPICS];
+const topicOf = id => ALL_TOPICS.find(t => t.id === id) || MIX;
+const num = n => n.toLocaleString('en-GB');
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/* ---------- Small helpers ---------- */
+
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k in el && k !== 'list') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(9).filter(k => k != null && k !== false));
+  return el;
+}
+
+const store = {
+  get(k, or) { try { return JSON.parse(localStorage.getItem(`kh-${k}`)) ?? or; } catch { return or; } },
+  set(k, v) { try { localStorage.setItem(`kh-${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+const session = {
+  get() { try { return JSON.parse(sessionStorage.getItem('kh-game')); } catch { return null; } },
+  set(v) { try { sessionStorage.setItem('kh-game', JSON.stringify(v)); } catch { /* private mode */ } },
+  clear() { sessionStorage.removeItem('kh-game'); },
+};
+
+const main = document.querySelector('main');
+const live = document.getElementById('live');
+const say = text => { live.textContent = ''; requestAnimationFrame(() => { live.textContent = text; }); };
+
+const saved = session.get();
+const me = {
+  id: saved?.id || newId(),
+  name: store.get('name', ''),
+  face: store.get('face', Math.floor(Math.random() * FACES)),
+};
+store.set('face', me.face);
+const net = new Net(me.id);
+
+let game = null;
+let code = null; // null in a solo game
+let view = null; // {key, update, stop}
+
+function show(key, build) {
+  if (view?.key === key) { view.update?.(); return; }
+  view?.stop?.();
+  view = { key };
+  const made = build() || {};
+  const el = made.el || made;
+  main.replaceChildren(el);
+  Object.assign(view, { update: made.update, stop: made.stop });
+  scrollTo(0, 0);
+}
+
+/* ---------- Pieces used on several screens ---------- */
+
+function soundButton() {
+  const b = h('button', { class: 'quiet', type: 'button', onclick: () => { setMuted(!isMuted()); label(); } });
+  const label = () => { b.textContent = isMuted() ? 'Sound off' : 'Sound on'; };
+  label();
+  return b;
+}
+
+const bar = (...kids) => h('header', { class: 'bar' }, kids);
+
+function topicPicker(current, onPick, legend) {
+  const buttons = ALL_TOPICS.map(t => h('button', {
+    type: 'button', class: 'topic', 'aria-pressed': String(t.id === current), onclick: () => onPick(t.id),
+  }, h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name)));
+  return {
+    el: h('section', {}, h('h2', {}, legend), h('div', { class: 'topics' }, buttons)),
+    set: id => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(ALL_TOPICS[i].id === id))),
+  };
+}
+
+function scoreRows(players, by = 'score', limit = Infinity) {
+  const order = ranked(players, by);
+  const rows = order.map((p, i) => ({ p, place: order.findIndex(o => o[by] === p[by]) + 1, i }));
+  const shown = rows.filter(r => r.i < limit || r.p.id === me.id);
+  return shown.map(({ p, place }) => h('li', { class: p.id === me.id ? 'me' : '' },
+    h('span', { class: 'place' }, String(place)),
+    face(p.face),
+    h('span', { class: 'who' }, p.name, p.id === me.id && h('small', {}, ' (you)'), p.away && h('small', {}, ' (left)')),
+    p.gained > 0 && by === 'score' && game.state.phase === 'reveal' && h('span', { class: 'gain' }, `+${p.gained}`),
+    h('span', { class: 'score' }, num(p[by]))));
+}
+
+/* ---------- Home ---------- */
+
+let installEvent = null;
+let games = [];
+
+function home(message) {
+  show('home', () => {
+    const hero = h('canvas', { class: 'hero', 'aria-hidden': 'true' });
+    const problem = h('p', { class: 'problem', role: 'alert' }, message || '');
+    const name = h('input', {
+      id: 'name', maxLength: 16, autocomplete: 'off', spellcheck: false, value: me.name, placeholder: 'Comrade…',
+      oninput: () => { me.name = name.value.trim() ? cleanName(name.value) : ''; store.set('name', me.name); problem.textContent = ''; },
+    });
+    const look = h('button', {
+      type: 'button', class: 'look', 'aria-label': 'Change your picture',
+      onclick: () => { me.face = (me.face + 1) % FACES; store.set('face', me.face); look.replaceChildren(face(me.face)); },
+    }, face(me.face));
+    const named = then => () => {
+      if (!me.name) { problem.textContent = 'Type a name first, so the others know who you are.'; name.focus(); return; }
+      then();
+    };
+
+    const list = h('div', { class: 'games' });
+    const codeBox = h('input', {
+      id: 'code', maxLength: 4, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'ABCD',
+      'aria-label': 'Game code',
+    });
+    const joinCode = h('form', {
+      class: 'code-form',
+      onsubmit: e => {
+        e.preventDefault();
+        const c = cleanCode(codeBox.value);
+        if (!c) { problem.textContent = 'A game code is four letters, with no vowels.'; codeBox.focus(); return; }
+        named(() => join(c))();
+      },
+    }, h('label', { htmlFor: 'code' }, 'Got a code?'), codeBox, h('button', { type: 'submit' }, 'Join'));
+
+    const install = h('div', { class: 'install' });
+
+    const el = h('div', { class: 'home' },
+      h('div', { class: 'poster' }, hero,
+        h('h1', {}, 'Kim-Hoot'),
+        h('p', { class: 'lead' }, 'The quick-draw quiz about Kim Jong Un, his family, his country and his bombs.')),
+      h('div', { class: 'desk' },
+        h('section', { class: 'you' }, h('label', { htmlFor: 'name' }, 'Your name'),
+          h('div', { class: 'name-row' }, look, name),
+          h('p', { class: 'hint' }, 'Other players can see it, so a nickname is best.')),
+        problem,
+        h('div', { class: 'go' },
+          h('button', { type: 'button', class: 'primary', onclick: named(create) }, 'Create a game'),
+          h('button', { type: 'button', onclick: () => practise('mix') }, 'Practise alone')),
+        h('section', {}, h('h2', {}, 'Open games'), list, joinCode),
+        h('section', {}, h('h2', {}, 'Study first'),
+          h('p', {}, 'Read up on a topic and the answers will come to you.'),
+          h('ul', { class: 'subjects' }, TOPICS.map(t => h('li', {}, h('a', { href: `#study/${t.id}` },
+            h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name), h('span', {}, t.line)))))),
+        install));
+
+    const m = new Mosaic(hero, COLS, ROWS);
+    let n = 0;
+    const turn = () => { m.show(PICTURES[n % PICTURES.length], sweep[n % sweep.length]); n++; };
+    requestAnimationFrame(turn);
+    const timer = setInterval(() => { if (!document.hidden) turn(); }, 5000);
+
+    let drawn = null;
+    const update = () => {
+      const now = JSON.stringify([games, net.ready, navigator.onLine]);
+      if (now !== drawn) {
+        drawn = now;
+        if (!net.ready) list.replaceChildren(h('p', { class: 'empty' }, navigator.onLine ? 'Looking for games…' : 'You’re offline. You can still practise alone and study.'));
+        else if (!games.length) list.replaceChildren(h('p', { class: 'empty' }, 'Nobody is hosting right now. Create a game and everyone will see it here.'));
+        else {
+          list.replaceChildren(...games.map(g => h('button', { type: 'button', class: 'game', onclick: named(() => join(g.code)) },
+            h('b', {}, `${g.host}’s game`),
+            h('span', {}, `${topicOf(g.topic).name}, ${plural(g.players, 'player')}${g.playing ? ', already playing' : ''}`),
+            h('span', { class: 'join' }, 'Join'))));
+        }
+      }
+      const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      const iphone = /iPhone|iPad/.test(navigator.userAgent);
+      const want = standalone ? '' : installEvent ? 'button' : iphone ? 'iphone' : '';
+      if (install.dataset.for !== want) {
+        install.dataset.for = want;
+        install.replaceChildren(...(want === 'button'
+          ? [h('button', { type: 'button', onclick: async () => { const e = installEvent; installEvent = null; await e?.prompt(); home(); } }, 'Install the app')]
+          : want === 'iphone' ? [h('p', { class: 'hint' }, 'To install it on this phone, tap Share, then Add to Home Screen.')] : []));
+      }
+    };
+    net.onStatus = () => { if (view?.key === 'home') update(); };
+    net.start();
+    net.watchLobby(found => { games = found; if (view?.key === 'home') update(); });
+    update();
+    return { el, update, stop: () => { m.stop(); clearInterval(timer); net.stopLobby(); games = []; } };
+  });
+}
+
+/* ---------- Studying ---------- */
+
+function studyIndex() {
+  show('study', () => h('div', { class: 'page' },
+    bar(h('a', { class: 'quiet', href: '#' }, 'Home')),
+    h('h1', {}, 'Study'),
+    h('p', { class: 'lead' }, 'Five short reads. Every question in the quiz is answered in them or in the flashcards underneath.'),
+    h('ul', { class: 'subjects' }, TOPICS.map(t => h('li', {}, h('a', { href: `#study/${t.id}` },
+      h('span', { class: 'ko', lang: 'ko' }, t.ko), h('b', {}, t.name), h('span', {}, t.line)))))));
+}
+
+function studyTopic(t) {
+  show(`study/${t.id}`, () => {
+    const cards = h('div', { class: 'cards' });
+    const deal = () => cards.replaceChildren(...shuffle(QUESTIONS.filter(q => q.topic === t.id)).map(q => {
+      const back = h('span', { class: 'back', hidden: true }, h('b', {}, q.a[0]), h('span', {}, q.why));
+      const card = h('button', {
+        type: 'button', 'aria-expanded': 'false',
+        onclick: () => { back.hidden = !back.hidden; card.setAttribute('aria-expanded', String(!back.hidden)); },
+      }, h('span', { class: 'front' }, q.q), back);
+      return card;
+    }));
+    deal();
+    const at = TOPICS.indexOf(t), after = TOPICS[(at + 1) % TOPICS.length];
+    return h('article', { class: 'page read' },
+      bar(h('a', { class: 'quiet', href: '#study' }, 'All topics'), h('a', { class: 'quiet', href: '#' }, 'Home')),
+      h('p', { class: 'ko big', lang: 'ko' }, t.ko),
+      h('h1', {}, t.name),
+      h('p', { class: 'lead' }, t.line),
+      t.sections.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map(p => h('p', {}, p)))),
+      h('section', {}, h('h2', {}, 'Flashcards'),
+        h('p', {}, 'Tap a question to see the answer.'), cards,
+        h('button', { type: 'button', onclick: deal }, 'Shuffle the cards')),
+      h('section', {}, h('h2', {}, 'Read more'),
+        h('ul', { class: 'links' }, t.links.map(([text, url]) => h('li', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, text))))),
+      h('div', { class: 'go' },
+        h('button', { type: 'button', class: 'primary', onclick: () => practise(t.id) }, 'Practise this topic'),
+        h('a', { class: 'button', href: `#study/${after.id}` }, `Next: ${after.name}`)));
+  });
+}
+
+/* ---------- Starting, joining and leaving ---------- */
+
+let ticker, wakeLock, shownPhase = '', lastSecond = 0, endMessage = '';
+
+function begin(options, gameCode) {
+  code = gameCode;
+  shownPhase = '';
+  game = new Game({
+    bank: QUESTIONS, me, ...options,
+    send: msg => { if (code) net.sendGame(code, msg); },
+    onChange: () => { keep(); draw(); },
+    onEnd: ended,
+  });
+  if (code) {
+    net.start();
+    net.joinGame(code, msg => game?.receive(msg));
+    net.advertise(() => {
+      const s = game?.state;
+      if (!s || !game.isHost || !s.open) return null;
+      const here = s.players.filter(p => !p.away).length;
+      return { code, name: me.name, topic: s.topic, players: here, playing: s.phase !== 'lobby' && s.phase !== 'results' };
+    });
+  }
+  clearInterval(ticker);
+  ticker = setInterval(() => { game?.tick(); clock(); }, 100);
+  if (location.hash !== '#game') location.hash = 'game';
+  stayAwake();
+  keep();
+  draw();
+}
+
+const create = () => begin({ host: true, open: store.get('open', true) }, newCode());
+const join = c => begin({}, c);
+function practise(topic) {
+  begin({ me: { ...me, name: me.name || 'Comrade' }, host: true, solo: true, topic }, null);
+  game.startRound();
+}
+
+// Remember the game, so that reloading the page drops you back in
+function keep() {
+  if (code && game && !game.ended) session.set({ id: me.id, code, host: game.isHost, at: Date.now(), state: game.isHost ? game.state : null });
+}
+
+function stayAwake() {
+  if (!document.hidden && game) navigator.wakeLock?.request('screen').then(l => { wakeLock = l; }, () => {});
+}
+
+function ended(why) {
+  clearInterval(ticker);
+  wakeLock?.release().catch(() => {});
+  wakeLock = null;
+  net.stopAdvertising();
+  if (code) net.leaveGame(code);
+  session.clear();
+  game = null;
+  code = null;
+  endMessage = { removed: 'The host removed you from that game.', over: 'That game is over: the host left.' }[why] || '';
+  if (location.hash === '#game') location.hash = '';
+  else route();
+}
+
+function leave() {
+  const s = game?.state;
+  const playing = s && code && !['lobby', 'results'].includes(s.phase);
+  if (playing && !confirm('Leave this game? You will lose your place.')) return false;
+  if (game) game.leave();
+  return true;
+}
+
+/* ---------- The game ---------- */
+
+function draw() {
+  if (!game) return;
+  const s = game.state;
+  if (!s) return searching();
+  const phase = `${s.round}:${s.qi}:${s.phase}`;
+  const fresh = phase !== shownPhase;
+  shownPhase = phase;
+  if (fresh) cue(s);
+  if (s.phase === 'lobby') lobby();
+  else if (s.phase === 'results') results();
+  else question();
+}
+
+function cue(s) {
+  if (s.phase === 'read') say(`Question ${s.qi + 1}. ${s.q.q}`);
+  if (s.phase === 'draw') { play('draw'); navigator.vibrate?.(30); lastSecond = 99; say('Draw!'); }
+  if (s.phase === 'results') play('end');
+  if (s.phase === 'reveal') {
+    const mine = game.self;
+    const won = mine?.gained > 0;
+    play(won ? 'right' : 'wrong');
+    navigator.vibrate?.(won ? [40, 40, 80] : 200);
+    say(`${won ? `Right, ${mine.gained} points.` : 'No points.'} The answer is ${s.q.a[s.q.right]}. ${s.q.why}`);
+  }
+}
+
+const leaveButton = text => h('button', { type: 'button', class: 'quiet', onclick: leave }, text);
+
+function searching() {
+  show(`search:${code}`, () => {
+    const note = h('p', { class: 'lead' }, 'Asking the host to let you in…');
+    const timer = setTimeout(() => {
+      note.textContent = net.ready
+        ? 'Nobody answered. Check the four letters, or the game may have finished.'
+        : 'Can’t reach the other players. Check your internet connection.';
+    }, 9000);
+    return { el: h('div', { class: 'page' }, bar(leaveButton('Back')), h('h1', {}, `Game ${code}`), note), stop: () => clearTimeout(timer) };
+  });
+}
+
+async function invite(button) {
+  const url = `${location.origin}${location.pathname}#join/${code}`;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    navigator.share({ title: 'Kim-Hoot', text: `Join my Kim-Hoot game with the code ${code}`, url }).catch(() => {});
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = 'Link copied';
+  } catch {
+    button.textContent = url;
+  }
+  setTimeout(() => { button.textContent = 'Invite friends'; }, 4000);
+}
+
+function lobby() {
+  const host = game.isHost;
+  show(`lobby:${host}`, () => {
+    const people = h('ul', { class: 'people' });
+    const count = h('h2', {});
+    const picker = host && topicPicker(game.state.topic, t => game.setTopic(t), 'Topic');
+    const wait = h('p', { class: 'lead' });
+    const start = h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, 'Start the round');
+    const hidden = h('input', { type: 'checkbox', checked: game.state.open, onchange: () => { store.set('open', hidden.checked); game.setOpen(hidden.checked); net.adNow?.(); } });
+    const fact = h('p', {});
+    const tell = () => {
+      const t = game?.state?.topic;
+      const q = shuffle(QUESTIONS.filter(x => t === 'mix' || x.topic === t))[0];
+      if (q) fact.replaceChildren(h('b', {}, q.q), h('br'), `${q.a[0]}. ${q.why}`);
+    };
+    tell();
+    const timer = setInterval(tell, 8000);
+
+    let drawn = '';
+    const update = () => {
+      const s = game.state;
+      const now = JSON.stringify(s.players.map(p => [p.id, p.name, p.face, p.away]));
+      if (now !== drawn) {
+        drawn = now;
+        count.textContent = plural(s.players.length, 'player');
+        people.replaceChildren(...s.players.map(p => h('li', { class: p.away ? 'away' : '' }, face(p.face),
+          h('span', {}, p.name, p.id === me.id && h('small', {}, ' (you)'), p.id === s.host && p.id !== me.id && h('small', {}, ' (host)')),
+          host && p.id !== me.id && h('button', { type: 'button', class: 'quiet', 'aria-label': `Remove ${p.name}`, onclick: () => game.remove(p.id) }, 'Remove'))));
+      }
+      picker?.set?.(s.topic);
+      const boss = s.players.find(p => p.id === s.host)?.name || 'the host';
+      wait.textContent = `Waiting for ${boss} to start. Topic: ${topicOf(s.topic).name}.`;
+    };
+    update();
+    return {
+      el: h('div', { class: 'page' },
+        bar(leaveButton(host ? 'Close' : 'Leave'), soundButton()),
+        h('div', { class: 'ticket' }, h('span', {}, 'Game code'), h('strong', {}, code),
+          h('button', { type: 'button', onclick: e => invite(e.currentTarget) }, 'Invite friends')),
+        host ? h('label', { class: 'check' }, hidden, h('span', {}, 'Show this game to everyone under “Open games”')) : wait,
+        h('section', {}, count, people),
+        picker?.el,
+        host && h('div', { class: 'go sticky' }, start),
+        h('section', { class: 'fact' }, h('h2', {}, 'While you wait'), fact)),
+      update, stop: () => clearInterval(timer),
+    };
+  });
+}
+
+let timerCards = null, secondsEl = null, nextBar = null;
+
+function question() {
+  const s0 = game.state;
+  show(`q:${s0.round}:${s0.qi}:${game.isHost}`, () => {
+    const strip = h('canvas', { class: 'timer', 'aria-hidden': 'true' });
+    const seconds = h('span', { class: 'seconds' });
+    const status = h('p', { class: 'status' });
+    const after = h('div', { class: 'after' });
+    const buttons = s0.q.a.map((text, i) => h('button', {
+      type: 'button', class: `answer a${i}`, disabled: true, onclick: () => { if (game.answer(i)) play('pick'); },
+    }, h('span', { class: 'letter', lang: 'ko' }, LETTERS[i]), h('span', { class: 'text' }), h('span', { class: 'mark' })));
+    const score = h('span', { class: 'mine' });
+
+    let was = '';
+    const update = () => {
+      const s = game.state, mine = game.self, pick = game.myPick;
+      score.textContent = mine ? `${num(mine.score)} points` : '';
+      const waiting = s.players.filter(p => !p.away && !p.done).length;
+      if (s.phase === 'read') status.textContent = 'Get ready…';
+      else if (s.phase === 'draw') {
+        status.textContent = pick < 0 ? 'Draw!' : `Locked in after ${(game.mine.ms / 1000).toFixed(1)} seconds.${waiting && code ? ` Waiting for ${waiting} more.` : ''}`;
+      }
+      status.classList.toggle('shout', s.phase === 'draw' && pick < 0);
+      buttons.forEach((b, i) => {
+        const open = s.phase !== 'read';
+        b.classList.toggle('closed', !open);
+        b.querySelector('.text').textContent = open ? s.q.a[i] : '';
+        b.disabled = s.phase !== 'draw' || pick >= 0;
+        b.classList.toggle('picked', pick === i);
+        if (s.phase === 'reveal') {
+          const chosen = (mine?.pick ?? -1) === i;
+          b.classList.toggle('right', s.q.right === i);
+          b.classList.toggle('wrong', chosen && s.q.right !== i);
+          b.querySelector('.mark').textContent = s.q.right === i ? (chosen ? 'You got it' : 'Right answer') : chosen ? 'Your pick' : '';
+        }
+      });
+      if (s.phase === 'reveal') {
+        const now = JSON.stringify(s.players);
+        if (now === was) return;
+        was = now;
+        const won = mine?.gained > 0;
+        status.textContent = won ? `+${mine.gained}` : mine?.pick >= 0 ? 'Wrong' : 'Too slow';
+        status.className = `status verdict ${won ? 'yes' : 'no'}`;
+        seconds.textContent = '';
+        nextBar = h('span', {});
+        const last = s.qi + 1 >= s.count;
+        after.replaceChildren(...[
+          h('p', { class: 'why' }, s.q.why),
+          code && h('ol', { class: 'scores' }, scoreRows(s.players, 'score', 5)),
+          game.isHost && h('div', { class: 'go sticky' }, h('button', { type: 'button', class: 'primary next', onclick: () => game.next() }, last ? 'See the result' : 'Next question', nextBar)),
+          !game.isHost && h('div', { class: 'next thin' }, nextBar)].filter(Boolean));
+        timerCards?.show(() => (won ? 'green' : 'mint'), x => x * 12);
+      }
+    };
+    const el = h('div', { class: 'page play' },
+      bar(leaveButton('Leave'), soundButton(), score),
+      h('p', { class: 'count' }, `Question ${s0.qi + 1} of ${s0.count}`, h('span', {}, topicOf(s0.q.topic).name)),
+      h('h1', { class: 'ask' }, s0.q.q),
+      h('div', { class: 'clock' }, strip, seconds),
+      status,
+      h('div', { class: 'answers' }, buttons),
+      after);
+    timerCards = new Mosaic(strip, 30, 2);
+    timerCards.show(() => 'red', x => x * 14);
+    secondsEl = seconds;
+    update();
+    return { el, update, stop: () => { timerCards?.stop(); timerCards = secondsEl = nextBar = null; } };
+  });
+}
+
+// Ten times a second: turn over the cards whose time is up
+function clock() {
+  const s = game?.state;
+  if (!s) return;
+  document.body.classList.toggle('waiting', game.hostQuiet);
+  if (s.phase === 'draw' && timerCards) {
+    const left = game.left;
+    timerCards.show((x, y) => ((x + (y ? 0.5 : 0)) / 30 < left / ANSWER_MS ? 'red' : 'mint'));
+    const n = Math.ceil(left / 1000);
+    if (secondsEl) secondsEl.textContent = String(n);
+    if (n !== lastSecond) { if (n <= 5 && n > 0 && game.myPick < 0) play('tick'); lastSecond = n; }
+    const any = document.querySelector('.answer:not(:disabled)');
+    if (left <= 0 && any) document.querySelectorAll('.answer').forEach(b => { b.disabled = true; });
+  }
+  if (s.phase === 'reveal' && nextBar) nextBar.style.transform = `scaleX(${Math.min(1, game.elapsed / s.dur)})`;
+}
+
+function results() {
+  const s0 = game.state;
+  show(`results:${s0.round}:${game.isHost}`, () => {
+    const host = game.isHost;
+    const order = ranked(s0.players), mine = game.self;
+    const best = order[0], draws = order.filter(p => p.score === best?.score).length > 1;
+    let title, record = '';
+    if (code) title = !best?.score ? 'Nobody scored' : draws ? 'It’s a tie' : best.id === me.id ? 'You win!' : `${best.name} wins!`;
+    else {
+      title = `${mine.right} out of ${s0.count}`;
+      const old = store.get(`best-${s0.topic}`, 0);
+      if (mine.score > old) { store.set(`best-${s0.topic}`, mine.score); record = old ? `A new record. Your best was ${num(old)}.` : ''; } else record = `Your best is ${num(old)}.`;
+    }
+    const picker = host && topicPicker(s0.topic, t => game.setTopic(t), 'Play another round');
+    const wait = h('p', { class: 'lead' });
+    const poster = h('canvas', { class: 'hero small', 'aria-hidden': 'true' });
+    const table = h('ol', { class: 'scores' });
+    const totals = h('ol', { class: 'scores' });
+    const update = () => {
+      const s = game.state;
+      table.replaceChildren(...scoreRows(s.players));
+      totals.replaceChildren(...scoreRows(s.players, 'total'));
+      picker?.set?.(s.topic);
+      wait.textContent = `Waiting for ${s.players.find(p => p.id === s.host)?.name || 'the host'} to start another round.`;
+    };
+    const el = h('div', { class: 'page' },
+      bar(leaveButton(code ? 'Leave' : 'Home'), soundButton()),
+      poster,
+      h('h1', {}, title),
+      h('p', { class: 'lead' }, mine ? `You got ${mine.right} right and scored ${num(mine.score)} points. ` : '', record),
+      code && h('section', {}, h('h2', {}, `Round ${s0.round}`), table),
+      code && s0.round > 1 && h('section', {}, h('h2', {}, 'All rounds together'), totals),
+      host ? [picker.el, h('div', { class: 'go' },
+        h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, 'Start the round'),
+        !code && h('a', { class: 'button', href: s0.topic === 'mix' ? '#study' : `#study/${s0.topic}` }, 'Study'))] : wait);
+    const m = new Mosaic(poster, COLS, ROWS);
+    requestAnimationFrame(() => m.show(PICTURES[best?.id === me.id ? 0 : 1], sweep[1]));
+    update();
+    return { el, update, stop: () => m.stop() };
+  });
+}
+
+/* ---------- Getting around ---------- */
+
+function route() {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (game) {
+    if (hash === 'game') { draw(); return; }
+    // The Back button, or a link: that means leaving
+    if (!leave()) history.pushState(null, '', '#game');
+    return;
+  }
+  const message = endMessage;
+  endMessage = '';
+  const [page, arg] = hash.split('/');
+  if (page === 'study') {
+    const t = TOPICS.find(x => x.id === arg);
+    if (t) studyTopic(t); else studyIndex();
+  } else if (page === 'join' && cleanCode(arg)) {
+    const c = cleanCode(arg);
+    if (me.name) { history.replaceState(null, '', location.pathname + location.search); join(c); return; }
+    home(`Type your name, then tap Join to enter game ${c}.`);
+    const box = document.getElementById('code');
+    if (box) box.value = c;
+    document.getElementById('name')?.focus();
+  } else {
+    if (hash) history.replaceState(null, '', location.pathname + location.search);
+    home(message);
+  }
+}
+
+addEventListener('hashchange', route);
+addEventListener('pointerdown', unlock);
+addEventListener('keydown', e => {
+  unlock();
+  const i = '1234'.indexOf(e.key);
+  if (i >= 0 && e.key && !e.repeat && game?.state?.phase === 'draw' && !/INPUT/.test(e.target.tagName)) document.querySelectorAll('.answer')[i]?.click();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (net.links.length) net.start(); stayAwake(); } });
+addEventListener('online', () => { if (net.links.length) net.start(); });
+addEventListener('offline', () => { if (view?.key === 'home') view.update(); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (view?.key === 'home') view.update(); });
+
+// A reload mid-game keeps #game in the address; any other link goes where it says
+if (location.hash === '#game' && saved && cleanCode(saved.code) && Date.now() - saved.at < 120000) {
+  const state = saved.host ? cleanState(saved.state) : null;
+  begin(state ? { resume: state } : {}, cleanCode(saved.code));
+} else {
+  session.clear();
+  route();
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

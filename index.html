@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kim-Hoot: the quick-draw quiz about Kim Jong Un</title>
+<meta name="description" content="Create a game, invite your friends and race to answer questions about Kim Jong Un, North Korea, its nuclear programme and the Korean War.">
+<meta name="theme-color" content="#d3222b">
+<meta name="apple-mobile-web-app-title" content="Kim-Hoot">
+<meta property="og:title" content="Kim-Hoot">
+<meta property="og:description" content="The quick-draw quiz about Kim Jong Un, his family, his country and his bombs.">
+<meta property="og:image" content="https://ggunning.github.io/Kim-Hoot/icons/icon-512.png">
+<!-- Only these relays, fonts and this site. Nothing a player types can load or run anything. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 ws://localhost:* ws://127.0.0.1:* https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main></main>
+<p id="reconnect" role="status">The host has gone quiet. Hold on…</p>
+<div id="live" class="unseen" aria-live="polite"></div>
+<noscript>Kim-Hoot needs JavaScript to run.</noscript>
+</body>
+</html>
