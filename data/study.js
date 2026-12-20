@@ -5,7 +5,6 @@ export const TOPICS = [
   {
     id: 'start',
     name: 'Easy Start',
-    ko: '입문',
     line: 'New to North Korea? Begin here',
     sections: [
       ['Where and what it is', [
@@ -32,7 +31,6 @@ export const TOPICS = [
   {
     id: 'kim',
     name: 'Kim Jong Un',
-    ko: '김정은',
     line: 'Swiss schoolboy, basketball fan, supreme leader',
     sections: [
       ['From Bern to Pyongyang', [
@@ -70,7 +68,6 @@ export const TOPICS = [
   {
     id: 'family',
     name: 'Father & Grandfather',
-    ko: '백두혈통',
     line: 'The Great Leader, the Dear Leader and a monster film',
     sections: [
       ['Kim Il Sung, the Great Leader', [
@@ -105,7 +102,6 @@ export const TOPICS = [
   {
     id: 'geo',
     name: 'Geography',
-    ko: '지리',
     line: 'Volcanoes, a pyramid hotel and the world’s tensest border',
     sections: [
       ['The basics', [
@@ -139,7 +135,6 @@ export const TOPICS = [
   {
     id: 'nukes',
     name: 'Nuclear Programme',
-    ko: '핵 개발',
     line: 'From a Soviet reactor to intercontinental missiles',
     sections: [
       ['How it began', [
@@ -173,7 +168,6 @@ export const TOPICS = [
   {
     id: 'war',
     name: 'The Korean War',
-    ko: '조선전쟁',
     line: 'Three years of fighting that never officially ended',
     sections: [
       ['Invasion', [
@@ -208,7 +202,6 @@ export const TOPICS = [
   {
     id: 'arts',
     name: 'Martial Arts',
-    ko: '무술',
     line: 'Iron fists, high kicks and a bull for the winner',
     sections: [
       ['Kyoksul, the soldiers’ art', [

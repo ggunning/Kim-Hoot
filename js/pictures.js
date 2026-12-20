@@ -1,7 +1,9 @@
-// Every picture in the quiz, drawn here so that it works offline. The
-// questions name them by id. The words beside each one describe it to people
+// Every picture in the quiz. Flags, maps and some buildings are drawn here;
+// the photos are in /photos and described in data/photos.js. The questions
+// name them by id, and photos start with "photo-". The words beside each one describe it to people
 // who can't see it, without giving the answer away.
 
+import { PHOTOS } from '../data/photos.js';
 import { PICTURES, COLOURS, COLS, ROWS } from './mosaic.js';
 
 const INK = '#14302f', RED = '#c81e28', SKY = '#bfe0ee', SEA = '#8ec3e0', LAND = '#f3efe0', GREY = '#b9c6c1', GREEN = '#3f8f6b', BUTTER = '#f6cf5f';
@@ -153,6 +155,7 @@ const MAPS = {
 const DRAWN = { ...Object.fromEntries(Object.entries(FLAGS).map(([k, v]) => [`flag-${k}`, v])), ...MAPS, ...PLACES, ...THINGS };
 
 export const ALT = {
+  ...Object.fromEntries(Object.entries(PHOTOS).map(([k, p]) => [`photo-${k}`, p.alt])),
   'flag-nk': ['Red flag with a red star in a white circle and blue stripes at the top and bottom', 'Rote Flagge mit rotem Stern in weißem Kreis und blauen Streifen oben und unten'],
   'flag-sk': ['White flag with a red and blue circle and black bars in the corners', 'Weiße Flagge mit rot-blauem Kreis und schwarzen Balken in den Ecken'],
   'flag-cn': ['Red flag with one big and four small yellow stars', 'Rote Flagge mit einem großen und vier kleinen gelben Sternen'],
@@ -195,7 +198,9 @@ export const ALT = {
   bull: ['A bull', 'Ein Stier'], rooster: ['A rooster', 'Ein Hahn'], pig: ['A pig', 'Ein Schwein'], cat: ['A cat', 'Eine Katze'],
 };
 
-export const PICTURE_IDS = Object.keys(DRAWN);
+export const photoOf = id => (id?.startsWith('photo-') ? PHOTOS[id.slice(6)] : undefined);
+const fileOf = id => `photos/${id.slice(6)}.webp`;
+export const PICTURE_IDS = [...Object.keys(DRAWN), ...Object.keys(PHOTOS).map(k => `photo-${k}`)];
 export const isFlag = id => !!DRAWN[id]?.flag;
 export const markup = id => {
   const p = DRAWN[id];
@@ -207,10 +212,31 @@ export const markup = id => {
 
 // Made only from the drawings above, never from anything another player sent
 export function picture(id, lang, className = 'picture') {
-  const box = document.createElement('span');
+  const box = document.createElement('span'), words = ALT[id][lang === 'de' ? 1 : 0];
+  if (photoOf(id)) {
+    box.className = `${className} photo`;
+    const img = document.createElement('img');
+    img.src = fileOf(id);
+    img.alt = words;
+    img.width = 840;
+    img.height = 560;
+    box.append(img);
+    return box;
+  }
   box.className = `${className}${isFlag(id) ? ' flag' : ''}`;
   box.setAttribute('role', 'img');
-  box.setAttribute('aria-label', ALT[id][lang === 'de' ? 1 : 0]);
+  box.setAttribute('aria-label', words);
   box.innerHTML = markup(id);
   return box;
+}
+
+// Fetches photos ahead of time, so that nobody waits while the clock runs
+const fetched = new Map();
+export function preload(ids) {
+  for (const id of ids) {
+    if (!photoOf(id) || fetched.has(id)) continue;
+    const img = new Image();
+    img.src = fileOf(id);
+    fetched.set(id, img);
+  }
 }

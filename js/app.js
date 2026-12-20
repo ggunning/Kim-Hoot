@@ -7,13 +7,14 @@ import { Game, cleanCode, cleanName, cleanState, ranked, shuffle, ANSWER_MS, FAC
 import { Net, newCode, newId } from './net.js';
 import { Mosaic, PICTURES, sweep, COLS, ROWS } from './mosaic.js';
 import { face } from './faces.js';
-import { picture } from './pictures.js';
+import { PHOTOS } from '../data/photos.js';
+import { photoOf, picture, preload } from './pictures.js';
 import { isMuted, play, setMuted, unlock } from './sound.js';
 
-const LETTERS = ['가', '나', '다', '라'];
+const LETTERS = ['A', 'B', 'C', 'D'];
 const allTopics = () => {
   const [start, ...rest] = topics();
-  return [{ id: 'mix', name: t('mix'), ko: '모두' }, start, { id: 'pics', name: t('pics'), ko: '그림' }, ...rest];
+  return [{ id: 'mix', name: t('mix') }, start, { id: 'pics', name: t('pics') }, ...rest];
 };
 const topicName = id => (allTopics().find(x => x.id === id) || allTopics()[0]).name;
 
@@ -42,9 +43,6 @@ const session = {
   clear() { sessionStorage.removeItem('kh-game'); },
 };
 
-let easy = store.get('easy', false) === true;
-const setEasy = v => { easy = v; document.documentElement.classList.toggle('easy', v); };
-setEasy(easy);
 setLang(store.get('lang', /^de/i.test(navigator.language) ? 'de' : 'en'));
 
 const main = document.querySelector('main');
@@ -84,22 +82,19 @@ function soundButton() {
   return b;
 }
 
-// Language and text style. Kept on this device and never sent to anyone.
+// Kept on this device and never sent to anyone
 function settings() {
-  const choice = (legend, options, now, pick) => h('div', { class: 'choice', role: 'group', 'aria-label': legend },
-    h('span', {}, legend),
-    options.map(([value, label]) => h('button', {
-      type: 'button', 'aria-pressed': String(value === now),
-      onclick: e => {
-        const index = [...document.querySelectorAll('.settings button')].indexOf(e.currentTarget);
-        pick(value);
+  return h('section', { class: 'settings' }, h('div', { class: 'choice', role: 'group', 'aria-label': t('language') },
+    h('span', {}, t('language')),
+    LANGUAGES.map(([id, name]) => h('button', {
+      type: 'button', lang: id, 'aria-pressed': String(id === getLang()),
+      onclick: () => {
+        store.set('lang', id);
+        setLang(id);
         redraw();
-        document.querySelectorAll('.settings button')[index]?.focus({ preventScroll: true });
+        document.querySelector('.settings [aria-pressed=true]')?.focus({ preventScroll: true });
       },
-    }, label)));
-  return h('section', { class: 'settings' },
-    choice(t('language'), LANGUAGES, getLang(), v => { store.set('lang', v); setLang(v); }),
-    choice(t('text'), [[false, t('standard')], [true, t('easy')]], easy, v => { store.set('easy', v); setEasy(v); }));
+    }, name))));
 }
 
 const quietNote = () => { document.getElementById('reconnect').textContent = t('quiet'); };
@@ -120,7 +115,7 @@ function topicPicker(current, onPick, legend) {
   const all = allTopics();
   const buttons = all.map(x => h('button', {
     type: 'button', class: 'topic', 'aria-pressed': String(x.id === current), onclick: () => onPick(x.id),
-  }, h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name)));
+  }, h('b', {}, x.name)));
   return {
     el: h('section', {}, h('h2', {}, legend), h('div', { class: 'topics' }, buttons)),
     set: id => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(all[i].id === id))),
@@ -195,8 +190,9 @@ function home(message) {
         h('section', {}, h('h2', {}, t('studyFirst')),
           h('p', {}, t('studyWhy')),
           h('ul', { class: 'subjects' }, topics().map(x => h('li', {}, h('a', { href: `#study/${x.id}` },
-            h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name), h('span', {}, x.line)))))),
-        install));
+            h('b', {}, x.name), h('span', {}, x.line)))))),
+        install,
+        h('p', { class: 'hint' }, h('a', { href: '#credits' }, t('credits')))));
 
     const m = new Mosaic(hero, COLS, ROWS);
     let n = 0;
@@ -250,7 +246,7 @@ function studyIndex() {
     h('h1', {}, t('study')),
     h('p', { class: 'lead' }, t('studyLead')),
     h('ul', { class: 'subjects' }, topics().map(x => h('li', {}, h('a', { href: `#study/${x.id}` },
-      h('span', { class: 'ko', lang: 'ko' }, x.ko), h('b', {}, x.name), h('span', {}, x.line)))))));
+      h('b', {}, x.name), h('span', {}, x.line)))))));
 }
 
 function studyTopic(x) {
@@ -269,7 +265,6 @@ function studyTopic(x) {
     return h('article', { class: 'page read' },
       bar(h('a', { class: 'quiet', href: '#study' }, t('allTopics')), h('a', { class: 'quiet', href: '#' }, t('home'))),
       settings(),
-      h('p', { class: 'ko big', lang: 'ko' }, x.ko),
       h('h1', {}, x.name),
       h('p', { class: 'lead' }, x.line),
       x.sections.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map(p => h('p', {}, p)))),
@@ -282,6 +277,19 @@ function studyTopic(x) {
         h('button', { type: 'button', class: 'primary', onclick: () => practise(x.id) }, t('practiseTopic')),
         h('a', { class: 'button', href: `#study/${after.id}` }, t('nextTopic', after.name))));
   });
+}
+
+const licenceName = p => (p.licence === 'Public domain' ? t('publicDomain') : p.licence);
+
+function credits() {
+  show('credits', () => h('div', { class: 'page' },
+    bar(h('a', { class: 'quiet', href: '#' }, t('home'))),
+    h('h1', {}, t('credits')),
+    h('p', { class: 'lead' }, t('creditsLead')),
+    h('ul', { class: 'credits' }, Object.entries(PHOTOS).map(([id, p]) => h('li', {}, picture(`photo-${id}`, getLang()),
+      h('div', {}, h('b', {}, p.by),
+        p.licenceUrl ? h('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener' }, p.licence) : h('span', {}, licenceName(p)),
+        h('a', { href: p.page, target: '_blank', rel: 'noopener' }, t('original'))))))));
 }
 
 /* ---------- Starting, joining and leaving ---------- */
@@ -362,7 +370,10 @@ function draw() {
   const phase = `${s.round}:${s.qi}:${s.phase}`;
   const fresh = phase !== shownPhase;
   shownPhase = phase;
-  if (fresh) cue(s);
+  if (fresh) {
+    cue(s);
+    preload(s.queue.map(id => QUESTIONS.find(q => q.id === id)?.pic));
+  }
   if (s.phase === 'lobby') lobby();
   else if (s.phase === 'results') results();
   else question();
@@ -474,7 +485,7 @@ function question() {
     const asked = localise(s0.q);
     const buttons = asked.a.map((text, i) => h('button', {
       type: 'button', class: `answer a${i}`, disabled: true, onclick: () => { if (game.answer(i)) play('pick'); },
-    }, h('span', { class: 'letter', lang: easy ? null : 'ko' }, easy ? 'ABCD'[i] : LETTERS[i]), asked.pics && picture(asked.pics[i], getLang()), h('span', { class: 'text' }), h('span', { class: 'mark' })));
+    }, h('span', { class: 'letter' }, LETTERS[i]), asked.pics && picture(asked.pics[i], getLang()), h('span', { class: 'text' }), h('span', { class: 'mark' })));
     const score = h('span', { class: 'mine' });
 
     let was = '';
@@ -513,6 +524,7 @@ function question() {
         const last = s.qi + 1 >= s.count;
         after.replaceChildren(...[
           h('p', { class: 'why' }, localise(s.q).why),
+          photoOf(asked.pic) && h('p', { class: 'hint' }, t('photo', photoOf(asked.pic).by, licenceName(photoOf(asked.pic)))),
           code && h('ol', { class: 'scores' }, scoreRows(s.players, 'score', 5)),
           game.isHost && h('div', { class: 'go sticky' }, h('button', { type: 'button', class: 'primary next', onclick: () => game.next() }, t(last ? 'seeResult' : 'nextQuestion'), nextBar)),
           !game.isHost && h('div', { class: 'next thin' }, nextBar)].filter(Boolean));
@@ -613,7 +625,8 @@ function route() {
   if (page === 'study') {
     const x = topics().find(y => y.id === arg);
     if (x) studyTopic(x); else studyIndex();
-  } else if (page === 'join' && cleanCode(arg)) {
+  } else if (page === 'credits') credits();
+  else if (page === 'join' && cleanCode(arg)) {
     const c = cleanCode(arg);
     if (me.name) { history.replaceState(null, '', location.pathname + location.search); join(c); return; }
     home(t('typeNameToJoin', c));

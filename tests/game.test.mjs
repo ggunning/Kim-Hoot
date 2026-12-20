@@ -1,6 +1,7 @@
 // node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { Game, cleanState, pickQuestions, points, ranked, hasPicture, TOPIC_IDS, ANSWER_MS, ROUND_LENGTH } from '../js/game.js';
 import { QUESTIONS } from '../data/questions.js';
 import { QUESTIONS_DE } from '../data/questions.de.js';
@@ -8,6 +9,7 @@ import { TOPICS } from '../data/study.js';
 import { STUDY_DE } from '../data/study.de.js';
 import { WORDS, localise, setLang } from '../js/i18n.js';
 import { ALT, PICTURE_IDS, markup } from '../js/pictures.js';
+import { PHOTOS } from '../data/photos.js';
 
 // A pretend network with a pretend clock
 function world() {
@@ -99,6 +101,18 @@ test('pictures exist, are described, and turn up in every kind of round', () => 
   const pictures = topic => pickQuestions(QUESTIONS, topic, []).filter(id => hasPicture(QUESTIONS.find(q => q.id === id))).length;
   for (const topic of ['mix', ...TOPIC_IDS]) assert.equal(pictures(topic), 3, topic);
   assert.equal(pictures('pics'), 10);
+});
+
+test('every photo is there, credited and used, and the app works offline', () => {
+  const files = dir => readdirSync(new URL(`../${dir}/`, import.meta.url)).map(f => `${dir}/${f}`);
+  assert.deepEqual(files('photos').sort(), Object.keys(PHOTOS).map(k => `photos/${k}.webp`).sort());
+  for (const [k, p] of Object.entries(PHOTOS)) {
+    assert.ok(p.by && p.page.startsWith('https://commons.wikimedia.org/'), k);
+    assert.ok(p.licence === 'Public domain' || p.licenceUrl.startsWith('https://creativecommons.org/licenses/by'), k);
+    assert.ok(QUESTIONS.some(q => q.pic === `photo-${k}`), `${k} is not used`);
+  }
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const f of ['js', 'data', 'css', 'photos'].flatMap(files)) assert.ok(sw.includes(`'${f}'`), `${f} is missing from sw.js`);
 });
 
 test('a mix has no starter questions', () => {

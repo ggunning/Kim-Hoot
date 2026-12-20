@@ -12,7 +12,7 @@ export const WORDS = {
   en: {
     title: 'Kim-Hoot: the quick-draw quiz about Kim Jong Un',
     lead: 'The quick-draw quiz about Kim Jong Un, his family, his country and his bombs.',
-    language: 'Language', text: 'Text', standard: 'Standard', easy: 'Easier to read',
+    language: 'Language',
     soundOn: 'Sound on', soundOff: 'Sound off', home: 'Home', back: 'Back', leave: 'Leave', close: 'Close',
     yourName: 'Your name', nameHolder: 'Nickname', nameHint: 'Other players can see it, so a nickname is best.',
     look: 'Change your picture', nameFirst: 'Type a name first, so the others know who you are.',
@@ -45,12 +45,14 @@ export const WORDS = {
     newRecord: n => `A new record. Your best was ${n}.`, best: n => `Your best is ${n}.`, again: 'Play another round',
     waitRound: n => `Waiting for ${n} to start another round.`, youGot: (r, p) => `You got ${r} right and scored ${p} points. `,
     round: n => `Round ${n}`, allRounds: 'All rounds together', quiet: 'The host has gone quiet. Hold on…',
+    photo: (by, licence) => `Photo: ${by}, ${licence}`,
+    credits: 'Photo credits', creditsLead: 'The photos come from Wikimedia Commons. Thank you to everyone who shared them. Each one was cropped and made smaller. The other pictures were drawn for this game.', publicDomain: 'Public domain', original: 'Original',
     mix: 'Everything', pics: 'Picture Round',
   },
   de: {
     title: 'Kim-Hoot: das schnelle Quiz über Kim Jong-un',
     lead: 'Das schnelle Quiz über Kim Jong-un, seine Familie, sein Land und seine Bomben.',
-    language: 'Sprache', text: 'Text', standard: 'Standard', easy: 'Leichter lesbar',
+    language: 'Sprache',
     soundOn: 'Ton an', soundOff: 'Ton aus', home: 'Start', back: 'Zurück', leave: 'Verlassen', close: 'Schließen',
     yourName: 'Dein Name', nameHolder: 'Spitzname', nameHint: 'Andere können ihn sehen. Nimm am besten einen Spitznamen.',
     look: 'Bild ändern', nameFirst: 'Gib zuerst einen Namen ein, damit die anderen wissen, wer du bist.',
@@ -83,6 +85,8 @@ export const WORDS = {
     newRecord: n => `Neuer Rekord! Dein alter war ${n}.`, best: n => `Dein Rekord ist ${n}.`, again: 'Noch eine Runde',
     waitRound: n => `Warten auf ${n} für die nächste Runde.`, youGot: (r, p) => `Du hattest ${r} richtig und ${p} Punkte. `,
     round: n => `Runde ${n}`, allRounds: 'Alle Runden zusammen', quiet: 'Die Spielleitung antwortet nicht. Einen Moment…',
+    photo: (by, licence) => `Foto: ${by}, ${licence}`,
+    credits: 'Fotonachweise', creditsLead: 'Die Fotos stammen von Wikimedia Commons. Danke an alle, die sie geteilt haben. Alle wurden zugeschnitten und verkleinert. Die anderen Bilder wurden für dieses Spiel gezeichnet.', publicDomain: 'Gemeinfrei', original: 'Original',
     mix: 'Alles', pics: 'Bilderrunde',
   },
 };

@@ -2,6 +2,32 @@
 // questions.js: the right one first. npm test checks that none is missing.
 
 export const QUESTIONS_DE = {
+  'arts-picssirum': ['Was machen diese zwei Männer vor Publikum in Pjöngjang?', ['Ssirum-Ringen', 'Sie tanzen', 'Sie suchen eine Kontaktlinse', 'Sie spielen Rugby'], 'Jeder hält sich am Stoffband um Hüfte und Oberschenkel des anderen fest.'],
+
+  'war-picmig': ['Welcher berühmte Jet aus dem Koreakrieg ist das?', ['MiG-15', 'Spitfire', 'Concorde', 'Jumbo-Jet'], 'Sowjetische, chinesische und nordkoreanische Piloten flogen ihn. Dieser trägt polnische Farben.'],
+  'war-pictank': ['Solche Panzer führten 1950 den Angriff auf Südkorea an. Wie heißen sie?', ['T-34', 'Tiger', 'Sherman', 'Leopard'], 'Die Sowjetunion baute Zehntausende davon.'],
+  'war-picpueblo': ['Warum liegt dieses amerikanische Schiff in Pjöngjang?', ['Es wurde 1968 gekapert', 'Es bringt Lebensmittel', 'Es ist ein Hotel', 'Es hat sich letztes Jahr verirrt'], 'Das Spionageschiff USS Pueblo gehört heute zu einem Kriegsmuseum.'],
+  'war-picborder': ['Wo halten diese Soldaten Wache?', ['Zwischen den beiden Koreas', 'An der Chinesischen Mauer', 'Auf dem Roten Platz', 'Am Weißen Haus'], 'Die blauen Baracken in Panmunjom stehen genau auf der Grenze. Darin finden Gespräche statt.'],
+  'war-picreckless': ['Welchen Rang erreichte dieses mutige kleine Pferd bei den US-Marines?', ['Sergeant', 'General', 'Admiral', 'Gefreiter'], 'Sergeant Reckless trug die Granaten für das große Geschütz neben ihr.'],
+  'war-picchosin': ['Bei welcher eiskalten Schlacht entstand dieses Foto 1950?', ['Am Changjin-Stausee (Chosin)', 'Bei Stalingrad', 'Bei Waterloo', 'In Pearl Harbor'], 'US-Marines kämpften sich etwa 125 km weit auf der Straße bis zum Meer zurück.'],
+
+  'geo-picmetro': ['Was ist diese prächtige Halle in Pjöngjang?', ['Eine U-Bahn-Station', 'Ein Ballsaal', 'Ein Opernhaus', 'Ein Einkaufszentrum'], 'Die Station Puhung hat Kronleuchter und große Wandbilder, tief unter der Erde.'],
+  'geo-picnoodles': ['Was ist dieses berühmte Gericht aus Pjöngjang?', ['Kalte Nudeln', 'Gebratener Reis', 'Fischsuppe', 'Teigtaschen'], 'Naengmyeon besteht aus Buchweizen und kommt in eiskalter Brühe.'],
+  'geo-picnight': ['Dieses Foto stammt aus dem All. Welches Land ist die dunkle Fläche in der Mitte?', ['Nordkorea', 'Südkorea', 'China', 'Japan'], 'Unten rechts leuchtet Südkorea, oben links China.'],
+  'geo-picdogs': ['Zu welcher koreanischen Rasse gehören diese fröhlichen Jagdhunde?', ['Pungsan', 'Pudel', 'Dackel', 'Dalmatiner'], 'Die Rasse kommt aus dem Norden. 2018 schenkte Kim Südkoreas Präsidenten zwei davon.'],
+  'geo-picktower': ['Welches dieser Wahrzeichen von Pjöngjang ist der Juche-Turm?', ['Juche-Turm', 'Ryugyong-Hotel', 'Triumphbogen', 'Stadion Erster Mai'], 'Er wurde 1982 zum 70. Geburtstag von Kim Il-sung eröffnet.'],
+  'geo-pickborder': ['Was davon kann man von der Grenze zu Südkorea aus sehen?', ['Fahnenmast in Kijong-dong', 'Paektusan', 'Juche-Turm', 'Stadion Erster Mai'], 'Der Paektusan liegt am anderen Ende des Landes, an der Grenze zu China.'],
+  'geo-pickparty': ['Welches Denkmal zeigt das Symbol der regierenden Partei der Arbeit?', ['Denkmal der Partei', 'Triumphbogen', 'Ryugyong-Hotel', 'Fahnenmast in Kijong-dong'], 'Das Symbol besteht aus Hammer, Sichel und Schreibpinsel.'],
+
+  'family-picstatues': ['Wen zeigen diese riesigen Statuen in Pjöngjang?', ['Kim Il-sung und Kim Jong-il', 'Marx und Lenin', 'Stalin und Mao', 'Zwei berühmte Fußballer'], 'Achte auf die winzigen Menschen davor: Die Statuen sind etwa 22 Meter hoch.'],
+  'family-picpalace': ['Wozu dient dieser Palast in Pjöngjang heute?', ['Als Mausoleum', 'Als Schule', 'Als Hotel', 'Als Bahnhof'], 'Früher arbeitete Kim Il-sung im Kumsusan-Palast. Heute liegen er und Kim Jong-il dort.'],
+
+  'kim-piccar': ['Putin schenkte Kim 2024 eine Limousine dieser Marke. Welche ist es?', ['Aurus', 'Rolls-Royce', 'Ferrari', 'Trabant'], 'Der Aurus Senat ist das Dienstauto des russischen Präsidenten. Dieser stand auf einer Automesse.'],
+  'kim-picski': ['Was eröffnete Kim auf diesem Berg in Masikryong?', ['Ein Skigebiet', 'Ein Raumfahrtzentrum', 'Einen Safaripark', 'Ein Weingut'], 'Dort sind auch schon Touristen aus dem Ausland Ski gefahren.'],
+
+  'start-picmass': ['Woraus besteht der riesige Sonnenaufgang auf diesem Foto?', ['Aus Menschen mit Karten', 'Aus bemalten Fliesen', 'Aus einem Bildschirm', 'Aus Blumen'], 'Jeder Punkt ist ein Mensch auf der Tribüne. Die Tänzer in Gelb stehen unten auf dem Feld.'],
+  'start-pickimchi': ['Wie heißt dieses scharfe koreanische Gericht?', ['Kimchi', 'Sushi', 'Gulasch', 'Couscous'], 'Es ist eingelegter Kohl mit Chili und Knoblauch.'],
+
   'arts-prize': ['Welches Tier gewinnt ein Meister im Ssirum-Ringen traditionell?', ['Einen Stier', 'Einen Hahn', 'Ein Schwein', 'Eine Katze'], 'Ein starker Stier war für eine Bauernfamilie viel wert.'],
   'arts-flagjapan': ['In welchem Land wurde der Wrestler Rikidozan zum Superstar? Wähle die Flagge.', ['Japan', 'Südkorea', 'China', 'USA'], 'Er begann dort als Sumo-Ringer und machte später Wrestling beliebt.'],
   'arts-picarena': ['Was lockte im April 1995 riesige Massen in dieses Stadion in Pjöngjang?', ['Eine Wrestling-Show', 'Ein WM-Finale', 'Ein Rockkonzert', 'Eine königliche Hochzeit'], 'Box-Legende Muhammad Ali war der Ehrengast.'],

@@ -7,15 +7,20 @@ const PATIENCE_MS = 3000;
 const SHELL = [
   './', 'css/style.css', 'manifest.webmanifest',
   'js/app.js', 'js/game.js', 'js/net.js', 'js/mqtt.js', 'js/mosaic.js', 'js/guards.js', 'js/faces.js', 'js/pictures.js', 'js/sound.js', 'js/i18n.js',
-  'data/questions.js', 'data/questions.de.js', 'data/study.js', 'data/study.de.js',
+  'data/questions.js', 'data/questions.de.js', 'data/study.js', 'data/study.de.js', 'data/photos.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/apple-touch-icon.png',
 ];
+// Nice to have: the app still installs if one of these fails
+const PHOTOS = ['photos/arch.webp', 'photos/border.webp', 'photos/car.webp', 'photos/chosin.webp', 'photos/dogs.webp', 'photos/hotel.webp', 'photos/kimchi.webp',
+  'photos/massgames.webp', 'photos/metro.webp', 'photos/mig.webp', 'photos/monument.webp', 'photos/night.webp', 'photos/noodles.webp', 'photos/paektu.webp', 'photos/palace.webp', 'photos/pole.webp', 'photos/pueblo.webp', 'photos/reckless.webp',
+  'photos/ski.webp', 'photos/ssirum.webp', 'photos/stadium.webp', 'photos/statues.webp', 'photos/tank.webp', 'photos/tower.webp'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP)
     .then(c => c.addAll(SHELL.map(url => new Request(url, { cache: 'no-cache' }))))
     .then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP).then(c => Promise.allSettled(PHOTOS.map(url => c.match(url).then(kept => kept || c.add(url))))));
 });
 
 self.addEventListener('activate', e => {
@@ -28,7 +33,7 @@ self.addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (FONT_HOSTS.includes(url.host)) e.respondWith(keptFirst(request));
+  if (FONT_HOSTS.includes(url.host) || url.pathname.endsWith('.webp')) e.respondWith(keptFirst(request));
   else if (url.origin === self.location.origin) e.respondWith(networkFirst(e));
 });
 

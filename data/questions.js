@@ -43,6 +43,8 @@ const kim = set('kim', [
   ['hanoiflag', 'Kim and Trump met in Hanoi in 2019. Which flag flies there?', ['Vietnam', 'China', 'Thailand', 'Singapore'], 'Hanoi is the capital of Vietnam. The first summit was in Singapore.', { pics: ['flag-vn', 'flag-cn', 'flag-th', 'flag-sg'] }],
   ['ball', 'Which game did Kim play all the time as a schoolboy?', ['Basketball', 'Football', 'Tennis', 'Bowling'], 'Years later he made friends with NBA star Dennis Rodman.', { pics: ['basketball', 'football', 'tennis', 'bowling'] }],
   ['resort', 'In 2025 Kim opened a huge beach resort at the star. What is it called?', ['Wonsan-Kalma', 'Pyongyang', 'Panmunjom', 'Yongbyon'], 'Wonsan is on the east coast. Kim is said to have spent much of his childhood there.', { pic: 'map-wonsan' }],
+  ['piccar', 'Putin gave Kim a limousine of this make in 2024. Which make is it?', ['Aurus', 'Rolls-Royce', 'Ferrari', 'Trabant'], 'The Aurus Senat is the official car of Russia’s president. This one was at a motor show.', { pic: 'photo-car' }],
+  ['picski', 'What did Kim open on this mountain at Masikryong?', ['A ski resort', 'A space centre', 'A safari park', 'A vineyard'], 'Foreign tourists have skied there too.', { pic: 'photo-ski' }],
 ]);
 
 const family = set('family', [
@@ -79,6 +81,8 @@ const family = set('family', [
   ['begonia', 'Which of these flowers is the Kimjongilia, named after Kim Jong Il?', ['Red begonia', 'Sunflower', 'Daisy', 'Purple orchid'], 'A Japanese gardener bred it and gave it to him for his birthday in 1988.', { pics: ['begonia', 'sunflower', 'daisy', 'orchid'] }],
   ['orchid', 'And which flower is the Kimilsungia, named after Kim Il Sung?', ['Purple orchid', 'Red begonia', 'Sunflower', 'Daisy'], 'It came from Indonesia, whose President Sukarno named it after Kim in 1965.', { pics: ['orchid', 'begonia', 'sunflower', 'daisy'] }],
   ['ship', 'This ship sank on the day Kim Il Sung was born. What was it called?', ['Titanic', 'Queen Mary', 'Bismarck', 'Mayflower'], 'It went down on 15 April 1912.', { pic: 'ship' }],
+  ['picstatues', 'Whose giant statues are these in Pyongyang?', ['Kim Il Sung and Kim Jong Il', 'Marx and Lenin', 'Stalin and Mao', 'Two famous footballers'], 'Look at the tiny people in front: the statues are about 22 metres tall.', { pic: 'photo-statues' }],
+  ['picpalace', 'What is this palace in Pyongyang used for today?', ['As a mausoleum', 'As a school', 'As a hotel', 'As a train station'], 'Kim Il Sung once worked in the Kumsusan Palace. Now he and Kim Jong Il lie there.', { pic: 'photo-palace' }],
 ]);
 
 const geo = set('geo', [
@@ -112,16 +116,23 @@ const geo = set('geo', [
   ['sea', 'Which sea lies to the west of North Korea?', ['The Yellow Sea', 'The Black Sea', 'The Red Sea', 'The South China Sea'], 'Koreans call it the West Sea.'],
   ['rason', 'What is special about Rason, in the far north-east?', ['It is a special economic zone', 'It is the capital', 'It is a desert', 'It is an island'], 'Rason is near both China and Russia and has ports that stay free of ice.'],
   ['barrage', 'What did North Korea build across the mouth of the Taedong River near Nampo?', ['An 8 km sea barrage', 'A glass bridge', 'A floating airport', 'A giant water wheel'], 'The West Sea Barrage was finished in 1986 and keeps sea water out of the river.'],
-  ['pichotel', 'What is this unfinished giant in Pyongyang?', ['The Ryugyong Hotel', 'The Juche Tower', 'Kim’s palace', 'The main station'], 'It is 330 metres tall. Work began in 1987, and no guest has ever stayed there.', { pic: 'hotel' }],
-  ['pictower', 'What is this tower in Pyongyang called?', ['The Juche Tower', 'The Eiffel Tower', 'The Ryugyong Hotel', 'The Tower of London'], 'It is 170 metres tall, and the flame at the top glows at night.', { pic: 'tower' }],
-  ['picstadium', 'What is this giant building in Pyongyang?', ['A stadium', 'An airport', 'A greenhouse', 'A concert hall'], 'The roof of the Rungrado 1st of May Stadium has 16 arches and looks like a magnolia flower.', { pic: 'stadium' }],
-  ['picarch', 'This arch in Pyongyang was modelled on one in another city. Which city?', ['Paris', 'London', 'New York', 'Moscow'], 'Pyongyang’s Arch of Triumph is 60 metres tall, 10 metres taller than the one in Paris.', { pic: 'arch' }],
-  ['picpaektu', 'Which sacred mountain on the Chinese border has a lake in its crater?', ['Mount Paektu', 'Mount Fuji', 'Mount Everest', 'Mount Etna'], 'It is the highest mountain on the Korean peninsula, at 2,744 metres.', { pic: 'volcano' }],
+  ['pichotel', 'What is this unfinished giant in Pyongyang?', ['The Ryugyong Hotel', 'The Juche Tower', 'Kim’s palace', 'The main station'], 'It is 330 metres tall. Work began in 1987, and no guest has ever stayed there.', { pic: 'photo-hotel' }],
+  ['pictower', 'What is this tower in Pyongyang called?', ['The Juche Tower', 'The Eiffel Tower', 'The Ryugyong Hotel', 'The Tower of London'], 'It is 170 metres tall, and the flame at the top glows at night.', { pic: 'photo-tower' }],
+  ['picstadium', 'What is this giant building in Pyongyang?', ['A stadium', 'An airport', 'A greenhouse', 'A concert hall'], 'The roof of the Rungrado 1st of May Stadium has 16 arches and looks like a magnolia flower.', { pic: 'photo-stadium' }],
+  ['picarch', 'This arch in Pyongyang was modelled on one in another city. Which city?', ['Paris', 'London', 'New York', 'Moscow'], 'Pyongyang’s Arch of Triumph is 60 metres tall, 10 metres taller than the one in Paris.', { pic: 'photo-arch' }],
+  ['picpaektu', 'Which sacred mountain on the Chinese border has a lake in its crater?', ['Mount Paektu', 'Mount Fuji', 'Mount Everest', 'Mount Etna'], 'It is the highest mountain on the Korean peninsula, at 2,744 metres.', { pic: 'photo-paektu' }],
   ['mapcity', 'Which city is at the star?', ['Pyongyang', 'Seoul', 'Hamhung', 'Wonsan'], 'The capital lies in the west, about 50 km from the Yellow Sea.', { pic: 'map-pyongyang' }],
   ['mapsouth', 'Which of North Korea’s neighbours is red on this map?', ['South Korea', 'China', 'Russia', 'Mongolia'], 'North Korea’s other two neighbours, China and Russia, are to the north.', { pic: 'map-sk' }],
   ['flagchina', 'Which country’s border with North Korea is the longest?', ['China', 'Russia', 'South Korea', 'Japan'], 'It runs for about 1,350 km. Japan has no land border with North Korea at all.', { pics: ['flag-cn', 'flag-ru', 'flag-sk', 'flag-jp'] }],
-  ['picpole', 'How tall is this flagpole in the border village of Kijong-dong?', ['160 metres', '16 metres', '50 metres', '1,600 metres'], 'South Korea had put up a pole nearly 100 metres tall, so the North built a taller one.', { pic: 'flagpole' }],
-  ['picmonument', 'What is the tool in the middle of this monument in Pyongyang?', ['A writing brush', 'A sword', 'A rocket', 'A paintbrush for walls'], 'The hammer stands for workers, the sickle for farmers and the brush for thinkers.', { pic: 'monument' }],
+  ['picpole', 'How tall is this flagpole in the border village of Kijong-dong?', ['160 metres', '16 metres', '50 metres', '1,600 metres'], 'South Korea had put up a pole nearly 100 metres tall, so the North built a taller one.', { pic: 'photo-pole' }],
+  ['picmonument', 'What is the tool in the middle of this monument in Pyongyang?', ['A writing brush', 'A sword', 'A rocket', 'A paintbrush for walls'], 'The hammer stands for workers, the sickle for farmers and the brush for thinkers.', { pic: 'photo-monument' }],
+  ['picmetro', 'What is this grand hall in Pyongyang?', ['A metro station', 'A ballroom', 'An opera house', 'A shopping centre'], 'Puhung station has chandeliers and big murals, far below the ground.', { pic: 'photo-metro' }],
+  ['picnoodles', 'What is this famous dish from Pyongyang?', ['Cold noodles', 'Fried rice', 'Fish soup', 'Dumplings'], 'Naengmyeon is made from buckwheat and served in icy broth.', { pic: 'photo-noodles' }],
+  ['picnight', 'This photo is from space. Which country is the dark area in the middle?', ['North Korea', 'South Korea', 'China', 'Japan'], 'South Korea shines at the bottom right and China at the top left.', { pic: 'photo-night' }],
+  ['picdogs', 'Which Korean breed are these cheerful hunting dogs?', ['Pungsan', 'Poodle', 'Dachshund', 'Dalmatian'], 'The breed comes from the north. Kim gave two of them to South Korea’s president in 2018.', { pic: 'photo-dogs' }],
+  ['picktower', 'Which of these Pyongyang landmarks is the Juche Tower?', ['Juche Tower', 'Ryugyong Hotel', 'Arch of Triumph', 'May Day Stadium'], 'It opened for Kim Il Sung’s 70th birthday in 1982.', { pics: ['tower', 'hotel', 'arch', 'stadium'] }],
+  ['pickborder', 'Which of these can you see from the border with South Korea?', ['Kijong-dong flagpole', 'Mount Paektu', 'Juche Tower', 'May Day Stadium'], 'Mount Paektu is at the other end of the country, on the border with China.', { pics: ['flagpole', 'volcano', 'tower', 'stadium'] }],
+  ['pickparty', 'Which monument shows the symbol of the ruling Workers’ Party?', ['Party monument', 'Arch of Triumph', 'Ryugyong Hotel', 'Kijong-dong flagpole'], 'The symbol is a hammer, a sickle and a writing brush.', { pics: ['monument', 'arch', 'hotel', 'flagpole'] }],
 ]);
 
 const nukes = set('nukes', [
@@ -195,6 +206,12 @@ const war = set('war', [
   ['flagun', 'Under which flag did soldiers from 16 countries help South Korea?', ['United Nations', 'European Union', 'Soviet Union', 'Japan'], 'The flag shows the world seen from above the North Pole, between two olive branches.', { pics: ['flag-un', 'flag-eu', 'flag-ussr', 'flag-jp'] }],
   ['flagus', 'Which country sent the most foreign troops to help South Korea?', ['United States', 'Russia', 'Japan', 'Switzerland'], 'In the war the US flag had only 48 stars. Alaska and Hawaii were added in 1959.', { pics: ['flag-us', 'flag-ru', 'flag-jp', 'flag-ch'] }],
   ['animal', 'Which animal became a sergeant in the US Marines in Korea?', ['A horse', 'A dog', 'A parrot', 'An elephant'], 'Sergeant Reckless once made 51 trips in a single day, carrying ammunition.', { pics: ['horse', 'dog', 'bird', 'elephant'] }],
+  ['picmig', 'Which famous jet of the Korean War is this?', ['MiG-15', 'Spitfire', 'Concorde', 'Jumbo jet'], 'Soviet, Chinese and North Korean pilots flew it. This one wears Polish markings.', { pic: 'photo-mig' }],
+  ['pictank', 'Tanks like this led the attack on South Korea in 1950. What are they called?', ['T-34', 'Tiger', 'Sherman', 'Leopard'], 'The Soviet Union built tens of thousands of them.', { pic: 'photo-tank' }],
+  ['picpueblo', 'Why is this American ship in Pyongyang?', ['It was captured in 1968', 'It brings food', 'It is a hotel', 'It got lost last year'], 'The spy ship USS Pueblo is now part of a war museum.', { pic: 'photo-pueblo' }],
+  ['picborder', 'Where are these soldiers standing guard?', ['Between the two Koreas', 'At the Great Wall', 'In Red Square', 'At the White House'], 'The blue huts at Panmunjom stand right on the border line. Talks are held inside.', { pic: 'photo-border' }],
+  ['picreckless', 'What rank did this brave little horse reach in the US Marines?', ['Sergeant', 'General', 'Admiral', 'Private'], 'Sergeant Reckless carried shells for the big gun beside her.', { pic: 'photo-reckless' }],
+  ['picchosin', 'At which freezing battle in 1950 was this photo taken?', ['Chosin Reservoir', 'Stalingrad', 'Waterloo', 'Pearl Harbor'], 'US Marines fought their way back to the sea along about 125 km of road.', { pic: 'photo-chosin' }],
 ]);
 
 const start = set('start', [
@@ -227,6 +244,8 @@ const start = set('start', [
   ['map', 'Which country is red on this map?', ['North Korea', 'South Korea', 'Japan', 'Vietnam'], 'It is the northern half of the Korean peninsula.', { pic: 'map-nk' }],
   ['ride', 'What does Kim Jong Un famously take on trips abroad?', ['A train', 'A camel', 'A bicycle', 'A balloon'], 'His real train is green and armoured.', { pics: ['train', 'camel', 'bicycle', 'balloon'] }],
   ['portrait', 'Whose famous haircut is this?', ['Kim Jong Un', 'Elvis Presley', 'Albert Einstein', 'Donald Trump'], 'His grandfather, Kim Il Sung, wore his hair in a similar way.', { pic: 'portrait' }],
+  ['picmass', 'What is the giant sunrise in this photo made of?', ['People holding cards', 'Painted tiles', 'A video screen', 'Flowers'], 'Each dot is one person in the stands. The dancers in yellow are down on the pitch.', { pic: 'photo-massgames' }],
+  ['pickimchi', 'What is this spicy Korean dish called?', ['Kimchi', 'Sushi', 'Goulash', 'Couscous'], 'It is fermented cabbage with chilli and garlic.', { pic: 'photo-kimchi' }],
 ]);
 
 const arts = set('arts', [
@@ -257,6 +276,7 @@ const arts = set('arts', [
   ['prize', 'Which animal does a ssirum wrestling champion traditionally win?', ['A bull', 'A rooster', 'A pig', 'A cat'], 'A strong bull was worth a lot to a farming family.', { pics: ['bull', 'rooster', 'pig', 'cat'] }],
   ['flagjapan', 'In which country did the wrestler Rikidozan become a superstar? Pick the flag.', ['Japan', 'South Korea', 'China', 'United States'], 'He started there as a sumo wrestler and later made pro wrestling popular.', { pics: ['flag-jp', 'flag-sk', 'flag-cn', 'flag-us'] }],
   ['picarena', 'What drew huge crowds to this stadium in Pyongyang in April 1995?', ['A wrestling show', 'A World Cup final', 'A rock concert', 'A royal wedding'], 'Boxing legend Muhammad Ali was the guest of honour.', { pic: 'stadium' }],
+  ['picssirum', 'What are these two men doing in front of a crowd in Pyongyang?', ['Ssirum wrestling', 'Dancing', 'Looking for a contact lens', 'Playing rugby'], 'Each holds on to the cloth sash around the other’s waist and thigh.', { pic: 'photo-ssirum' }],
 ]);
 
 export const QUESTIONS = [...start, ...kim, ...family, ...geo, ...nukes, ...war, ...arts];
