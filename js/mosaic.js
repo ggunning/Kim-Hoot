@@ -1,5 +1,7 @@
 // Pictures made of flipping cards, like the crowd at the mass games.
 
+import { Slip } from './guards.js';
+
 export const COLOURS = {
   red: '#d3222b', deep: '#9c141f', butter: '#f6cf5f', sky: '#8ec3e0', mint: '#b9dccf',
   salmon: '#f4a896', lilac: '#c9b3dc', white: '#fbfdfc', ink: '#14302f', green: '#3f8f6b', lake: '#3f7fae', skin: '#f3cfae',
@@ -26,9 +28,12 @@ export class Mosaic {
     this.draw();
   }
 
-  // picture(x, y) gives a colour name; delay(x, y) says when that card turns
-  show(picture, delay = () => 0) {
+  // picture(x, y) gives a colour name; delay(x, y) says when that card turns.
+  // With slip, somebody in the crowd gets it wrong (see guards.js).
+  show(picture, delay = () => 0, slip = false) {
     const now = performance.now();
+    this.slip = null;
+    const before = slip && !calm?.matches && this.cells.map(c => c.to);
     for (let y = 0; y < this.rows; y++) {
       for (let x = 0; x < this.cols; x++) {
         const c = this.cells[y * this.cols + x], to = picture(x, y);
@@ -38,7 +43,19 @@ export class Mosaic {
         c.at = calm?.matches ? -1e9 : now + delay(x, y);
       }
     }
+    if (before) this.slipUp(before, now, delay);
     this.run();
+  }
+
+  // Somewhere in the middle, where there is room for the guards
+  slipUp(before, now, delay) {
+    const x = 6 + Math.floor(Math.random() * (this.cols - 12)), y = 6 + Math.floor(Math.random() * (this.rows - 10));
+    const i = y * this.cols + x, from = before[i], right = this.cells[i].to;
+    let last = 0;
+    for (let cy = 0; cy < this.rows; cy++) for (let cx = 0; cx < this.cols; cx++) last = Math.max(last, delay(cx, cy));
+    // Half of them are too slow, the others drop their card
+    const wrong = from !== right && Math.random() < 0.5 ? from : null;
+    this.slip = new Slip({ x, y, cols: this.cols, from, wrong, right, start: now + delay(x, y), settled: now + last + FLIP_MS });
   }
 
   run() {
@@ -54,14 +71,23 @@ export class Mosaic {
     const { g, cols, rows, canvas } = this, now = performance.now();
     const cw = canvas.width / cols, ch = canvas.height / rows, gap = Math.max(1, Math.min(cw, ch) * 0.07);
     let busy = false;
+    if (this.slip && now >= this.slip.end) this.slip = null;
+    const { slip } = this, odd = slip ? slip.y * cols + slip.x : -1;
     g.clearRect(0, 0, canvas.width, canvas.height);
     for (let i = 0; i < this.cells.length; i++) {
+      if (i === odd) continue;
       const c = this.cells[i], t = (now - c.at) / FLIP_MS;
       if (t < 1) busy = true;
       const k = Math.min(1, Math.max(0, t));
       const tall = Math.abs(Math.cos(k * Math.PI)) * (ch - gap);
       g.fillStyle = COLOURS[k < 0.5 ? c.from : c.to];
       g.fillRect((i % cols) * cw + gap / 2, (Math.floor(i / cols) + 0.5) * ch - tall / 2, cw - gap, tall);
+    }
+    if (slip) {
+      const box = { x: slip.x * cw + gap / 2, y: slip.y * ch + gap / 2, w: cw - gap, h: ch - gap };
+      slip.drawCard(g, now, COLOURS, box);
+      slip.drawPeople(g, now, box, Math.min(cw, ch), canvas.width);
+      busy = true;
     }
     return busy;
   }

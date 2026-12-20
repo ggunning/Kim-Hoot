@@ -2,6 +2,7 @@
 // their own language. A question travels with its id, so people using
 // different languages can play in the same game.
 
+import { fits } from './game.js';
 import { TOPICS } from '../data/study.js';
 import { STUDY_DE } from '../data/study.de.js';
 import { QUESTIONS } from '../data/questions.js';
@@ -23,7 +24,7 @@ export const WORDS = {
     gameOf: n => `${n}’s game`, players: n => `${n} player${n === 1 ? '' : 's'}`, playing: 'already playing',
     install: 'Install the app', installIphone: 'To install it on this phone, tap Share, then Add to Home Screen.',
     typeNameToJoin: c => `Type your name, then tap Join to enter game ${c}.`,
-    study: 'Study', studyLead: 'Five short reads. Every question in the quiz is answered in them or in the flashcards underneath.',
+    study: 'Study', studyLead: 'Seven short reads. Every question in the quiz is answered in them or in the flashcards underneath.',
     allTopics: 'All topics', flashcards: 'Flashcards', flashHint: 'Tap a question to see the answer.', shuffle: 'Shuffle the cards',
     readMore: 'Read more', practiseTopic: 'Practise this topic', nextTopic: n => `Next: ${n}`,
     removed: 'The host removed you from that game.', over: 'That game is over: the host left.',
@@ -61,7 +62,7 @@ export const WORDS = {
     gameOf: n => `Spiel von ${n}`, players: n => `${n} Spieler`, playing: 'läuft schon',
     install: 'App installieren', installIphone: 'Zum Installieren auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.',
     typeNameToJoin: c => `Gib deinen Namen ein und tippe auf „Mitspielen“, um Spiel ${c} beizutreten.`,
-    study: 'Lernen', studyLead: 'Fünf kurze Texte. Jede Frage im Quiz wird dort oder auf den Lernkarten darunter beantwortet.',
+    study: 'Lernen', studyLead: 'Sieben kurze Texte. Jede Frage im Quiz wird dort oder auf den Lernkarten darunter beantwortet.',
     allTopics: 'Alle Themen', flashcards: 'Lernkarten', flashHint: 'Tippe auf eine Frage, um die Antwort zu sehen.', shuffle: 'Karten mischen',
     readMore: 'Mehr lesen', practiseTopic: 'Dieses Thema üben', nextTopic: n => `Weiter: ${n}`,
     removed: 'Du wurdest aus dem Spiel entfernt.', over: 'Das Spiel ist vorbei, weil es geschlossen wurde.',
@@ -112,7 +113,7 @@ const inLang = q => {
   const de = lang === 'de' && QUESTIONS_DE[q.id];
   return de ? { ...q, q: de[0], a: de[1], why: de[2] } : q;
 };
-export const bank = topic => QUESTIONS.filter(q => topic === 'mix' || q.topic === topic).map(inLang);
+export const bank = topic => QUESTIONS.filter(q => fits(q, topic)).map(inLang);
 
 const byId = new Map(QUESTIONS.map(q => [q.id, q]));
 

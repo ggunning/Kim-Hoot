@@ -6,7 +6,8 @@
 
 - **Create a game** and it shows up on everyone's home page. Friends can also join with the four-letter code or a link.
 - **Ten questions a round.** The answers stay hidden until it says *Draw!* A right answer scores 500 to 1,000 points, and the faster you are, the more you get. Totals carry over from round to round.
-- **Five topics**, or a mix of them all: Kim Jong Un, his father and grandfather, the geography of North Korea, the nuclear programme and the Korean War.
+- **Six topics**, or a mix of them all: Kim Jong Un, his father and grandfather, the geography of North Korea, the nuclear programme, the Korean War and martial arts. New to all this? **Easy Start** has simple questions for beginners.
+- **Watch the crowd.** The pictures are made of people holding up cards. Now and then somebody slips up, and the guards come.
 - **English or German.** Each player picks their own language, and everyone can still play in the same game.
 - **Easier to read.** A setting for people with dyslexia: a plainer typeface, more space between letters, words and lines, softer colours and no ornaments. It stays on your device, so nobody else can see it.
 - **Study first.** Each topic has a short read and flashcards.

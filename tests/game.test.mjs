@@ -91,6 +91,11 @@ test('a round asks ten different questions, and the next one asks new ones', () 
   assert.ok(two.every(id => !one.includes(id)));
 });
 
+test('a mix has no starter questions', () => {
+  assert.ok(pickQuestions(QUESTIONS, 'mix', [], 500).every(id => !id.startsWith('start-')));
+  assert.ok(pickQuestions(QUESTIONS, 'start', []).every(id => id.startsWith('start-')));
+});
+
 test('three people play a whole round', () => {
   const w = world();
   const a = w.add('hosthost1', { host: true, topic: 'war' });

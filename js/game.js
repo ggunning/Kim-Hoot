@@ -8,7 +8,9 @@
 //
 // If the host disappears, the next player in the list takes over.
 
-export const TOPIC_IDS = ['kim', 'family', 'geo', 'nukes', 'war'];
+export const TOPIC_IDS = ['start', 'kim', 'family', 'geo', 'nukes', 'war', 'arts'];
+// A mix leaves out the starter questions, which are too easy for it
+export const fits = (q, topic) => (topic === 'mix' ? q.topic !== 'start' : q.topic === topic);
 export const ROUND_LENGTH = 10;
 export const ANSWER_MS = 15000;
 export const MAX_PLAYERS = 40;
@@ -40,7 +42,7 @@ export function shuffle(list, random = Math.random) {
 }
 
 export function pickQuestions(bank, topic, asked, count = ROUND_LENGTH, random = Math.random) {
-  const pool = shuffle(bank.filter(q => topic === 'mix' || q.topic === topic), random);
+  const pool = shuffle(bank.filter(q => fits(q, topic)), random);
   const fresh = pool.filter(q => !asked.includes(q.id));
   // Once a topic runs out, questions come round again
   return [...fresh, ...pool.filter(q => asked.includes(q.id))].slice(0, count).map(q => q.id);

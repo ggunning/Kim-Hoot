@@ -186,7 +186,7 @@ function home(message) {
         problem,
         h('div', { class: 'go' },
           h('button', { type: 'button', class: 'primary', onclick: named(create) }, t('create')),
-          h('button', { type: 'button', onclick: () => practise('mix') }, t('practise'))),
+          h('button', { type: 'button', onclick: () => practise(store.get('last', 'start')) }, t('practise'))),
         h('section', {}, h('h2', {}, t('openGames')), list, joinCode),
         h('section', {}, h('h2', {}, t('studyFirst')),
           h('p', {}, t('studyWhy')),
@@ -196,7 +196,13 @@ function home(message) {
 
     const m = new Mosaic(hero, COLS, ROWS);
     let n = 0;
-    const turn = () => { m.show(PICTURES[n % PICTURES.length], sweep[n % sweep.length]); n++; };
+    let calmFor = 1; // how many pictures until somebody slips up
+    const turn = () => {
+      if (m.slip) return; // let the guards finish
+      m.show(PICTURES[n % PICTURES.length], sweep[n % sweep.length], calmFor === 0);
+      calmFor = calmFor ? calmFor - 1 : 2 + Math.floor(Math.random() * 3);
+      n++;
+    };
     requestAnimationFrame(turn);
     const timer = setInterval(() => { if (!document.hidden) turn(); }, 5000);
 
@@ -549,6 +555,7 @@ function results() {
     if (code) title = !best?.score ? t('nobodyScored') : draws ? t('tie') : best.id === me.id ? t('youWin') : t('wins', best.name);
     else {
       title = t('outOf', mine.right, s0.count);
+      store.set('last', s0.topic);
       const old = store.get(`best-${s0.topic}`, 0);
       if (mine.score > old) { store.set(`best-${s0.topic}`, mine.score); record = old ? t('newRecord', num(old)) : ''; } else record = t('best', num(old));
     }
@@ -576,7 +583,7 @@ function results() {
         !code && h('a', { class: 'button', href: s0.topic === 'mix' ? '#study' : `#study/${s0.topic}` }, t('study')))] : wait,
       settings());
     const m = new Mosaic(poster, COLS, ROWS);
-    requestAnimationFrame(() => m.show(PICTURES[best?.id === me.id ? 0 : 1], sweep[1]));
+    requestAnimationFrame(() => m.show(PICTURES[best?.id === me.id ? 0 : 1], sweep[1], Math.random() < 0.4));
     update();
     return { el, update, stop: () => m.stop() };
   });

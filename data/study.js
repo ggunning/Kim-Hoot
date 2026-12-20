@@ -3,6 +3,33 @@
 
 export const TOPICS = [
   {
+    id: 'start',
+    name: 'Easy Start',
+    ko: '입문',
+    line: 'New to North Korea? Begin here',
+    sections: [
+      ['Where and what it is', [
+        'North Korea is a country in East Asia. China is to the north and South Korea to the south. Until 1945 the two Koreas were one country. The capital is Pyongyang.',
+        'People speak Korean and write it in its own alphabet, which King Sejong introduced in the 1440s. The flag has a red star in a white circle. Winters are very cold.',
+      ]],
+      ['Three leaders, one family', [
+        'Three men from one family have led the country: Kim Il Sung, then his son Kim Jong Il, then his grandson Kim Jong Un, who took over in 2011.',
+        'Kim Jong Un has loved basketball since he was a boy. He often travels in a slow, armoured train. He met US president Donald Trump three times in 2018 and 2019.',
+      ]],
+      ['War and weapons', [
+        'North and South Korea fought a war from 1950 to 1953. Today a heavily guarded border lies between them.',
+        'North Korea has nuclear weapons and often fires test missiles into the sea. It shows off new ones at big military parades.',
+      ]],
+      ['Everyday life', [
+        'Koreans eat kimchi, a spicy cabbage dish, almost every day. Taekwondo, with its high kicks, is popular too. At the mass games, huge crowds hold up coloured cards that make giant pictures.',
+        'People are not free. Most can’t use the internet, and nobody may travel abroad without permission from the state.',
+      ]],
+    ],
+    links: [
+      ['North Korea on Wikipedia', 'https://en.wikipedia.org/wiki/North_Korea'],
+    ],
+  },
+  {
     id: 'kim',
     name: 'Kim Jong Un',
     ko: '김정은',
@@ -176,6 +203,39 @@ export const TOPICS = [
       ['Korean War on Wikipedia', 'https://en.wikipedia.org/wiki/Korean_War'],
       ['The Battle of the Imjin River at the National Army Museum', 'https://www.nam.ac.uk/explore/battle-imjin'],
       ['Sergeant Reckless on Wikipedia', 'https://en.wikipedia.org/wiki/Sergeant_Reckless'],
+    ],
+  },
+  {
+    id: 'arts',
+    name: 'Martial Arts',
+    ko: '무술',
+    line: 'Iron fists, high kicks and a bull for the winner',
+    sections: [
+      ['Kyoksul, the soldiers’ art', [
+        'Kyoksul is North Korea’s own combat style, taught to soldiers and secret agents. It uses mostly hard strikes and borrows from karate, boxing, wrestling and taekwondo. Where exactly it comes from is not certain.',
+        'An Myong Jin, a former agent who fled the country, described how trainees hit concrete to harden their fists, and how some of them died. In the 1980s the armies of Poland and East Germany learned the style too.',
+        'The action film Order No. 027 of 1986 made Kyoksul popular with young people. At a weapons show in 2021, soldiers broke bricks with their heads while Kim Jong Un clapped.',
+      ]],
+      ['A taekwondo of its own', [
+        'Taekwondo means the way of foot and fist. Choi Hong Hi, once a general in South Korea, founded the International Taekwon-Do Federation (ITF) in Seoul in 1966. He fell out with his government, went into exile in Canada in 1972, and brought his style to North Korea in 1980. He died in Pyongyang in 2002.',
+        'The Olympics use another style, called WT. In ITF sparring you may punch to the head, and in Olympic taekwondo you may not. The ITF has 24 patterns, one for each hour of the day.',
+        'The patterns also follow politics. In the 1980s one was named after Juche, the state ideology. In 2024, after Kim Jong Un gave up on reunification, the pattern Tongil, or unification, was reportedly renamed Chang Hon.',
+        'The Taekwon-Do Hall in Pyongyang opened in 1992. Teams from both Koreas performed together at the 2018 Winter Olympics. In December 2026 UNESCO put North Korea’s taekwondo on its heritage list.',
+      ]],
+      ['Ssirum, wrestling for a bull', [
+        'Ssirum is traditional Korean wrestling. Both wrestlers hold on to a cloth sash, the satba, around the other’s waist and thigh, and try to bring each other to the ground. The winner traditionally gets a bull and rides on it.',
+        'In 2018 it became the first entry on UNESCO’s heritage list that North and South Korea share.',
+      ]],
+      ['Stars of the ring', [
+        'Rikidozan was born in what is now North Korea, did ssirum as a boy and became the father of professional wrestling in Japan. His pupil Antonio Inoki organised a wrestling show in Pyongyang in April 1995, with Muhammad Ali as guest of honour. The organisers claimed a crowd of 190,000 on the second day.',
+        'Kye Sun Hui was only 16 when she won Olympic gold in judo in 1996. There had never been a younger Olympic judo champion.',
+      ]],
+    ],
+    links: [
+      ['Kyoksul on Wikipedia', 'https://en.wikipedia.org/wiki/Kyeok_Sul_Do'],
+      ['The ITF on Wikipedia', 'https://en.wikipedia.org/wiki/International_Taekwon-Do_Federation'],
+      ['Korean wrestling at UNESCO', 'https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssirum-ssireum-01533'],
+      ['The 1995 wrestling show on Wikipedia', 'https://en.wikipedia.org/wiki/Collision_in_Korea'],
     ],
   },
 ];

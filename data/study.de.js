@@ -1,6 +1,31 @@
 // The reading section in German, by topic id. Same order of sections as study.js.
 
 export const STUDY_DE = {
+  start: {
+    name: 'Leichter Einstieg',
+    line: 'Neu hier? Fang mit diesen Fragen an',
+    sections: [
+      ['Wo und was es ist', [
+        'Nordkorea ist ein Land in Ostasien. Im Norden liegt China, im Süden Südkorea. Bis 1945 waren die beiden Koreas ein Land. Die Hauptstadt ist Pjöngjang.',
+        'Die Menschen sprechen Koreanisch und schreiben es mit einem eigenen Alphabet, das König Sejong um 1440 einführte. Auf der Flagge ist ein roter Stern in einem weißen Kreis. Die Winter sind sehr kalt.',
+      ]],
+      ['Drei Führer, eine Familie', [
+        'Drei Männer aus einer Familie haben das Land geführt: Kim Il-sung, dann sein Sohn Kim Jong-il und seit 2011 sein Enkel Kim Jong-un.',
+        'Kim Jong-un liebt Basketball schon seit seiner Kindheit. Er reist oft in einem langsamen, gepanzerten Zug. 2018 und 2019 traf er dreimal US-Präsident Donald Trump.',
+      ]],
+      ['Krieg und Waffen', [
+        'Von 1950 bis 1953 führten Nord- und Südkorea Krieg. Heute liegt eine streng bewachte Grenze zwischen ihnen.',
+        'Nordkorea hat Atomwaffen und schießt oft Raketen zum Test ins Meer. Neue Raketen zeigt es bei großen Militärparaden.',
+      ]],
+      ['Der Alltag', [
+        'Koreaner essen fast jeden Tag Kimchi, ein scharfes Kohlgericht. Auch Taekwondo mit seinen hohen Tritten ist beliebt. Bei den Massenspielen halten riesige Gruppen farbige Karten hoch, die zusammen ein großes Bild ergeben.',
+        'Die Menschen sind nicht frei. Die meisten können das Internet nicht nutzen, und niemand darf ohne Erlaubnis des Staates ins Ausland reisen.',
+      ]],
+    ],
+    links: [
+      ['Nordkorea in der Wikipedia', 'https://de.wikipedia.org/wiki/Nordkorea'],
+    ],
+  },
   kim: {
     name: 'Kim Jong-un',
     line: 'Schüler in der Schweiz, Basketballfan, Oberster Führer',
@@ -163,6 +188,37 @@ export const STUDY_DE = {
     links: [
       ['Der Koreakrieg in der Wikipedia', 'https://de.wikipedia.org/wiki/Koreakrieg'],
       ['Sergeant Reckless (Englisch)', 'https://en.wikipedia.org/wiki/Sergeant_Reckless'],
+    ],
+  },
+  arts: {
+    name: 'Kampfkunst',
+    line: 'Eiserne Fäuste, hohe Tritte und ein Stier für den Sieger',
+    sections: [
+      ['Kyoksul, die Kunst der Soldaten', [
+        'Kyoksul ist Nordkoreas eigener Kampfstil für Soldaten und Agenten. Er besteht vor allem aus harten Schlägen und hat Elemente aus Karate, Boxen, Ringen und Taekwondo. Woher er genau kommt, ist nicht sicher.',
+        'Der geflüchtete frühere Agent An Myong-jin beschrieb, wie Schüler auf Beton schlugen, um ihre Fäuste abzuhärten, und dass manche dabei starben. In den 1980er-Jahren lernten auch die Armeen Polens und der DDR den Stil.',
+        'Der Actionfilm „Befehl Nr. 027“ von 1986 machte Kyoksul bei jungen Leuten beliebt. Bei einer Waffenschau im Jahr 2021 zerschlugen Soldaten Steine mit dem Kopf, und Kim Jong-un klatschte.',
+      ]],
+      ['Ein eigenes Taekwondo', [
+        'Taekwondo bedeutet der Weg von Fuß und Faust. Choi Hong-hi, früher General in Südkorea, gründete 1966 in Seoul die International Taekwon-Do Federation (ITF). Er überwarf sich mit seiner Regierung, ging 1972 ins Exil nach Kanada und brachte seinen Stil 1980 nach Nordkorea. 2002 starb er in Pjöngjang.',
+        'Bei Olympia gilt ein anderer Stil namens WT. Beim ITF-Sparring sind Fauststöße zum Kopf erlaubt, beim olympischen Taekwondo nicht. Die ITF hat 24 Formen, eine für jede Stunde des Tages.',
+        'Auch die Politik bestimmt die Formen mit. In den 1980er-Jahren wurde eine nach der Staatsideologie Juche benannt. Nachdem Kim Jong-un 2024 die Wiedervereinigung aufgegeben hatte, wurde die Form Tongil (Wiedervereinigung) Berichten zufolge in Chang Hon umbenannt.',
+        'Die Taekwondo-Halle in Pjöngjang wurde 1992 eröffnet. Bei den Winterspielen 2018 traten Teams beider Koreas zusammen auf. Im Dezember 2026 nahm die UNESCO das Taekwondo aus Nordkorea in ihre Liste des Kulturerbes auf.',
+      ]],
+      ['Ssirum, Ringen um einen Stier', [
+        'Ssirum ist das traditionelle koreanische Ringen. Beide halten sich an einem Stoffband fest, dem Satba, das um Hüfte und Oberschenkel des Gegners geht. Sie versuchen, einander zu Boden zu bringen. Der Sieger bekommt traditionell einen Stier und reitet darauf.',
+        '2018 wurde es zum ersten Eintrag auf der UNESCO-Liste, den sich Nord- und Südkorea teilen.',
+      ]],
+      ['Stars im Ring', [
+        'Rikidozan wurde im heutigen Nordkorea geboren, machte als Junge Ssirum und wurde zum Vater des Profi-Wrestlings in Japan. Sein Schüler Antonio Inoki organisierte im April 1995 eine Wrestling-Show in Pjöngjang, mit Muhammad Ali als Ehrengast. Am zweiten Tag sollen 190.000 Menschen zugesehen haben.',
+        'Kye Sun-hui war erst 16, als sie 1996 olympisches Gold im Judo gewann. Eine jüngere Olympiasiegerin hatte es im Judo noch nie gegeben.',
+      ]],
+    ],
+    links: [
+      ['Kyoksul in der Wikipedia (Englisch)', 'https://en.wikipedia.org/wiki/Kyeok_Sul_Do'],
+      ['Die ITF in der Wikipedia (Englisch)', 'https://en.wikipedia.org/wiki/International_Taekwon-Do_Federation'],
+      ['Koreanisches Ringen bei der UNESCO (Englisch)', 'https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssirum-ssireum-01533'],
+      ['Die Wrestling-Show von 1995 in der Wikipedia (Englisch)', 'https://en.wikipedia.org/wiki/Collision_in_Korea'],
     ],
   },
 };
