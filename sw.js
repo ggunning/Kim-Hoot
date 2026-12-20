@@ -7,7 +7,7 @@ const PATIENCE_MS = 3000;
 const SHELL = [
   './', 'css/style.css', 'manifest.webmanifest',
   'js/app.js', 'js/game.js', 'js/net.js', 'js/mqtt.js', 'js/mosaic.js', 'js/guards.js', 'js/faces.js', 'js/pictures.js', 'js/sound.js', 'js/i18n.js',
-  'data/questions.js', 'data/questions.de.js', 'data/study.js', 'data/study.de.js', 'data/photos.js',
+  'data/questions.js', 'data/more.js', 'data/questions.de.js', 'data/study.js', 'data/study.de.js', 'data/photos.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/apple-touch-icon.png',
 ];
 // Nice to have: the app still installs if one of these fails

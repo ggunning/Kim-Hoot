@@ -9,6 +9,7 @@ import { TOPICS } from '../data/study.js';
 import { STUDY_DE } from '../data/study.de.js';
 import { WORDS, localise, setLang } from '../js/i18n.js';
 import { ALT, PICTURE_IDS, markup } from '../js/pictures.js';
+import { MORE } from '../data/more.js';
 import { PHOTOS } from '../data/photos.js';
 
 // A pretend network with a pretend clock
@@ -93,6 +94,27 @@ test('a round asks ten different questions, and the next one asks new ones', () 
   assert.ok(one.every(id => id.startsWith('geo-')));
   const two = pickQuestions(QUESTIONS, 'geo', one);
   assert.ok(two.every(id => !one.includes(id)));
+});
+
+test('every question has one more detail, in both languages', () => {
+  for (const q of QUESTIONS) {
+    assert.equal(q.more?.length, 2, q.id);
+    assert.ok(q.more.every(x => x && x.length <= 240), q.id);
+    assert.notEqual(q.more[0], q.why, q.id);
+  }
+  assert.deepEqual(Object.keys(MORE).sort(), QUESTIONS.map(q => q.id).sort());
+});
+
+test('practising alone, the answer stays until you go on', () => {
+  const w = world();
+  const a = w.add('hosthost1', { host: true, solo: true, topic: 'kim' });
+  a.startRound();
+  w.until(() => a.state.phase === 'draw');
+  a.answer(0);
+  w.run(120000);
+  assert.equal(a.state.phase, 'reveal');
+  a.next();
+  assert.equal(a.state.phase, 'read');
 });
 
 test('pictures exist, are described, and turn up in every kind of round', () => {
@@ -181,7 +203,7 @@ test('the game goes on when the host vanishes mid-question, and answers still co
   w.run(6000);
   assert.ok(!a.isHost);
   assert.equal([a, b, c].filter(g => g.isHost).length, 1);
-  w.until(() => b.state.phase === 'results', 450000);
+  w.until(() => b.state.phase === 'results', 700000);
 });
 
 test('nobody takes over while the host is alive and everyone is thinking', () => {
@@ -216,7 +238,7 @@ test('a host who reloads carries on', () => {
   const a2 = w.add('hosthost1', { resume: cleanState(saved) });
   w.run(1000);
   assert.ok(a2.isHost && !b.isHost);
-  w.until(() => b.state.phase === 'results', 400000);
+  w.until(() => b.state.phase === 'results', 700000);
 });
 
 test('someone who was removed stays out', () => {

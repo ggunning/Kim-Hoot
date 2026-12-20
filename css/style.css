@@ -183,6 +183,9 @@ figcaption { font-size: 1rem; line-height: 1.6; color: var(--soft); max-width: 6
 .answers .answer.right { background: var(--green); color: #fff; border-color: var(--green); outline: 0; }
 .answers .answer.wrong { background: var(--paper); border-color: var(--red); outline: 0; opacity: 1; }
 .after { display: grid; gap: .8rem; }
+.more { display: grid; max-width: 60ch; background: var(--paper); border-left: 4px solid var(--butter); padding: .6rem .9rem; line-height: 1.65; }
+.more b, .cards .back .more b { color: var(--red-dark); font-weight: 600; }
+.cards .more { border-left-color: var(--line); padding: 0 0 0 .8rem; }
 .verdict { font: 700 2.1rem/1.2 var(--body); }
 .verdict.yes { color: var(--green); }
 .verdict.no { color: var(--red); }

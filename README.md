@@ -24,7 +24,7 @@ The relays are open to anyone and come with no guarantees. Names and answers pas
 
 ## Adding questions
 
-They're all in [`data/questions.js`](data/questions.js). Put the right answer first, because the game shuffles them. The reading section is in [`data/study.js`](data/study.js). The German versions are next to them, in [`data/questions.de.js`](data/questions.de.js) and [`data/study.de.js`](data/study.de.js), and the words on the buttons are in [`js/i18n.js`](js/i18n.js). `npm test` tells you if a translation is missing.
+They're all in [`data/questions.js`](data/questions.js). Put the right answer first, because the game shuffles them. The extra detail that follows each answer is in [`data/more.js`](data/more.js). The reading section is in [`data/study.js`](data/study.js). The German versions are next to them, in [`data/questions.de.js`](data/questions.de.js) and [`data/study.de.js`](data/study.de.js), and the words on the buttons are in [`js/i18n.js`](js/i18n.js). `npm test` tells you if a translation is missing.
 
 ```sh
 npm start   # play at http://localhost:8090

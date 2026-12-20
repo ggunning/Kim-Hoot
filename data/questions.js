@@ -6,7 +6,11 @@
 // { pics: [four names] } for picture answers, in the same order as the words.
 // The words are shown once the answer is out. See js/pictures.js.
 
-const set = (topic, rows) => rows.map(([id, q, a, why, art]) => ({ id: `${topic}-${id}`, topic, q, a, why, ...art }));
+// Every question also has an extra detail in more.js.
+
+import { MORE } from './more.js';
+
+const set = (topic, rows) => rows.map(([id, q, a, why, art]) => ({ id: `${topic}-${id}`, topic, q, a, why, more: MORE[`${topic}-${id}`], ...art }));
 
 const life = set('life', [
   ['last', 'Is North Korea really the last dictatorship in the world?', ['No, there are many others', 'Yes, the only one left', 'No, it is a democracy', 'Yes, since last year'], 'About 60 countries are ruled in an authoritarian way. But few are as strict as North Korea.'],

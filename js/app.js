@@ -122,6 +122,9 @@ function topicPicker(current, onPick, legend) {
   };
 }
 
+// span, not p: on the flashcards this stands inside a button
+const moreBox = text => text && h('span', { class: 'more' }, h('b', {}, t('more')), h('span', {}, text));
+
 function scoreRows(players, by = 'score', limit = Infinity) {
   const order = ranked(players, by);
   const rows = order.map((p, i) => ({ p, place: order.findIndex(o => o[by] === p[by]) + 1, i }));
@@ -267,7 +270,7 @@ function studyTopic(x) {
   show(`study/${x.id}`, () => {
     const cards = h('div', { class: 'cards' });
     const deal = () => cards.replaceChildren(...shuffle(bank(x.id)).map(q => {
-      const back = h('span', { class: 'back', hidden: true }, q.pics && picture(q.pics[0], getLang()), h('b', {}, q.a[0]), h('span', {}, q.why));
+      const back = h('span', { class: 'back', hidden: true }, q.pics && picture(q.pics[0], getLang()), h('b', {}, q.a[0]), h('span', {}, q.why), moreBox(q.more));
       const card = h('button', {
         type: 'button', 'aria-expanded': 'false',
         onclick: () => { back.hidden = !back.hidden; card.setAttribute('aria-expanded', String(!back.hidden)); },
@@ -540,6 +543,7 @@ function question() {
         const last = s.qi + 1 >= s.count;
         after.replaceChildren(...[
           h('p', { class: 'why' }, localise(s.q).why),
+          moreBox(localise(s.q).more),
           photoOf(asked.pic) && h('p', { class: 'hint' }, t('photo', photoOf(asked.pic).by, licenceName(photoOf(asked.pic)))),
           code && h('ol', { class: 'scores' }, scoreRows(s.players, 'score', 5)),
           game.isHost && h('div', { class: 'go sticky' }, h('button', { type: 'button', class: 'primary next', onclick: () => game.next() }, t(last ? 'seeResult' : 'nextQuestion'), nextBar)),
@@ -578,7 +582,7 @@ function clock() {
     const any = document.querySelector('.answer:not(:disabled)');
     if (left <= 0 && any) document.querySelectorAll('.answer').forEach(b => { b.disabled = true; });
   }
-  if (s.phase === 'reveal' && nextBar) nextBar.style.transform = `scaleX(${Math.min(1, game.elapsed / s.dur)})`;
+  if (s.phase === 'reveal' && nextBar && code) nextBar.style.transform = `scaleX(${Math.min(1, game.elapsed / s.dur)})`;
 }
 
 function results() {

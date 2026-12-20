@@ -36,7 +36,7 @@ export const TOPICS = [
       ['The last dictatorship in the world?', [
         'North Korea is often called the last dictatorship in the world. That is not quite true. About 60 countries are ruled in an authoritarian way, which means that people can’t freely choose or criticise their government.',
         'But hardly any country is as strict as North Korea. One family has ruled since 1948, and power has passed from father to son twice. The state decides what people learn, watch and say, and often where they live and work.',
-      ], { photo: 'photo-statues', caption: 'People bow to the statues of Kim Il Sung and Kim Jong Il. Many couples come here on their wedding day.', facts: [['3 out of 100', 'points for freedom, according to the organisation Freedom House in 2026'], ['Third from last', 'in a ranking of democracy in 167 countries and territories in 2025']] }],
+      ], { photo: 'photo-statues', caption: 'People bow to the statues of Kim Il Sung and Kim Jong Il. Many couples come here on their wedding day.', facts: [['3 out of 100', 'points for freedom, according to the organisation Freedom House in 2026'], ['Third from last', 'in a ranking of democracy in 167 countries and territories in 2025. Only Myanmar and Afghanistan come lower.']] }],
       ['How do we know all this?', [
         'Journalists can’t travel around North Korea freely, and visitors are usually shown the best places. So it’s hard to check what life is really like.',
         'What we know comes from people who have fled, from the United Nations, from satellite pictures, from a few surveys and from what the state itself says. These sources don’t always agree. Life can also be very different from one family to the next.',

@@ -47,7 +47,7 @@ export const WORDS = {
     round: n => `Round ${n}`, allRounds: 'All rounds together', quiet: 'The host has gone quiet. Hold on…',
     photo: (by, licence) => `Photo: ${by}, ${licence}`,
     credits: 'Photo credits', creditsLead: 'The photos come from Wikimedia Commons. Thank you to everyone who shared them. Each one was cropped and made smaller. The other pictures were drawn for this game.', publicDomain: 'Public domain', original: 'Original',
-    special: 'Special', contents: 'Contents',
+    more: 'Good to know', special: 'Special', contents: 'Contents',
     mix: 'Everything', pics: 'Picture Round',
   },
   de: {
@@ -88,7 +88,7 @@ export const WORDS = {
     round: n => `Runde ${n}`, allRounds: 'Alle Runden zusammen', quiet: 'Die Spielleitung antwortet nicht. Einen Moment…',
     photo: (by, licence) => `Foto: ${by}, ${licence}`,
     credits: 'Fotonachweise', creditsLead: 'Die Fotos stammen von Wikimedia Commons. Danke an alle, die sie geteilt haben. Alle wurden zugeschnitten und verkleinert. Die anderen Bilder wurden für dieses Spiel gezeichnet.', publicDomain: 'Gemeinfrei', original: 'Original',
-    special: 'Spezial', contents: 'Inhalt',
+    more: 'Gut zu wissen', special: 'Spezial', contents: 'Inhalt',
     mix: 'Alles', pics: 'Bilderrunde',
   },
 };
@@ -117,7 +117,8 @@ export const topics = () => TOPICS.map(x => (lang === 'de' ? { ...x, ...STUDY_DE
 
 const inLang = q => {
   const de = lang === 'de' && QUESTIONS_DE[q.id];
-  return de ? { ...q, q: de[0], a: de[1], why: de[2] } : q;
+  const more = q.more?.[lang === 'de' ? 1 : 0];
+  return de ? { ...q, q: de[0], a: de[1], why: de[2], more } : { ...q, more };
 };
 export const bank = topic => QUESTIONS.filter(q => fits(q, topic)).map(inLang);
 
@@ -131,7 +132,7 @@ export function localise(sent) {
   if (!known || !sent.order || sent.order.some((from, i) => known.a[from] !== sent.a[i])) return sent;
   const mine = inLang(known);
   return {
-    ...sent, q: mine.q, a: sent.order.map(i => mine.a[i]), why: sent.why && mine.why,
+    ...sent, q: mine.q, a: sent.order.map(i => mine.a[i]), why: sent.why && mine.why, more: sent.why && mine.more,
     pic: known.pic, pics: known.pics && sent.order.map(i => known.pics[i]),
   };
 }

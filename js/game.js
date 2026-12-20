@@ -20,7 +20,6 @@ export const ANSWER_MS = 15000;
 export const MAX_PLAYERS = 40;
 export const FACES = 12;
 
-const REVEAL_MS = 12000; // time to read the explanation; the host can move on sooner
 const LATE_MS = 1200; // how long after the bell an answer may still arrive
 const STATE_EVERY = 2000;
 const HI_EVERY = 3000;
@@ -32,6 +31,10 @@ const NAP_MS = 4000;
 // Time to read the question before the answers appear. It is unhurried,
 // because not everybody reads at the same speed.
 export const readMs = text => Math.min(8000, 2500 + text.length * 50);
+
+// Time to read what comes after the answer. The host can move on sooner, and
+// in a solo game nothing happens until the player does.
+export const revealMs = (why, more) => Math.min(30000, 6000 + (why.length + Math.max(0, ...(more || []).map(x => x.length))) * 65);
 
 // A right answer is worth 500 to 1000 points, depending only on speed.
 export const points = ms => Math.round(1000 - 500 * Math.min(Math.max(ms, 0), ANSWER_MS) / ANSWER_MS);
@@ -351,7 +354,7 @@ export class Game {
       const here = s.players.filter(p => !p.away);
       const all = here.length > 0 && here.every(p => p.done);
       if (all || this.elapsed >= s.dur + (this.solo ? 0 : LATE_MS)) this.reveal();
-    } else if (s.phase === 'reveal' && this.elapsed >= s.dur) this.next();
+    } else if (s.phase === 'reveal' && !this.solo && this.elapsed >= s.dur) this.next();
 
     // Also the sign that the host is alive, so it has to go out in every phase
     if (!this.solo && t - this.lastState >= STATE_EVERY) this.broadcast();
@@ -401,7 +404,7 @@ export class Game {
         p.right++;
       }
     }
-    this.enter('reveal', REVEAL_MS);
+    this.enter('reveal', revealMs(full.why, full.more));
   }
 
   next() {
