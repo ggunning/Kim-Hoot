@@ -2,6 +2,46 @@
 // questions.js: the right one first. npm test checks that none is missing.
 
 export const QUESTIONS_DE = {
+  'arts-prize': ['Welches Tier gewinnt ein Meister im Ssirum-Ringen traditionell?', ['Einen Stier', 'Einen Hahn', 'Ein Schwein', 'Eine Katze'], 'Ein starker Stier war für eine Bauernfamilie viel wert.'],
+  'arts-flagjapan': ['In welchem Land wurde der Wrestler Rikidozan zum Superstar? Wähle die Flagge.', ['Japan', 'Südkorea', 'China', 'USA'], 'Er begann dort als Sumo-Ringer und machte später Wrestling beliebt.'],
+  'arts-picarena': ['Was lockte im April 1995 riesige Massen in dieses Stadion in Pjöngjang?', ['Eine Wrestling-Show', 'Ein WM-Finale', 'Ein Rockkonzert', 'Eine königliche Hochzeit'], 'Box-Legende Muhammad Ali war der Ehrengast.'],
+
+  'war-map38': ['Was ist die rote Linie auf dieser Karte?', ['Der 38. Breitengrad', 'Der Äquator', 'Die Chinesische Mauer', 'Eine Autobahn'], 'Er teilte Korea von 1945 bis zum Krieg. Die heutige Grenze kreuzt ihn schräg.'],
+  'war-flagun': ['Unter welcher Flagge halfen Soldaten aus 16 Ländern Südkorea?', ['Vereinte Nationen', 'Europäische Union', 'Sowjetunion', 'Japan'], 'Die Flagge zeigt die Welt vom Nordpol aus gesehen, zwischen zwei Olivenzweigen.'],
+  'war-flagus': ['Welches Land schickte die meisten ausländischen Soldaten, um Südkorea zu helfen?', ['USA', 'Russland', 'Japan', 'Schweiz'], 'Im Krieg hatte die US-Flagge nur 48 Sterne. Alaska und Hawaii kamen erst 1959 dazu.'],
+  'war-animal': ['Welches Tier wurde in Korea Sergeant bei den US-Marines?', ['Ein Pferd', 'Ein Hund', 'Ein Papagei', 'Ein Elefant'], 'Sergeant Reckless schaffte einmal an einem einzigen Tag 51 Gänge mit Munition.'],
+
+  'nukes-sign': ['Wovor warnt dieses Schild?', ['Vor Strahlung', 'Vor Hochspannung', 'Vor Rutschgefahr', 'Vor Steinschlag'], 'Reaktoren, Uran und Atommüll geben alle Strahlung ab.'],
+  'nukes-mapjapan': ['Nordkoreanische Raketen flogen schon über das rote Land. Welches ist es?', ['Japan', 'Südkorea', 'Taiwan', 'Die Philippinen'], 'Das geschah unter anderem 1998, 2017 und 2022. Menschen sollten Schutz suchen.'],
+  'nukes-cooling': ['Einen solchen Turm sprengte Nordkorea 2008. Wozu dient er?', ['Zum Kühlen eines Reaktors', 'Zum Starten von Raketen', 'Zum Lagern von Bomben', 'Zum Bewachen der Grenze'], 'Die weiße Wolke ist nur Dampf. Der Turm stand im Atomzentrum Yongbyon.'],
+  'nukes-flagussr': ['Wer lieferte Nordkoreas ersten Forschungsreaktor? Wähle die Flagge.', ['Sowjetunion', 'USA', 'Japan', 'Europäische Union'], 'Er kam in den 1960er-Jahren. Die Sowjetunion zerfiel 1991.'],
+
+  'geo-pichotel': ['Was ist dieser unfertige Riese in Pjöngjang?', ['Das Ryugyong-Hotel', 'Der Juche-Turm', 'Kims Palast', 'Der Hauptbahnhof'], 'Es ist 330 Meter hoch. Der Bau begann 1987, und noch nie hat dort ein Gast übernachtet.'],
+  'geo-pictower': ['Wie heißt dieser Turm in Pjöngjang?', ['Juche-Turm', 'Eiffelturm', 'Ryugyong-Hotel', 'Tower of London'], 'Er ist 170 Meter hoch, und die Flamme an der Spitze leuchtet nachts.'],
+  'geo-picstadium': ['Was ist dieses riesige Gebäude in Pjöngjang?', ['Ein Stadion', 'Ein Flughafen', 'Ein Gewächshaus', 'Ein Konzertsaal'], 'Das Dach des Stadions Erster Mai hat 16 Bögen und sieht aus wie eine Magnolienblüte.'],
+  'geo-picarch': ['Dieser Bogen in Pjöngjang hat ein Vorbild in einer anderen Stadt. In welcher?', ['Paris', 'London', 'New York', 'Moskau'], 'Der Triumphbogen in Pjöngjang ist 60 Meter hoch, 10 Meter höher als der in Paris.'],
+  'geo-picpaektu': ['Welcher heilige Berg an der Grenze zu China hat einen See im Krater?', ['Paektusan', 'Fuji', 'Mount Everest', 'Ätna'], 'Er ist mit 2.744 Metern der höchste Berg der koreanischen Halbinsel.'],
+  'geo-mapcity': ['Welche Stadt liegt beim Stern?', ['Pjöngjang', 'Seoul', 'Hamhung', 'Wonsan'], 'Die Hauptstadt liegt im Westen, etwa 50 km vom Gelben Meer entfernt.'],
+  'geo-mapsouth': ['Welcher Nachbar von Nordkorea ist auf dieser Karte rot?', ['Südkorea', 'China', 'Russland', 'Die Mongolei'], 'Die anderen beiden Nachbarn, China und Russland, liegen im Norden.'],
+  'geo-flagchina': ['Welches Land hat die längste Grenze zu Nordkorea?', ['China', 'Russland', 'Südkorea', 'Japan'], 'Sie ist etwa 1.350 km lang. Japan hat gar keine Landgrenze zu Nordkorea.'],
+  'geo-picpole': ['Wie hoch ist dieser Fahnenmast im Grenzdorf Kijong-dong?', ['160 Meter', '16 Meter', '50 Meter', '1.600 Meter'], 'Südkorea hatte einen fast 100 Meter hohen Mast gebaut. Da baute der Norden einen höheren.'],
+  'geo-picmonument': ['Was ist das Werkzeug in der Mitte dieses Denkmals in Pjöngjang?', ['Ein Schreibpinsel', 'Ein Schwert', 'Eine Rakete', 'Ein Malerpinsel'], 'Der Hammer steht für Arbeiter, die Sichel für Bauern und der Pinsel für Gebildete.'],
+
+  'family-begonia': ['Welche Blume ist die Kimjongilia, benannt nach Kim Jong-il?', ['Rote Begonie', 'Sonnenblume', 'Margerite', 'Lila Orchidee'], 'Ein japanischer Gärtner züchtete sie und schenkte sie ihm 1988 zum Geburtstag.'],
+  'family-orchid': ['Und welche Blume ist die Kimilsungia, benannt nach Kim Il-sung?', ['Lila Orchidee', 'Rote Begonie', 'Sonnenblume', 'Margerite'], 'Sie kam aus Indonesien. Präsident Sukarno benannte sie 1965 nach Kim.'],
+  'family-ship': ['Dieses Schiff sank am Tag, als Kim Il-sung geboren wurde. Wie hieß es?', ['Titanic', 'Queen Mary', 'Bismarck', 'Mayflower'], 'Es ging am 15. April 1912 unter.'],
+
+  'kim-swissflag': ['Welche Flagge gehört zu dem Land, in dem Kim als Teenager zur Schule ging?', ['Schweiz', 'Dänemark', 'Österreich', 'Russland'], 'Die Schweiz hat eine der wenigen quadratischen Nationalflaggen der Welt.'],
+  'kim-hanoiflag': ['2019 trafen sich Kim und Trump in Hanoi. Welche Flagge weht dort?', ['Vietnam', 'China', 'Thailand', 'Singapur'], 'Hanoi ist die Hauptstadt von Vietnam. Der erste Gipfel war in Singapur.'],
+  'kim-ball': ['Was spielte Kim als Schüler ständig?', ['Basketball', 'Fußball', 'Tennis', 'Bowling'], 'Jahre später freundete er sich mit NBA-Star Dennis Rodman an.'],
+  'kim-resort': ['2025 eröffnete Kim beim Stern ein riesiges Strandresort. Wie heißt es?', ['Wonsan-Kalma', 'Pjöngjang', 'Panmunjom', 'Yongbyon'], 'Wonsan liegt an der Ostküste. Kim soll dort einen großen Teil seiner Kindheit verbracht haben.'],
+
+  'start-flagnk': ['Welche Flagge ist die von Nordkorea?', ['Nordkorea', 'Südkorea', 'Japan', 'China'], '2026 wurde die Flagge kürzer, und ihre weißen Streifen wurden breiter.'],
+  'start-flagsk': ['Welche Flagge ist die von Südkorea?', ['Südkorea', 'Nordkorea', 'Japan', 'Vietnam'], 'Der Kreis steht für die Harmonie von Gegensätzen wie Feuer und Wasser.'],
+  'start-map': ['Welches Land ist auf dieser Karte rot?', ['Nordkorea', 'Südkorea', 'Japan', 'Vietnam'], 'Es ist die nördliche Hälfte der koreanischen Halbinsel.'],
+  'start-ride': ['Womit fährt Kim Jong-un bekanntlich ins Ausland?', ['Mit einem Zug', 'Mit einem Kamel', 'Mit einem Fahrrad', 'Mit einem Ballon'], 'Sein echter Zug ist grün und gepanzert.'],
+  'start-portrait': ['Wer ist für diese Frisur berühmt?', ['Kim Jong-un', 'Elvis Presley', 'Albert Einstein', 'Donald Trump'], 'Sein Großvater Kim Il-sung trug die Haare ähnlich.'],
+
   'start-leader': ['Wer ist der Staatschef von Nordkorea?', ['Kim Jong-un', 'Xi Jinping', 'Wladimir Putin', 'Donald Trump'], 'Er führt das Land seit Dezember 2011.'],
   'start-capital': ['Wie heißt die Hauptstadt von Nordkorea?', ['Pjöngjang', 'Seoul', 'Tokio', 'Peking'], 'Seoul ist die Hauptstadt von Südkorea.'],
   'start-continent': ['Auf welchem Kontinent liegt Nordkorea?', ['Asien', 'Afrika', 'Europa', 'Südamerika'], 'Es liegt in Ostasien zwischen China und Südkorea.'],

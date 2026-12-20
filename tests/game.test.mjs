@@ -1,12 +1,13 @@
 // node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Game, cleanState, pickQuestions, points, ranked, TOPIC_IDS, ANSWER_MS, ROUND_LENGTH } from '../js/game.js';
+import { Game, cleanState, pickQuestions, points, ranked, hasPicture, TOPIC_IDS, ANSWER_MS, ROUND_LENGTH } from '../js/game.js';
 import { QUESTIONS } from '../data/questions.js';
 import { QUESTIONS_DE } from '../data/questions.de.js';
 import { TOPICS } from '../data/study.js';
 import { STUDY_DE } from '../data/study.de.js';
 import { WORDS, localise, setLang } from '../js/i18n.js';
+import { ALT, PICTURE_IDS, markup } from '../js/pictures.js';
 
 // A pretend network with a pretend clock
 function world() {
@@ -89,6 +90,15 @@ test('a round asks ten different questions, and the next one asks new ones', () 
   assert.ok(one.every(id => id.startsWith('geo-')));
   const two = pickQuestions(QUESTIONS, 'geo', one);
   assert.ok(two.every(id => !one.includes(id)));
+});
+
+test('pictures exist, are described, and turn up in every kind of round', () => {
+  for (const q of QUESTIONS) for (const id of [q.pic, ...(q.pics || [])].filter(Boolean)) assert.ok(PICTURE_IDS.includes(id), `${q.id}: ${id}`);
+  for (const q of QUESTIONS) if (q.pics) assert.equal(new Set(q.pics).size, 4, q.id);
+  for (const id of PICTURE_IDS) { assert.equal(ALT[id]?.length, 2, id); assert.ok(!/NaN|undefined/.test(markup(id)), id); }
+  const pictures = topic => pickQuestions(QUESTIONS, topic, []).filter(id => hasPicture(QUESTIONS.find(q => q.id === id))).length;
+  for (const topic of ['mix', ...TOPIC_IDS]) assert.equal(pictures(topic), 3, topic);
+  assert.equal(pictures('pics'), 10);
 });
 
 test('a mix has no starter questions', () => {

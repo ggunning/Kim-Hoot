@@ -1,8 +1,12 @@
 // Every question in the game. The FIRST answer is always the right one: the
 // game shuffles them. `why` is shown after each question and in the flashcards.
 // Keep ids once used, and keep answers under about 40 characters.
+//
+// Picture questions end with { pic: 'name' } for a picture in the question, or
+// { pics: [four names] } for picture answers, in the same order as the words.
+// The words are shown once the answer is out. See js/pictures.js.
 
-const set = (topic, rows) => rows.map(([id, q, a, why]) => ({ id: `${topic}-${id}`, topic, q, a, why }));
+const set = (topic, rows) => rows.map(([id, q, a, why, art]) => ({ id: `${topic}-${id}`, topic, q, a, why, ...art }));
 
 const kim = set('kim', [
   ['school', 'In which country did Kim Jong Un go to school as a teenager?', ['Switzerland', 'Russia', 'France', 'Sweden'], 'He attended a school near Bern, the Swiss capital, in the late 1990s.'],
@@ -35,6 +39,10 @@ const kim = set('kim', [
   ['parade', 'In September 2025, Kim stood with Xi Jinping and Putin at a parade in which city?', ['Beijing', 'Moscow', 'Pyongyang', 'Vladivostok'], 'It marked 80 years since the end of the Second World War.'],
   ['arch', 'Which Pyongyang monument was torn down in 2024 after Kim gave up on reunification?', ['The Arch of Reunification', 'The Juche Tower', 'The Arch of Triumph', 'The Chollima Statue'], 'Kim declared South Korea a hostile state and dropped the goal of peaceful reunification.'],
   ['rank', 'Which military rank was Kim Jong Un given in July 2012?', ['Marshal', 'Captain', 'Admiral', 'Colonel'], 'He became Marshal about seven months after taking power.'],
+  ['swissflag', 'Which flag belongs to the country where Kim went to school as a teenager?', ['Switzerland', 'Denmark', 'Austria', 'Russia'], 'Switzerland has one of the few square national flags in the world.', { pics: ['flag-ch', 'flag-dk', 'flag-at', 'flag-ru'] }],
+  ['hanoiflag', 'Kim and Trump met in Hanoi in 2019. Which flag flies there?', ['Vietnam', 'China', 'Thailand', 'Singapore'], 'Hanoi is the capital of Vietnam. The first summit was in Singapore.', { pics: ['flag-vn', 'flag-cn', 'flag-th', 'flag-sg'] }],
+  ['ball', 'Which game did Kim play all the time as a schoolboy?', ['Basketball', 'Football', 'Tennis', 'Bowling'], 'Years later he made friends with NBA star Dennis Rodman.', { pics: ['basketball', 'football', 'tennis', 'bowling'] }],
+  ['resort', 'In 2025 Kim opened a huge beach resort at the star. What is it called?', ['Wonsan-Kalma', 'Pyongyang', 'Panmunjom', 'Yongbyon'], 'Wonsan is on the east coast. Kim is said to have spent much of his childhood there.', { pic: 'map-wonsan' }],
 ]);
 
 const family = set('family', [
@@ -68,6 +76,9 @@ const family = set('family', [
   ['tower', 'The Juche Tower is said to contain 25,550 blocks. What do they stand for?', ['Days in Kim Il Sung’s first 70 years', 'Soldiers lost in the war', 'Villages in the country', 'Books he wrote'], 'The tower was finished for his 70th birthday in 1982. The sum leaves out leap days.'],
   ['mansu', 'What stands on Mansu Hill in Pyongyang?', ['Giant bronze leader statues', 'A giant Ferris wheel', 'A rocket launch pad', 'The national zoo'], 'Visitors are expected to bow and lay flowers. The statues are about 22 metres tall.'],
   ['badge', 'What do North Korean adults traditionally wear over their hearts?', ['A badge of the leaders', 'A red feather', 'A silver whistle', 'A paper flower'], 'Most show Kim Il Sung, Kim Jong Il or both. Officials were first seen with Kim Jong Un pins in 2024.'],
+  ['begonia', 'Which of these flowers is the Kimjongilia, named after Kim Jong Il?', ['Red begonia', 'Sunflower', 'Daisy', 'Purple orchid'], 'A Japanese gardener bred it and gave it to him for his birthday in 1988.', { pics: ['begonia', 'sunflower', 'daisy', 'orchid'] }],
+  ['orchid', 'And which flower is the Kimilsungia, named after Kim Il Sung?', ['Purple orchid', 'Red begonia', 'Sunflower', 'Daisy'], 'It came from Indonesia, whose President Sukarno named it after Kim in 1965.', { pics: ['orchid', 'begonia', 'sunflower', 'daisy'] }],
+  ['ship', 'This ship sank on the day Kim Il Sung was born. What was it called?', ['Titanic', 'Queen Mary', 'Bismarck', 'Mayflower'], 'It went down on 15 April 1912.', { pic: 'ship' }],
 ]);
 
 const geo = set('geo', [
@@ -101,6 +112,16 @@ const geo = set('geo', [
   ['sea', 'Which sea lies to the west of North Korea?', ['The Yellow Sea', 'The Black Sea', 'The Red Sea', 'The South China Sea'], 'Koreans call it the West Sea.'],
   ['rason', 'What is special about Rason, in the far north-east?', ['It is a special economic zone', 'It is the capital', 'It is a desert', 'It is an island'], 'Rason is near both China and Russia and has ports that stay free of ice.'],
   ['barrage', 'What did North Korea build across the mouth of the Taedong River near Nampo?', ['An 8 km sea barrage', 'A glass bridge', 'A floating airport', 'A giant water wheel'], 'The West Sea Barrage was finished in 1986 and keeps sea water out of the river.'],
+  ['pichotel', 'What is this unfinished giant in Pyongyang?', ['The Ryugyong Hotel', 'The Juche Tower', 'Kim’s palace', 'The main station'], 'It is 330 metres tall. Work began in 1987, and no guest has ever stayed there.', { pic: 'hotel' }],
+  ['pictower', 'What is this tower in Pyongyang called?', ['The Juche Tower', 'The Eiffel Tower', 'The Ryugyong Hotel', 'The Tower of London'], 'It is 170 metres tall, and the flame at the top glows at night.', { pic: 'tower' }],
+  ['picstadium', 'What is this giant building in Pyongyang?', ['A stadium', 'An airport', 'A greenhouse', 'A concert hall'], 'The roof of the Rungrado 1st of May Stadium has 16 arches and looks like a magnolia flower.', { pic: 'stadium' }],
+  ['picarch', 'This arch in Pyongyang was modelled on one in another city. Which city?', ['Paris', 'London', 'New York', 'Moscow'], 'Pyongyang’s Arch of Triumph is 60 metres tall, 10 metres taller than the one in Paris.', { pic: 'arch' }],
+  ['picpaektu', 'Which sacred mountain on the Chinese border has a lake in its crater?', ['Mount Paektu', 'Mount Fuji', 'Mount Everest', 'Mount Etna'], 'It is the highest mountain on the Korean peninsula, at 2,744 metres.', { pic: 'volcano' }],
+  ['mapcity', 'Which city is at the star?', ['Pyongyang', 'Seoul', 'Hamhung', 'Wonsan'], 'The capital lies in the west, about 50 km from the Yellow Sea.', { pic: 'map-pyongyang' }],
+  ['mapsouth', 'Which of North Korea’s neighbours is red on this map?', ['South Korea', 'China', 'Russia', 'Mongolia'], 'North Korea’s other two neighbours, China and Russia, are to the north.', { pic: 'map-sk' }],
+  ['flagchina', 'Which country’s border with North Korea is the longest?', ['China', 'Russia', 'South Korea', 'Japan'], 'It runs for about 1,350 km. Japan has no land border with North Korea at all.', { pics: ['flag-cn', 'flag-ru', 'flag-sk', 'flag-jp'] }],
+  ['picpole', 'How tall is this flagpole in the border village of Kijong-dong?', ['160 metres', '16 metres', '50 metres', '1,600 metres'], 'South Korea had put up a pole nearly 100 metres tall, so the North built a taller one.', { pic: 'flagpole' }],
+  ['picmonument', 'What is the tool in the middle of this monument in Pyongyang?', ['A writing brush', 'A sword', 'A rocket', 'A paintbrush for walls'], 'The hammer stands for workers, the sickle for farmers and the brush for thinkers.', { pic: 'monument' }],
 ]);
 
 const nukes = set('nukes', [
@@ -133,6 +154,10 @@ const nukes = set('nukes', [
   ['spy', 'What did North Korea launch in November 2023 with its Malligyong-1?', ['A spy satellite', 'A passenger jet', 'A weather balloon', 'A cruise ship'], 'Malligyong means “telescope”. It got into orbit on the third try.'],
   ['sub', 'From where are Pukguksong-1 missiles designed to be launched?', ['Submarines', 'Balloons', 'Passenger trains', 'Tall buildings'], 'Pukguksong means “North Star”, or Polaris, like the US submarine missile.'],
   ['hwasong20', 'Which giant missile did North Korea show off at its October 2025 parade?', ['Hwasong-20', 'Hwasong-5', 'Scud-B', 'Taepodong-1'], 'State media called it the country’s most powerful nuclear weapon system.'],
+  ['sign', 'What does this sign warn of?', ['Radiation', 'High voltage', 'Slippery floor', 'Falling rocks'], 'Reactors, uranium and nuclear waste all give off radiation.', { pic: 'radiation' }],
+  ['mapjapan', 'North Korean missiles have flown over the red country. Which is it?', ['Japan', 'South Korea', 'Taiwan', 'The Philippines'], 'It happened in 1998, 2017 and 2022, among other times, and people were told to take cover.', { pic: 'map-jp' }],
+  ['cooling', 'North Korea blew up a tower like this in 2008. What is it for?', ['Cooling a reactor', 'Launching rockets', 'Storing bombs', 'Watching the border'], 'The white cloud is only steam. The tower stood at the Yongbyon nuclear complex.', { pic: 'cooling' }],
+  ['flagussr', 'Who supplied North Korea’s first research reactor? Pick the flag.', ['Soviet Union', 'United States', 'Japan', 'European Union'], 'It came in the 1960s. The Soviet Union broke up in 1991.', { pics: ['flag-ussr', 'flag-us', 'flag-jp', 'flag-eu'] }],
 ]);
 
 const war = set('war', [
@@ -166,6 +191,10 @@ const war = set('war', [
   ['pueblo', 'Which US Navy ship, captured in 1968, is still on show in Pyongyang?', ['USS Pueblo', 'USS Arizona', 'USS Missouri', 'USS Enterprise'], 'The spy ship was seized after the war. Its crew was held for 11 months.'],
   ['mao', 'Whose eldest son was killed in Korea in November 1950?', ['Mao Zedong', 'Joseph Stalin', 'Harry S. Truman', 'Douglas MacArthur'], 'Mao Anying died in an air attack weeks after he had arrived.'],
   ['tanks', 'Which Soviet-made tank led the North Korean attack in June 1950?', ['The T-34', 'The Tiger', 'The Sherman', 'The Abrams'], 'South Korea had no tanks at all when the war began.'],
+  ['map38', 'What is the red line on this map?', ['The 38th parallel', 'The equator', 'The Great Wall', 'A motorway'], 'It divided Korea from 1945 until the war began. Today’s border crosses it at an angle.', { pic: 'map-38' }],
+  ['flagun', 'Under which flag did soldiers from 16 countries help South Korea?', ['United Nations', 'European Union', 'Soviet Union', 'Japan'], 'The flag shows the world seen from above the North Pole, between two olive branches.', { pics: ['flag-un', 'flag-eu', 'flag-ussr', 'flag-jp'] }],
+  ['flagus', 'Which country sent the most foreign troops to help South Korea?', ['United States', 'Russia', 'Japan', 'Switzerland'], 'In the war the US flag had only 48 stars. Alaska and Hawaii were added in 1959.', { pics: ['flag-us', 'flag-ru', 'flag-jp', 'flag-ch'] }],
+  ['animal', 'Which animal became a sergeant in the US Marines in Korea?', ['A horse', 'A dog', 'A parrot', 'An elephant'], 'Sergeant Reckless once made 51 trips in a single day, carrying ammunition.', { pics: ['horse', 'dog', 'bird', 'elephant'] }],
 ]);
 
 const start = set('start', [
@@ -193,6 +222,11 @@ const start = set('start', [
   ['internet', 'What are most people in North Korea not allowed to use freely?', ['The internet', 'Bicycles', 'Umbrellas', 'Pencils'], 'Most people can only use a closed network inside the country.'],
   ['travel', 'What do North Koreans need before they can travel abroad?', ['Permission from the state', 'Only a train ticket', 'A fishing licence', 'Nothing at all'], 'Leaving without permission is a crime, and the punishments are harsh.'],
   ['china', 'Which big neighbour shares North Korea’s long northern border?', ['China', 'India', 'Canada', 'Australia'], 'Most of North Korea’s trade is with China.'],
+  ['flagnk', 'Which of these is the flag of North Korea?', ['North Korea', 'South Korea', 'Japan', 'China'], 'In 2026 the flag got shorter and its white stripes got wider.', { pics: ['flag-nk', 'flag-sk', 'flag-jp', 'flag-cn'] }],
+  ['flagsk', 'Which of these is the flag of South Korea?', ['South Korea', 'North Korea', 'Japan', 'Vietnam'], 'The circle stands for harmony between opposites, such as fire and water.', { pics: ['flag-sk', 'flag-nk', 'flag-jp', 'flag-vn'] }],
+  ['map', 'Which country is red on this map?', ['North Korea', 'South Korea', 'Japan', 'Vietnam'], 'It is the northern half of the Korean peninsula.', { pic: 'map-nk' }],
+  ['ride', 'What does Kim Jong Un famously take on trips abroad?', ['A train', 'A camel', 'A bicycle', 'A balloon'], 'His real train is green and armoured.', { pics: ['train', 'camel', 'bicycle', 'balloon'] }],
+  ['portrait', 'Whose famous haircut is this?', ['Kim Jong Un', 'Elvis Presley', 'Albert Einstein', 'Donald Trump'], 'His grandfather, Kim Il Sung, wore his hair in a similar way.', { pic: 'portrait' }],
 ]);
 
 const arts = set('arts', [
@@ -220,6 +254,9 @@ const arts = set('arts', [
   ['collision', 'What drew a huge crowd to Pyongyang’s giant stadium in April 1995?', ['A pro wrestling show', 'A rock festival', 'A chess final', 'A monster truck race'], 'The claimed crowd of 190,000 on the second day is a record for wrestling.'],
   ['ali', 'Which boxing legend was guest of honour at the 1995 wrestling show in Pyongyang?', ['Muhammad Ali', 'Mike Tyson', 'Rocky Balboa', 'George Foreman'], 'The show was the idea of Antonio Inoki, a Japanese wrestler who had fought Ali in 1976.'],
   ['kye', 'What did 16-year-old Kye Sun Hui do at the 1996 Olympics?', ['Won gold in judo', 'Lit the Olympic flame', 'Sang the anthem', 'Ran the marathon'], 'She was the youngest Olympic judo champion there had ever been, and a huge surprise.'],
+  ['prize', 'Which animal does a ssirum wrestling champion traditionally win?', ['A bull', 'A rooster', 'A pig', 'A cat'], 'A strong bull was worth a lot to a farming family.', { pics: ['bull', 'rooster', 'pig', 'cat'] }],
+  ['flagjapan', 'In which country did the wrestler Rikidozan become a superstar? Pick the flag.', ['Japan', 'South Korea', 'China', 'United States'], 'He started there as a sumo wrestler and later made pro wrestling popular.', { pics: ['flag-jp', 'flag-sk', 'flag-cn', 'flag-us'] }],
+  ['picarena', 'What drew huge crowds to this stadium in Pyongyang in April 1995?', ['A wrestling show', 'A World Cup final', 'A rock concert', 'A royal wedding'], 'Boxing legend Muhammad Ali was the guest of honour.', { pic: 'stadium' }],
 ]);
 
 export const QUESTIONS = [...start, ...kim, ...family, ...geo, ...nukes, ...war, ...arts];

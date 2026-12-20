@@ -3,14 +3,18 @@
 
 import { QUESTIONS } from '../data/questions.js';
 import { LANGUAGES, bank, decimal, getLang, localise, num, setLang, t, topics } from './i18n.js';
-import { Game, cleanCode, cleanName, cleanState, ranked, shuffle, ANSWER_MS, FACES } from './game.js';
+import { Game, cleanCode, cleanName, cleanState, ranked, shuffle, ANSWER_MS, FACES, GATHERED, hasPicture } from './game.js';
 import { Net, newCode, newId } from './net.js';
 import { Mosaic, PICTURES, sweep, COLS, ROWS } from './mosaic.js';
 import { face } from './faces.js';
+import { picture } from './pictures.js';
 import { isMuted, play, setMuted, unlock } from './sound.js';
 
 const LETTERS = ['가', '나', '다', '라'];
-const allTopics = () => [{ id: 'mix', name: t('mix'), ko: '모두' }, ...topics()];
+const allTopics = () => {
+  const [start, ...rest] = topics();
+  return [{ id: 'mix', name: t('mix'), ko: '모두' }, start, { id: 'pics', name: t('pics'), ko: '그림' }, ...rest];
+};
 const topicName = id => (allTopics().find(x => x.id === id) || allTopics()[0]).name;
 
 /* ---------- Small helpers ---------- */
@@ -253,11 +257,11 @@ function studyTopic(x) {
   show(`study/${x.id}`, () => {
     const cards = h('div', { class: 'cards' });
     const deal = () => cards.replaceChildren(...shuffle(bank(x.id)).map(q => {
-      const back = h('span', { class: 'back', hidden: true }, h('b', {}, q.a[0]), h('span', {}, q.why));
+      const back = h('span', { class: 'back', hidden: true }, q.pics && picture(q.pics[0], getLang()), h('b', {}, q.a[0]), h('span', {}, q.why));
       const card = h('button', {
         type: 'button', 'aria-expanded': 'false',
         onclick: () => { back.hidden = !back.hidden; card.setAttribute('aria-expanded', String(!back.hidden)); },
-      }, h('span', { class: 'front' }, q.q), back);
+      }, h('span', { class: 'front' }, q.q), q.pic && picture(q.pic, getLang()), back);
       return card;
     }));
     deal();
@@ -418,7 +422,9 @@ function lobby() {
     const hidden = h('input', { type: 'checkbox', checked: game.state.open, onchange: () => { store.set('open', hidden.checked); game.setOpen(hidden.checked); net.adNow?.(); } });
     const fact = h('p', {});
     const tell = () => {
-      const q = game?.state && shuffle(bank(game.state.topic))[0];
+      const topic = game?.state?.topic;
+      // Without its picture a picture question makes no sense here
+      const q = topic && shuffle(bank(topic === 'pics' ? 'mix' : topic).filter(x => !hasPicture(x)))[0];
       if (q) fact.replaceChildren(h('b', {}, q.q), h('br'), `${q.a[0]}. ${q.why}`);
     };
     tell();
@@ -468,7 +474,7 @@ function question() {
     const asked = localise(s0.q);
     const buttons = asked.a.map((text, i) => h('button', {
       type: 'button', class: `answer a${i}`, disabled: true, onclick: () => { if (game.answer(i)) play('pick'); },
-    }, h('span', { class: 'letter', lang: easy ? null : 'ko' }, easy ? 'ABCD'[i] : LETTERS[i]), h('span', { class: 'text' }), h('span', { class: 'mark' })));
+    }, h('span', { class: 'letter', lang: easy ? null : 'ko' }, easy ? 'ABCD'[i] : LETTERS[i]), asked.pics && picture(asked.pics[i], getLang()), h('span', { class: 'text' }), h('span', { class: 'mark' })));
     const score = h('span', { class: 'mine' });
 
     let was = '';
@@ -484,7 +490,8 @@ function question() {
       buttons.forEach((b, i) => {
         const open = s.phase !== 'read';
         b.classList.toggle('closed', !open);
-        b.querySelector('.text').textContent = open ? asked.a[i] : '';
+        // The words would give a picture away
+        b.querySelector('.text').textContent = (asked.pics ? s.phase === 'reveal' : open) ? asked.a[i] : '';
         b.disabled = s.phase !== 'draw' || pick >= 0;
         b.classList.toggle('picked', pick === i);
         if (s.phase === 'reveal') {
@@ -512,13 +519,14 @@ function question() {
         timerCards?.show(() => (won ? 'green' : 'mint'), x => x * 12);
       }
     };
-    const el = h('div', { class: 'page play' },
+    const el = h('div', { class: `page play${asked.pic || asked.pics ? ' pictured' : ''}` },
       bar(leaveButton(t('leave')), soundButton(), score),
       h('p', { class: 'count' }, t('question', s0.qi + 1, s0.count), h('span', {}, topicName(s0.q.topic))),
       h('h1', { class: 'ask' }, asked.q),
+      asked.pic && h('div', { class: 'exhibit' }, picture(asked.pic, getLang())),
       h('div', { class: 'clock' }, strip, seconds),
       status,
-      h('div', { class: 'answers' }, buttons),
+      h('div', { class: `answers${asked.pics ? ' gallery' : ''}` }, buttons),
       after);
     timerCards = new Mosaic(strip, 30, 2);
     timerCards.show(() => 'red', x => x * 14);
@@ -580,7 +588,7 @@ function results() {
       code && s0.round > 1 && h('section', {}, h('h2', {}, t('allRounds')), totals),
       host ? [picker.el, h('div', { class: 'go' },
         h('button', { type: 'button', class: 'primary', onclick: () => game.startRound() }, t('start')),
-        !code && h('a', { class: 'button', href: s0.topic === 'mix' ? '#study' : `#study/${s0.topic}` }, t('study')))] : wait,
+        !code && h('a', { class: 'button', href: GATHERED.includes(s0.topic) ? '#study' : `#study/${s0.topic}` }, t('study')))] : wait,
       settings());
     const m = new Mosaic(poster, COLS, ROWS);
     requestAnimationFrame(() => m.show(PICTURES[best?.id === me.id ? 0 : 1], sweep[1], Math.random() < 0.4));

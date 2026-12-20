@@ -6,7 +6,7 @@ const APP = 'kim-hoot-v1';
 const PATIENCE_MS = 3000;
 const SHELL = [
   './', 'css/style.css', 'manifest.webmanifest',
-  'js/app.js', 'js/game.js', 'js/net.js', 'js/mqtt.js', 'js/mosaic.js', 'js/guards.js', 'js/faces.js', 'js/sound.js', 'js/i18n.js',
+  'js/app.js', 'js/game.js', 'js/net.js', 'js/mqtt.js', 'js/mosaic.js', 'js/guards.js', 'js/faces.js', 'js/pictures.js', 'js/sound.js', 'js/i18n.js',
   'data/questions.js', 'data/questions.de.js', 'data/study.js', 'data/study.de.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/apple-touch-icon.png',
 ];

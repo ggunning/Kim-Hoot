@@ -10,6 +10,7 @@
 - **Watch the crowd.** The pictures are made of people holding up cards. Now and then somebody slips up, and the guards come.
 - **English or German.** Each player picks their own language, and everyone can still play in the same game.
 - **Easier to read.** A setting for people with dyslexia: a plainer typeface, more space between letters, words and lines, softer colours and no ornaments. It stays on your device, so nobody else can see it.
+- **Pictures too.** Flags, buildings, maps and more turn up in every round, and the *Picture Round* has nothing else. They're all drawn in code, in [`js/pictures.js`](js/pictures.js).
 - **Study first.** Each topic has a short read and flashcards.
 - **Practise alone**, even without a connection.
 - **Install it** like any other app: *Install the app* on Android and computers, or *Share → Add to Home Screen* on iPhone.

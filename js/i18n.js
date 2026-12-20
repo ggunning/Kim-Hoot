@@ -45,7 +45,7 @@ export const WORDS = {
     newRecord: n => `A new record. Your best was ${n}.`, best: n => `Your best is ${n}.`, again: 'Play another round',
     waitRound: n => `Waiting for ${n} to start another round.`, youGot: (r, p) => `You got ${r} right and scored ${p} points. `,
     round: n => `Round ${n}`, allRounds: 'All rounds together', quiet: 'The host has gone quiet. Hold on…',
-    mix: 'Everything',
+    mix: 'Everything', pics: 'Picture Round',
   },
   de: {
     title: 'Kim-Hoot: das schnelle Quiz über Kim Jong-un',
@@ -83,7 +83,7 @@ export const WORDS = {
     newRecord: n => `Neuer Rekord! Dein alter war ${n}.`, best: n => `Dein Rekord ist ${n}.`, again: 'Noch eine Runde',
     waitRound: n => `Warten auf ${n} für die nächste Runde.`, youGot: (r, p) => `Du hattest ${r} richtig und ${p} Punkte. `,
     round: n => `Runde ${n}`, allRounds: 'Alle Runden zusammen', quiet: 'Die Spielleitung antwortet nicht. Einen Moment…',
-    mix: 'Alles',
+    mix: 'Alles', pics: 'Bilderrunde',
   },
 };
 export const LANGUAGES = [['en', 'English'], ['de', 'Deutsch']];
@@ -124,5 +124,8 @@ export function localise(sent) {
   const known = byId.get(sent.id);
   if (!known || !sent.order || sent.order.some((from, i) => known.a[from] !== sent.a[i])) return sent;
   const mine = inLang(known);
-  return { ...sent, q: mine.q, a: sent.order.map(i => mine.a[i]), why: sent.why && mine.why };
+  return {
+    ...sent, q: mine.q, a: sent.order.map(i => mine.a[i]), why: sent.why && mine.why,
+    pic: known.pic, pics: known.pics && sent.order.map(i => known.pics[i]),
+  };
 }

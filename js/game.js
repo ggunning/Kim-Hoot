@@ -9,8 +9,12 @@
 // If the host disappears, the next player in the list takes over.
 
 export const TOPIC_IDS = ['start', 'kim', 'family', 'geo', 'nukes', 'war', 'arts'];
-// A mix leaves out the starter questions, which are too easy for it
-export const fits = (q, topic) => (topic === 'mix' ? q.topic !== 'start' : q.topic === topic);
+export const hasPicture = q => !!(q.pic || q.pics);
+// Two more choices gather questions from all topics. A mix leaves out the
+// starter questions, which are too easy for it.
+export const GATHERED = ['mix', 'pics'];
+export const fits = (q, topic) => (topic === 'mix' ? q.topic !== 'start' : topic === 'pics' ? hasPicture(q) : q.topic === topic);
+const PICTURES_PER_ROUND = 3;
 export const ROUND_LENGTH = 10;
 export const ANSWER_MS = 15000;
 export const MAX_PLAYERS = 40;
@@ -45,7 +49,11 @@ export function pickQuestions(bank, topic, asked, count = ROUND_LENGTH, random =
   const pool = shuffle(bank.filter(q => fits(q, topic)), random);
   const fresh = pool.filter(q => !asked.includes(q.id));
   // Once a topic runs out, questions come round again
-  return [...fresh, ...pool.filter(q => asked.includes(q.id))].slice(0, count).map(q => q.id);
+  const all = [...fresh, ...pool.filter(q => asked.includes(q.id))];
+  const some = topic === 'pics' ? all : fresh.filter(hasPicture).slice(0, PICTURES_PER_ROUND);
+  const words = all.filter(q => !hasPicture(q) && !some.includes(q));
+  const rest = all.filter(q => !some.includes(q) && !words.includes(q));
+  return shuffle([...some, ...words, ...rest].slice(0, count), random).map(q => q.id);
 }
 
 /* ---------- Messages from strangers are never trusted ---------- */
@@ -58,7 +66,7 @@ export const cleanCode = v => {
   const code = String(v || '').toUpperCase().replace(/[^A-Z]/g, '');
   return /^[BCDFGHJKLMNPQRSTVWXZ]{4}$/.test(code) ? code : null;
 };
-export const cleanTopic = v => (v === 'mix' || TOPIC_IDS.includes(v) ? v : 'mix');
+export const cleanTopic = v => (GATHERED.includes(v) || TOPIC_IDS.includes(v) ? v : 'mix');
 
 const PHASES = ['lobby', 'read', 'draw', 'reveal', 'results'];
 
